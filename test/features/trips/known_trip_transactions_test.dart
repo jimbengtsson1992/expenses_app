@@ -93,6 +93,21 @@ void main() {
       expect(matchKnownTrip('CPH.DK', -2000.0, DateTime(2026, 8, 6)), isNull);
     });
 
+    test('AIRPORTS TAXITRANSFERS 2026-09-06 is tagged florence-2026', () {
+      expect(
+        matchKnownTrip('AIRPORTS TAXITRANSFERS', -924.59, DateTime(2026, 9, 6)),
+        'florence-2026',
+      );
+      expect(
+        matchKnownTrip('AIRPORTS TAXITRANSFERS', -924.59, DateTime(2026, 9, 7)),
+        isNull,
+      );
+      expect(
+        matchKnownTrip('AIRPORTS TAXITRANSFERS', -900.0, DateTime(2026, 9, 6)),
+        isNull,
+      );
+    });
+
     test(
       'every entry in knownTripTransactions references a registered trip',
       () {

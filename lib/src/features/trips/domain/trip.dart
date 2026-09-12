@@ -90,6 +90,14 @@ const knownTripTransactions = <KnownTripTransaction>[
     month: 8,
     day: 6,
   ),
+  KnownTripTransaction(
+    tripId: 'florence-2026',
+    descriptionContains: 'AIRPORTS TAXITRANSFERS',
+    amount: -924.59,
+    year: 2026,
+    month: 9,
+    day: 6,
+  ),
 ];
 
 String? matchKnownTrip(

@@ -1395,5 +1395,43 @@ void main() {
         isNot((Category.food, Subcategory.lunch)),
       );
     });
+    test('New Rules 2026-09-12 (Request)', () {
+      // Override: Swish betalning Ellen Abenius (Nordea 2026-09-03, -750) → restaurant
+      expectCategory(
+        service,
+        'Swish betalning Ellen Abenius',
+        -750.0,
+        DateTime(2026, 9, 3),
+        Category.food,
+        Subcategory.restaurant,
+      );
+      // Override: TUGG BURGERS GOTEBORG (Mastercard 2026-09-11, 129 inverted) → lunch
+      expectCategory(
+        service,
+        'TUGG BURGERS GOTEBORG',
+        -129.0,
+        DateTime(2026, 9, 11),
+        Category.food,
+        Subcategory.lunch,
+      );
+      // Wrong date must not match the override.
+      expect(
+        service.categorize(
+          'Swish betalning Ellen Abenius',
+          -750.0,
+          DateTime(2026, 9, 4),
+        ),
+        isNot((Category.food, Subcategory.restaurant)),
+      );
+      // Wrong amount must not match the override.
+      expect(
+        service.categorize(
+          'TUGG BURGERS GOTEBORG',
+          -300.0,
+          DateTime(2026, 9, 11),
+        ),
+        isNot((Category.food, Subcategory.lunch)),
+      );
+    });
   });
 }

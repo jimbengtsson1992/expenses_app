@@ -419,5 +419,25 @@ void main() {
         Subcategory.other,
       );
     });
+    test('New Rules 2026-09-12 (Request)', () {
+      // Override: APPLE.COM/BILL (Mastercard 2026-09-02, 995 inverted) → other
+      expectCategory(
+        service,
+        'APPLE.COM/BILL',
+        -995.0,
+        DateTime(2026, 9, 2),
+        Category.other,
+        Subcategory.other,
+      );
+      // Other amounts on the same date keep the keyword rule.
+      expectCategory(
+        service,
+        'APPLE.COM/BILL',
+        -129.0,
+        DateTime(2026, 9, 2),
+        Category.other,
+        Subcategory.mobileSubscription,
+      );
+    });
   });
 }

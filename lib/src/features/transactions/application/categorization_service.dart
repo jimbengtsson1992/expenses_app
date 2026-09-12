@@ -1990,6 +1990,49 @@ class CategorizationService {
         date.day == 22) {
       return (Category.food, Subcategory.lunch);
     }
+    // 2026-09-12 request
+    if (_matches(description, ['Open banking 99604221700695']) &&
+        amount == -1256.0 &&
+        date.year == 2026 &&
+        date.month == 9 &&
+        date.day == 2) {
+      return (Category.housing, Subcategory.cleaning);
+    }
+    if (_matches(description, ['APPLE.COM/BILL']) &&
+        amount == -995.0 &&
+        date.year == 2026 &&
+        date.month == 9 &&
+        date.day == 2) {
+      return (Category.other, Subcategory.other);
+    }
+    if (_matches(description, ['KAPPAHL GOETEBORG AVEN']) &&
+        amount == -448.0 &&
+        date.year == 2026 &&
+        date.month == 9 &&
+        date.day == 2) {
+      return (Category.shopping, Subcategory.clothes);
+    }
+    if (_matches(description, ['Swish betalning Ellen Abenius']) &&
+        amount == -750.0 &&
+        date.year == 2026 &&
+        date.month == 9 &&
+        date.day == 3) {
+      return (Category.food, Subcategory.restaurant);
+    }
+    if (_matches(description, ['AMAZON.SE* NF9A684P4']) &&
+        amount == -525.99 &&
+        date.year == 2026 &&
+        date.month == 9 &&
+        date.day == 9) {
+      return (Category.shopping, Subcategory.baby);
+    }
+    if (_matches(description, ['TUGG BURGERS GOTEBORG']) &&
+        amount == -129.0 &&
+        date.year == 2026 &&
+        date.month == 9 &&
+        date.day == 11) {
+      return (Category.food, Subcategory.lunch);
+    }
 
     return null;
   }
@@ -2473,6 +2516,7 @@ class CategorizationService {
       'jollyroom',
       'sp momkind aps',
       'liten karin hb',
+      'geggamoja',
     ])) {
       return (Category.shopping, Subcategory.baby);
     }

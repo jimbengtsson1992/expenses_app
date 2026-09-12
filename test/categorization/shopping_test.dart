@@ -1151,5 +1151,60 @@ void main() {
         isNot((Category.shopping, Subcategory.baby)),
       );
     });
+    test('New Rules 2026-09-12 (Request)', () {
+      // Keyword: GEGGAMOJA → baby
+      expectCategory(
+        service,
+        'GEGGAMOJA AB',
+        -499.0,
+        dummyDate,
+        Category.shopping,
+        Subcategory.baby,
+      );
+      expectCategory(
+        service,
+        'Kortköp 260910 geggamoja.se',
+        -299.0,
+        dummyDate,
+        Category.shopping,
+        Subcategory.baby,
+      );
+      // Override: KAPPAHL GOETEBORG AVEN (Mastercard 2026-09-02, 448 inverted) → clothes
+      expectCategory(
+        service,
+        'KAPPAHL GOETEBORG AVEN',
+        -448.0,
+        DateTime(2026, 9, 2),
+        Category.shopping,
+        Subcategory.clothes,
+      );
+      // Override: AMAZON.SE* NF9A684P4 (Mastercard 2026-09-09, 525.99 inverted) → baby
+      expectCategory(
+        service,
+        'AMAZON.SE* NF9A684P4',
+        -525.99,
+        DateTime(2026, 9, 9),
+        Category.shopping,
+        Subcategory.baby,
+      );
+      // Wrong amount must not match the Amazon override.
+      expect(
+        service.categorize(
+          'AMAZON.SE* NF9A684P4',
+          -100.0,
+          DateTime(2026, 9, 9),
+        ),
+        isNot((Category.shopping, Subcategory.baby)),
+      );
+      // Wrong date must not match the Amazon override.
+      expect(
+        service.categorize(
+          'AMAZON.SE* NF9A684P4',
+          -525.99,
+          DateTime(2026, 9, 10),
+        ),
+        isNot((Category.shopping, Subcategory.baby)),
+      );
+    });
   });
 }

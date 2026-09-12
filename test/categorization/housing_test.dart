@@ -273,5 +273,25 @@ void main() {
         isNot((Category.housing, Subcategory.renovation)),
       );
     });
+    test('New Rules 2026-09-12 (Request)', () {
+      // Override: Open banking 99604221700695 (Nordea 2026-09-02, -1256) → cleaning
+      expectCategory(
+        service,
+        'Open banking 99604221700695',
+        -1256.0,
+        DateTime(2026, 9, 2),
+        Category.housing,
+        Subcategory.cleaning,
+      );
+      // Wrong date must not match the override.
+      expect(
+        service.categorize(
+          'Open banking 99604221700695',
+          -1256.0,
+          DateTime(2026, 9, 1),
+        ),
+        isNot((Category.housing, Subcategory.cleaning)),
+      );
+    });
   });
 }
