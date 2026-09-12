@@ -14,6 +14,7 @@ description: >
 > **AI AGENT INSTRUCTIONS**:
 > CarPay PDFs are monthly — each PDF contains only that month's transactions, not the full history.
 > Always target `assets/data/carpay.csv` as the single canonical output file.
+> On success the script **deletes the input PDF** (pass `--keep-input` to keep it) — do not commit monthly PDFs to the repo.
 > If it already exists the script merges automatically. If a dated file exists instead
 > (e.g. `carpay-202603.csv`), use `--merge-source <dated_file.csv>` and delete the dated
 > file afterwards to avoid loading duplicate data in the Flutter app.
@@ -76,6 +77,8 @@ Datum;Händelse;Referens;Belopp
 3. Backs up existing to `<output>.bak`
 4. Renames `.tmp` → final output
 5. If validation passes (no duplicates, descending sort), deletes `.bak`
+6. **Deletes the input PDF** — its data now lives in the CSV. Pass `--keep-input` to preserve it.
+   If validation fails, the `.bak` is preserved and the PDF is **not** deleted.
 
 ## Notes
 

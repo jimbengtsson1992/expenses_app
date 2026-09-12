@@ -247,6 +247,7 @@ if __name__ == '__main__':
     parser.add_argument('output_file', help='Path to the output CSV file')
     parser.add_argument('--merge-source', default=None, help='Existing CSV to merge history from')
     parser.add_argument('--no-validate', action='store_true', help='Skip validation')
+    parser.add_argument('--keep-input', action='store_true', help='Do not delete the input PDF after a successful conversion')
     args = parser.parse_args()
 
     if not os.path.exists(args.input_file):
@@ -264,3 +265,8 @@ if __name__ == '__main__':
         else:
             print("Validation failed. Backup preserved.")
             sys.exit(1)
+
+    # Success: the data now lives in the CSV, so the source PDF is no longer needed
+    if not args.keep_input and os.path.exists(args.input_file):
+        os.remove(args.input_file)
+        print(f"Input file '{args.input_file}' deleted.")
