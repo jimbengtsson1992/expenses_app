@@ -3,7 +3,8 @@
 ## 🧠 Decision Logic
 - **Specific Override**: Use when rule depends on **Date** AND **Amount**. (e.g., "Swish on 2025-03-30 for -100kr").
 - **Keyword Rule**: Use when rule depends ONLY on **Description**. (e.g., "MCDONALDS always Food/Restaurant").
-- **Trip Transaction** (export prompt `### Trip Assignments`): add a `KnownTripTransaction` in `lib/src/features/trips/domain/trip.dart`. The trip tag does **not** set the category — if the export also lists an override or keyword rule for the same transaction, add that too. See `.agent/development_guide.md` → Hardcode Trip Tags.
+- **Project Transaction** (export prompt `### Project Assignments`): add a `KnownProjectTransaction` in `lib/src/features/projects/domain/project.dart`. The project tag does **not** set the category — if the export also lists an override or keyword rule for the same transaction, add that too. See `.agent/development_guide.md` → Hardcode Project Tags.
+- **Kitchen renovation**: categorize as `kitchenRenovation` as usual; the Köksrenovering project picks it up automatically via its matcher.
 
 ## 🚨 MANDATE
 **EVERY** new rule MUST have a corresponding test case in `test/categorization/`.

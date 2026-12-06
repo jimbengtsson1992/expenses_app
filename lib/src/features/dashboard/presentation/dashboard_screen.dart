@@ -10,30 +10,16 @@ import '../../transactions/domain/transaction.dart';
 import '../../transactions/domain/transaction_type.dart';
 import '../../estimation/application/monthly_estimate_provider.dart';
 import '../../estimation/domain/monthly_estimate.dart';
-import '../../shared/domain/excluded_from_estimates.dart';
-import '../../trips/application/trip_providers.dart';
-import '../../trips/domain/trip.dart';
-import '../../trips/presentation/trip_card.dart';
+import '../../projects/application/project_providers.dart';
+import '../../projects/domain/project.dart';
+import '../../projects/presentation/project_card.dart';
 
 import '../application/dashboard_totals.dart';
 import '../application/date_period_provider.dart';
 
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
 import '../../../routing/routes.dart';
 
 import '../../../common_widgets/net_result_badge.dart';
-
-part 'dashboard_screen.g.dart';
-
-@riverpod
-class DashboardIncludeRenovationAndLoan
-    extends _$DashboardIncludeRenovationAndLoan {
-  @override
-  bool build() => true;
-
-  void toggle() => state = !state;
-}
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -44,27 +30,7 @@ class DashboardScreen extends ConsumerWidget {
     final expensesAsync = ref.watch(expensesForPeriodProvider(currentPeriod));
 
     return Scaffold(
-      appBar: AppBar(
-        title: const PeriodSelector(),
-        actions: [
-          Row(
-            children: [
-              Text(
-                'Renovering & Lån',
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-              Switch(
-                value: ref.watch(dashboardIncludeRenovationAndLoanProvider),
-                onChanged: (_) => ref
-                    .read(dashboardIncludeRenovationAndLoanProvider.notifier)
-                    .toggle(),
-              ),
-            ],
-          ),
-          const SizedBox(width: 8),
-        ],
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const PeriodSelector(), centerTitle: true),
       body: expensesAsync.when(
         data: (expenses) {
           final estimateAsync = ref.watch(
@@ -93,15 +59,11 @@ class _DashboardContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final includeRenovationAndLoan = ref.watch(
-      dashboardIncludeRenovationAndLoanProvider,
-    );
+    final excludedProjects = ref.watch(excludedProjectsProvider);
 
     final totals = computeDashboardTotals(
       expenses,
-      isIncluded: (e) =>
-          includeRenovationAndLoan ||
-          !isExcludedFromEstimates(e.category, e.subcategory),
+      isIncluded: (e) => isIncludedInTotals(e, excludedProjects),
     );
     final totalIncome = totals.totalIncome;
     final totalExpenses = totals.totalExpenses;
@@ -151,10 +113,10 @@ class _DashboardContent extends ConsumerWidget {
     final sortedIncomeCategories = incomeCategoryTotals.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
-    // Trips that have at least one transaction in this period
-    final tripGroups = groupByTrip(expenses);
-    final tripsInPeriod = allTrips
-        .where((t) => tripGroups.containsKey(t.id))
+    // Projects that have at least one transaction in this period
+    final projectGroups = groupByProject(expenses);
+    final projectsInPeriod = allProjects
+        .where((t) => projectGroups.containsKey(t.id))
         .toList();
 
     // Formatter
@@ -296,17 +258,21 @@ class _DashboardContent extends ConsumerWidget {
         ),
         const SizedBox(height: 24),
 
-        // Trips with transactions in the selected period only
-        if (tripsInPeriod.isNotEmpty) ...[
-          Text('Resor', style: Theme.of(context).textTheme.titleLarge),
+        // Projects with transactions in the selected period only
+        if (projectsInPeriod.isNotEmpty) ...[
+          Text('Projekt', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
-          ...tripsInPeriod.map(
-            (t) => Padding(
+          ...projectsInPeriod.map(
+            (p) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: TripCard(
-                trip: t,
-                transactions: tripGroups[t.id]!,
+              child: ProjectCard(
+                project: p,
+                transactions: projectGroups[p.id]!,
                 subtitle: 'Denna period',
+                included: !excludedProjects.contains(p.id),
+                onIncludedChanged: (included) => ref
+                    .read(excludedProjectsProvider.notifier)
+                    .setIncluded(p.id, included: included),
               ),
             ),
           ),

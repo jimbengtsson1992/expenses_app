@@ -17,7 +17,7 @@
       "description": "Insättning",
       "category": "income",
       "subcategory": "loan",
-      "excludeFromOverview": false
+      "excludeFromOverview": true
     }
   ]
 }

@@ -73,7 +73,7 @@
   },
   "2025-02": {
     "on": {
-      "income": 487745.0,
+      "income": 87745.0,
       "expenses": 99895.25,
       "expenseCategories": {
         "housing": 34759.0,
@@ -86,7 +86,7 @@
         "shopping": 19065.85
       },
       "incomeCategories": {
-        "income": 487745.0
+        "income": 87745.0
       }
     },
     "off": {

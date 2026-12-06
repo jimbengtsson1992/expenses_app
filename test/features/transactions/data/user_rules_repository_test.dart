@@ -1,13 +1,16 @@
 import 'package:expenses/src/features/transactions/data/user_rules_repository.dart';
 import 'package:expenses/src/features/transactions/domain/category.dart';
 import 'package:expenses/src/features/transactions/domain/subcategory.dart';
+
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('UserRulesRepository - Trip Assignments', () {
+  group('UserRulesRepository - Project Assignments', () {
     late UserRulesRepository repo;
     late SharedPreferences prefs;
 
@@ -18,27 +21,27 @@ void main() {
       repo.load();
     });
 
-    test('assignTrip and getTripId roundtrip', () async {
-      await repo.assignTrip('tx1', 'florence-2026');
+    test('assignProject and getProjectId roundproject', () async {
+      await repo.assignProject('tx1', 'florence-2026');
 
-      expect(repo.getTripId('tx1'), 'florence-2026');
-      expect(repo.getTripId('tx2'), isNull);
-      expect(repo.getAllTripAssignments(), {'tx1': 'florence-2026'});
+      expect(repo.getProjectId('tx1'), 'florence-2026');
+      expect(repo.getProjectId('tx2'), isNull);
+      expect(repo.getAllProjectAssignments(), {'tx1': 'florence-2026'});
     });
 
-    test('clearTrip removes the assignment', () async {
-      await repo.assignTrip('tx1', 'florence-2026');
-      await repo.clearTrip('tx1');
+    test('clearProject removes the assignment', () async {
+      await repo.assignProject('tx1', 'florence-2026');
+      await repo.clearProject('tx1');
 
-      expect(repo.getTripId('tx1'), isNull);
-      expect(repo.getAllTripAssignments(), isEmpty);
+      expect(repo.getProjectId('tx1'), isNull);
+      expect(repo.getAllProjectAssignments(), isEmpty);
     });
 
-    test('trip assignments persist across a reload', () async {
-      await repo.assignTrip('tx1', 'florence-2026');
+    test('project assignments persist across a reload', () async {
+      await repo.assignProject('tx1', 'florence-2026');
 
       final repo2 = UserRulesRepository(prefs)..load();
-      expect(repo2.getTripId('tx1'), 'florence-2026');
+      expect(repo2.getProjectId('tx1'), 'florence-2026');
     });
 
     test('removeOverride removes a single override', () async {
@@ -52,9 +55,9 @@ void main() {
     });
 
     test(
-      'clearAll clears trip assignments (they are exported to code)',
+      'clearAll clears project assignments (they are exported to code)',
       () async {
-        await repo.assignTrip('tx1', 'florence-2026');
+        await repo.assignProject('tx1', 'florence-2026');
         await repo.addOverride(
           'tx1',
           Category.entertainment,
@@ -64,11 +67,43 @@ void main() {
         await repo.clearAll();
 
         expect(repo.getOverride('tx1'), isNull);
-        expect(repo.getTripId('tx1'), isNull);
+        expect(repo.getProjectId('tx1'), isNull);
 
         final repo2 = UserRulesRepository(prefs)..load();
-        expect(repo2.getTripId('tx1'), isNull);
+        expect(repo2.getProjectId('tx1'), isNull);
       },
     );
+  });
+
+  group('UserRulesRepository - legacy trip_assignments migration', () {
+    test('reads tags saved under the old trip key and moves them', () async {
+      SharedPreferences.setMockInitialValues({
+        'trip_assignments': jsonEncode({'tx1': 'florence-2026'}),
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final repo = UserRulesRepository(prefs)..load();
+
+      expect(repo.getProjectId('tx1'), 'florence-2026');
+      expect(prefs.containsKey('trip_assignments'), isFalse);
+      expect(jsonDecode(prefs.getString('project_assignments')!), {
+        'tx1': 'florence-2026',
+      });
+
+      // Survives a reload from the new key only.
+      final reloaded = UserRulesRepository(prefs)..load();
+      expect(reloaded.getProjectId('tx1'), 'florence-2026');
+    });
+
+    test('new key wins if both exist', () async {
+      SharedPreferences.setMockInitialValues({
+        'trip_assignments': jsonEncode({'tx1': 'old'}),
+        'project_assignments': jsonEncode({'tx1': 'new'}),
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final repo = UserRulesRepository(prefs)..load();
+
+      expect(repo.getProjectId('tx1'), 'new');
+      expect(prefs.containsKey('trip_assignments'), isFalse);
+    });
   });
 }

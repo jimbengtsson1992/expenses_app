@@ -31,9 +31,9 @@ class ScaffoldWithBottomNavBar extends StatelessWidget {
             label: 'Transaktioner',
           ),
           NavigationDestination(
-            icon: Icon(Icons.flight_outlined),
-            selectedIcon: Icon(Icons.flight),
-            label: 'Resor',
+            icon: Icon(Icons.folder_special_outlined),
+            selectedIcon: Icon(Icons.folder_special),
+            label: 'Projekt',
           ),
           NavigationDestination(
             icon: Icon(Icons.chat_bubble_outline),

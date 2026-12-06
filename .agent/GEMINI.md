@@ -12,7 +12,7 @@
 1. **CSV Parsing**: Any Logic/Regex changes.
 2. **Exclusions**: `excludeFromOverview` logic.
 3. **Categorization**: `CategorizationService` & rules. See `.agent/categorization_rules.md`.
-4. **Trips**: `tripId` parser priority, `matchKnownTrip`, estimation exclusion. Tests in `test/features/trips/`, `test/parsers/`.
+4. **Projects**: `projectId` parser priority (tag → `matchKnownProject` → category matchers), estimation exclusion, dashboard toggles. Tests in `test/features/projects/`, `test/parsers/`. Golden safety nets (`special_costs_golden_test.dart`, `dashboard/dashboard_totals_golden_test.dart`) must stay green; regenerate only for intended changes with `UPDATE_GOLDENS=1`.
 
 ## ⚡️ Quick Context
 - **Stack**: Flutter, Riverpod (Generator), GoRouter, Freezed, fl_chart, Intl.
@@ -20,4 +20,5 @@
 - **Parsing**:
   - **Nordea**: Semicolon, `yyyy/MM/dd`, Filter internal transfers (`_isInternalTransfer`).
   - **Mastercard**: Semicolon, `yyyy-MM-dd`, Section-based ("Köp/uttag"), Inverted amounts.
-- **Trips**: `Transaction.tripId` only groups spend for the dashboard trip total; it does **NOT** affect category. Hardcode via `knownTripTransactions` in `trips/domain/trip.dart`; category overrides/rules for trip transactions are added normally.
+- **Projects** (trips, kitchen renovation, big purchases): `Transaction.projectId` groups special costs and lets the user toggle them out of dashboard totals; it does **NOT** affect category. Defined in `projects/domain/project.dart` (`allProjects`, `knownProjectTransactions`, category `matchers`); category overrides/rules for project transactions are added normally.
+- **Loans**: `income/loan` is borrowed money, not income → always `excludeFromOverview` (`TransactionCsvParser.isExcludedCategory`).

@@ -40,9 +40,9 @@ RouteBase get $bottomNavigationShell => StatefulShellRouteData.$route(
     StatefulShellBranchData.$branch(
       routes: [
         GoRouteData.$route(
-          path: '/trips',
+          path: '/projects',
           hasOverriddenOnExit: false,
-          factory: $TripsRoute._fromState,
+          factory: $ProjectsRoute._fromState,
         ),
       ],
     ),
@@ -194,11 +194,11 @@ mixin $ExpenseDetailRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin $TripsRoute on GoRouteData {
-  static TripsRoute _fromState(GoRouterState state) => const TripsRoute();
+mixin $ProjectsRoute on GoRouteData {
+  static ProjectsRoute _fromState(GoRouterState state) => const ProjectsRoute();
 
   @override
-  String get location => GoRouteData.$location('/trips');
+  String get location => GoRouteData.$location('/projects');
 
   @override
   void go(BuildContext context) => context.go(location);

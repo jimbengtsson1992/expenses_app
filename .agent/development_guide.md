@@ -21,13 +21,14 @@ fvm flutter run
    - `newCat('Display', 0xFF..., 'emoji')`.
 2. Update `CategorizationService` & `test/`. See `.agent/categorization_rules.md`.
 
-### Add Trip
-1. Add one const entry to `allTrips` in `lib/src/features/trips/domain/trip.dart` (`Trip(id: 'x-2027', name: 'X', emoji: '🏝')`). No codegen.
-2. Resor tab, dashboard card (only when the trip has transactions in the selected period) and tagging UI pick it up automatically. User tags transactions via transaction detail screen ("Resa").
-3. Tests: `test/features/trips/`, `test/features/transactions/data/user_rules_repository_test.dart`.
+### Add Project (trip, renovation, big purchase…)
+1. Add one const entry to `allProjects` in `lib/src/features/projects/domain/project.dart`, e.g. `Project(id: 'x-2027', name: 'X', emoji: '🏝', kind: ProjectKind.trip)`. No codegen. New projects are included in dashboard totals by default.
+2. Membership: user tags via transaction detail ("Projekt"), hardcoded `knownProjectTransactions`, and/or `matchers: [(category: …, subcategory: …)]` to claim a whole subcategory automatically (e.g. Köksrenovering claims `*/kitchenRenovation`). A subcategory should belong to at most one project.
+3. Projekt tab, dashboard card (only when it has transactions in the selected period) with include switch, and tagging UI pick it up automatically.
+4. Tests: `test/features/projects/`, `test/parsers/`, `test/features/transactions/data/user_rules_repository_test.dart`. Adding matchers changes `projectId` on real data → update `special_costs_golden_test.dart` expectations.
 
-### Hardcode Trip Tags (from export prompt)
-Add a `KnownTripTransaction(tripId:, descriptionContains:, amount:, year:, month:, day:)` to `knownTripTransactions` in `lib/src/features/trips/domain/trip.dart` for each `### Trip Assignments` line. The trip tag does not affect category; any override/keyword rule the export lists for the same transaction is added as usual. Test: `test/features/trips/known_trip_transactions_test.dart`.
+### Hardcode Project Tags (from export prompt)
+Add a `KnownProjectTransaction(projectId:, descriptionContains:, amount:, year:, month:, day:)` to `knownProjectTransactions` in `lib/src/features/projects/domain/project.dart` for each `### Project Assignments` line. The project tag does not affect category; any override/keyword rule the export lists for the same transaction is added as usual. Test: `test/features/projects/known_project_transactions_test.dart`.
 
 ### UI Dev
 - **Files**: `lib/src/features/.../presentation/`.

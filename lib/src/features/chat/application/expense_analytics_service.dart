@@ -1,4 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../../shared/domain/excluded_from_estimates.dart';
 import '../../transactions/data/expenses_providers.dart';
 import '../../transactions/domain/transaction.dart';
@@ -12,32 +13,30 @@ part 'expense_analytics_service.g.dart';
 @riverpod
 Future<ExpenseAnalytics> expenseAnalytics(Ref ref) async {
   final transactions = await ref.watch(expensesListProvider.future);
-  // Filter out excluded transactions and those excluded from estimates
+  // Filter out excluded transactions and special costs (projects etc.)
   final filtered = transactions
-      .where(
-        (t) =>
-            !t.excludeFromOverview &&
-            !isExcludedFromEstimates(t.category, t.subcategory),
-      )
+      .where((t) => !t.excludeFromOverview && !isSpecialCost(t))
       .toList();
   return ExpenseAnalyticsService().analyze(filtered);
 }
 
-/// Analytics for transactions that are excluded from regular estimates
-/// (one-time/unusual expenses like kitchen renovations, loans)
+/// Analytics for special costs excluded from regular estimates
+/// (project transactions such as trips and renovations, plus any
+/// category in `excludedFromEstimates`)
 @riverpod
 Future<ExpenseAnalytics> excludedExpenseAnalytics(Ref ref) async {
   final transactions = await ref.watch(expensesListProvider.future);
   // Only include transactions that are excluded from estimates
   final excluded = transactions
-      .where(
-        (t) =>
-            !t.excludeFromOverview &&
-            isExcludedFromEstimates(t.category, t.subcategory),
-      )
+      .where((t) => !t.excludeFromOverview && isSpecialCost(t))
       .toList();
   return ExpenseAnalyticsService().analyze(excluded);
 }
+
+/// Project-tagged or in `excludedFromEstimates` — kept apart from regular
+/// spending, same rule as `EstimationService`.
+bool isSpecialCost(Transaction t) =>
+    t.projectId != null || isExcludedFromEstimates(t.category, t.subcategory);
 
 class ExpenseAnalyticsService {
   ExpenseAnalytics analyze(List<Transaction> transactions) {

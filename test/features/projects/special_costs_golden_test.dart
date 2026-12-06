@@ -22,6 +22,13 @@ void main() {
         .toList();
   });
 
+  /// Expected project per group after the migration (null = no project).
+  const expectedProject = {
+    'kitchen_renovation': 'kok',
+    'renovation': 'renovering',
+    'loan': null,
+  };
+
   final groups = <String, bool Function(Transaction)>{
     'kitchen_renovation': (t) => t.subcategory == Subcategory.kitchenRenovation,
     'renovation': (t) =>
@@ -30,6 +37,12 @@ void main() {
     'loan': (t) =>
         t.category == Category.income && t.subcategory == Subcategory.loan,
   };
+
+  test('loan payouts are hidden from the overview (not income)', () {
+    final loans = all.where(groups['loan']!).toList();
+    expect(loans, isNotEmpty);
+    expect(loans.every((t) => t.excludeFromOverview), isTrue);
+  });
 
   for (final MapEntry(key: name, value: belongs) in groups.entries) {
     test('$name transactions match golden', () {
@@ -40,6 +53,14 @@ void main() {
         });
 
       expect(rows, isNotEmpty, reason: 'expected $name rows in real data');
+
+      for (final t in rows) {
+        expect(
+          t.projectId,
+          expectedProject[name],
+          reason: '${t.id} ${t.description}',
+        );
+      }
 
       final monthly = <String, Map<String, num>>{};
       for (final t in rows) {

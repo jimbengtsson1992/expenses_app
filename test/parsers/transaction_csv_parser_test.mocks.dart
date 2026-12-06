@@ -41,16 +41,11 @@ class MockCategorizationService extends _i1.Mock
     String? description,
     double? amount,
     DateTime? date,
-  ) =>
-      (super.noSuchMethod(
-            Invocation.method(#categorize, [description, amount, date]),
-            returnValue: (_i3.Category.housing, _i4.Subcategory.brfFee),
-            returnValueForMissingStub: (
-              _i3.Category.housing,
-              _i4.Subcategory.brfFee,
-            ),
-          )
-          as (_i3.Category, _i4.Subcategory));
+  ) => (super.noSuchMethod(
+    Invocation.method(#categorize, [description, amount, date]),
+    returnValue: (_i3.Category.housing, _i4.Subcategory.brfFee),
+    returnValueForMissingStub: (_i3.Category.housing, _i4.Subcategory.brfFee),
+  ) as (_i3.Category, _i4.Subcategory));
 }
 
 /// A class which mocks [UserRulesRepository].
@@ -67,155 +62,123 @@ class MockUserRulesRepository extends _i1.Mock
   @override
   (_i3.Category, _i4.Subcategory)? getOverride(String? transactionId) =>
       (super.noSuchMethod(
-            Invocation.method(#getOverride, [transactionId]),
-            returnValueForMissingStub: null,
-          )
-          as (_i3.Category, _i4.Subcategory)?);
+        Invocation.method(#getOverride, [transactionId]),
+        returnValueForMissingStub: null,
+      ) as (_i3.Category, _i4.Subcategory)?);
 
   @override
   (_i3.Category, _i4.Subcategory)? getRule(String? description) =>
       (super.noSuchMethod(
-            Invocation.method(#getRule, [description]),
-            returnValueForMissingStub: null,
-          )
-          as (_i3.Category, _i4.Subcategory)?);
+        Invocation.method(#getRule, [description]),
+        returnValueForMissingStub: null,
+      ) as (_i3.Category, _i4.Subcategory)?);
 
   @override
   Map<String, (_i3.Category, _i4.Subcategory)> getAllRules() =>
       (super.noSuchMethod(
-            Invocation.method(#getAllRules, []),
-            returnValue: <String, (_i3.Category, _i4.Subcategory)>{},
-            returnValueForMissingStub:
-                <String, (_i3.Category, _i4.Subcategory)>{},
-          )
-          as Map<String, (_i3.Category, _i4.Subcategory)>);
+        Invocation.method(#getAllRules, []),
+        returnValue: <String, (_i3.Category, _i4.Subcategory)>{},
+        returnValueForMissingStub: <String, (_i3.Category, _i4.Subcategory)>{},
+      ) as Map<String, (_i3.Category, _i4.Subcategory)>);
 
   @override
   Map<String, (_i3.Category, _i4.Subcategory)> getAllOverrides() =>
       (super.noSuchMethod(
-            Invocation.method(#getAllOverrides, []),
-            returnValue: <String, (_i3.Category, _i4.Subcategory)>{},
-            returnValueForMissingStub:
-                <String, (_i3.Category, _i4.Subcategory)>{},
-          )
-          as Map<String, (_i3.Category, _i4.Subcategory)>);
+        Invocation.method(#getAllOverrides, []),
+        returnValue: <String, (_i3.Category, _i4.Subcategory)>{},
+        returnValueForMissingStub: <String, (_i3.Category, _i4.Subcategory)>{},
+      ) as Map<String, (_i3.Category, _i4.Subcategory)>);
 
   @override
-  bool isExcluded(String? transactionId) =>
-      (super.noSuchMethod(
-            Invocation.method(#isExcluded, [transactionId]),
-            returnValue: false,
-            returnValueForMissingStub: false,
-          )
-          as bool);
+  bool isExcluded(String? transactionId) => (super.noSuchMethod(
+    Invocation.method(#isExcluded, [transactionId]),
+    returnValue: false,
+    returnValueForMissingStub: false,
+  ) as bool);
 
   @override
-  Set<String> getAllExclusions() =>
-      (super.noSuchMethod(
-            Invocation.method(#getAllExclusions, []),
-            returnValue: <String>{},
-            returnValueForMissingStub: <String>{},
-          )
-          as Set<String>);
+  Set<String> getAllExclusions() => (super.noSuchMethod(
+    Invocation.method(#getAllExclusions, []),
+    returnValue: <String>{},
+    returnValueForMissingStub: <String>{},
+  ) as Set<String>);
 
   @override
-  String? getTripId(String? transactionId) =>
-      (super.noSuchMethod(
-            Invocation.method(#getTripId, [transactionId]),
-            returnValueForMissingStub: null,
-          )
-          as String?);
+  String? getProjectId(String? transactionId) => (super.noSuchMethod(
+    Invocation.method(#getProjectId, [transactionId]),
+    returnValueForMissingStub: null,
+  ) as String?);
 
   @override
-  Map<String, String> getAllTripAssignments() =>
-      (super.noSuchMethod(
-            Invocation.method(#getAllTripAssignments, []),
-            returnValue: <String, String>{},
-            returnValueForMissingStub: <String, String>{},
-          )
-          as Map<String, String>);
+  Map<String, String> getAllProjectAssignments() => (super.noSuchMethod(
+    Invocation.method(#getAllProjectAssignments, []),
+    returnValue: <String, String>{},
+    returnValueForMissingStub: <String, String>{},
+  ) as Map<String, String>);
 
   @override
   _i6.Future<void> addOverride(
     String? transactionId,
     _i3.Category? category,
     _i4.Subcategory? subcategory,
-  ) =>
-      (super.noSuchMethod(
-            Invocation.method(#addOverride, [
-              transactionId,
-              category,
-              subcategory,
-            ]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  ) => (super.noSuchMethod(
+    Invocation.method(#addOverride, [transactionId, category, subcategory]),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
-  _i6.Future<void> removeOverride(String? transactionId) =>
-      (super.noSuchMethod(
-            Invocation.method(#removeOverride, [transactionId]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> removeOverride(String? transactionId) => (super.noSuchMethod(
+    Invocation.method(#removeOverride, [transactionId]),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
-  _i6.Future<void> assignTrip(String? transactionId, String? tripId) =>
+  _i6.Future<void> assignProject(String? transactionId, String? projectId) =>
       (super.noSuchMethod(
-            Invocation.method(#assignTrip, [transactionId, tripId]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+        Invocation.method(#assignProject, [transactionId, projectId]),
+        returnValue: _i6.Future<void>.value(),
+        returnValueForMissingStub: _i6.Future<void>.value(),
+      ) as _i6.Future<void>);
 
   @override
-  _i6.Future<void> clearTrip(String? transactionId) =>
-      (super.noSuchMethod(
-            Invocation.method(#clearTrip, [transactionId]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> clearProject(String? transactionId) => (super.noSuchMethod(
+    Invocation.method(#clearProject, [transactionId]),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
   _i6.Future<void> addRule(
     String? keyword,
     _i3.Category? category,
     _i4.Subcategory? subcategory,
-  ) =>
-      (super.noSuchMethod(
-            Invocation.method(#addRule, [keyword, category, subcategory]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  ) => (super.noSuchMethod(
+    Invocation.method(#addRule, [keyword, category, subcategory]),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
-  _i6.Future<void> removeRule(String? keyword) =>
-      (super.noSuchMethod(
-            Invocation.method(#removeRule, [keyword]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> removeRule(String? keyword) => (super.noSuchMethod(
+    Invocation.method(#removeRule, [keyword]),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 
   @override
   _i6.Future<void> toggleExclusion(String? transactionId) =>
       (super.noSuchMethod(
-            Invocation.method(#toggleExclusion, [transactionId]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+        Invocation.method(#toggleExclusion, [transactionId]),
+        returnValue: _i6.Future<void>.value(),
+        returnValueForMissingStub: _i6.Future<void>.value(),
+      ) as _i6.Future<void>);
 
   @override
-  _i6.Future<void> clearAll() =>
-      (super.noSuchMethod(
-            Invocation.method(#clearAll, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
+  _i6.Future<void> clearAll() => (super.noSuchMethod(
+    Invocation.method(#clearAll, []),
+    returnValue: _i6.Future<void>.value(),
+    returnValueForMissingStub: _i6.Future<void>.value(),
+  ) as _i6.Future<void>);
 }

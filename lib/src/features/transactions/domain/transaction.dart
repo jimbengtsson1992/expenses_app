@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+
 import 'category.dart';
 import 'subcategory.dart';
 import 'transaction_type.dart';
@@ -22,7 +23,7 @@ abstract class Transaction with _$Transaction {
     @Default(Subcategory.unknown) Subcategory subcategory,
     @Default(false) bool excludeFromOverview,
     String? rawCsvData,
-    String? tripId,
+    String? projectId,
   }) = _Transaction;
 
   factory Transaction.fromJson(Map<String, dynamic> json) =>

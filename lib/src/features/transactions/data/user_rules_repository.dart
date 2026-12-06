@@ -1,7 +1,9 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart' hide Category;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../domain/category.dart';
 import '../domain/subcategory.dart';
 
@@ -22,7 +24,9 @@ class UserRulesRepository {
   static const _overridesKey = 'categorization_overrides';
   static const _rulesKey = 'categorization_rules';
   static const _exclusionsKey = 'categorization_exclusions';
-  static const _tripAssignmentsKey = 'trip_assignments';
+  static const _projectAssignmentsKey = 'project_assignments';
+  // Pre-projects key (trips only); migrated to [_projectAssignmentsKey].
+  static const _legacyTripAssignmentsKey = 'trip_assignments';
 
   // ID -> {category: 'food', subcategory: 'groceries'}
   Map<String, (Category, Subcategory)> _overridesCache = {};
@@ -30,8 +34,8 @@ class UserRulesRepository {
   Map<String, (Category, Subcategory)> _rulesCache = {};
   // Set of ID
   Set<String> _exclusionsCache = {};
-  // ID -> trip id (see allTrips in trips/domain/trip.dart)
-  Map<String, String> _tripAssignmentsCache = {};
+  // ID -> project id (see allProjects in projects/domain/project.dart)
+  Map<String, String> _projectAssignmentsCache = {};
 
   void load() {
     // Load Overrides
@@ -71,18 +75,33 @@ class UserRulesRepository {
       _exclusionsCache = exclusionsList.toSet();
     }
 
-    // Load Trip Assignments
-    final tripAssignmentsJson = _prefs.getString(_tripAssignmentsKey);
-    if (tripAssignmentsJson != null) {
+    // Load Project Assignments (falling back to the legacy trip key)
+    final projectAssignmentsJson =
+        _prefs.getString(_projectAssignmentsKey) ??
+        _prefs.getString(_legacyTripAssignmentsKey);
+    if (projectAssignmentsJson != null) {
       try {
-        final Map<String, dynamic> decoded = jsonDecode(tripAssignmentsJson);
-        _tripAssignmentsCache = decoded.map(
+        final Map<String, dynamic> decoded = jsonDecode(projectAssignmentsJson);
+        _projectAssignmentsCache = decoded.map(
           (key, value) => MapEntry(key, value as String),
         );
+        _migrateLegacyTripAssignments();
       } catch (e) {
-        debugPrint('Error loading trip assignments: $e');
+        debugPrint('Error loading project assignments: $e');
       }
     }
+  }
+
+  /// One-time move of trip tags saved before trips became projects.
+  void _migrateLegacyTripAssignments() {
+    if (!_prefs.containsKey(_legacyTripAssignmentsKey)) return;
+    if (!_prefs.containsKey(_projectAssignmentsKey)) {
+      _prefs.setString(
+        _projectAssignmentsKey,
+        jsonEncode(_projectAssignmentsCache),
+      );
+    }
+    _prefs.remove(_legacyTripAssignmentsKey);
   }
 
   // --- Public Getters (Sync) ---
@@ -118,11 +137,11 @@ class UserRulesRepository {
 
   Set<String> getAllExclusions() => Set.from(_exclusionsCache);
 
-  String? getTripId(String transactionId) =>
-      _tripAssignmentsCache[transactionId];
+  String? getProjectId(String transactionId) =>
+      _projectAssignmentsCache[transactionId];
 
-  Map<String, String> getAllTripAssignments() =>
-      Map.from(_tripAssignmentsCache);
+  Map<String, String> getAllProjectAssignments() =>
+      Map.from(_projectAssignmentsCache);
 
   // --- Public Setters (Async) ---
 
@@ -140,14 +159,14 @@ class UserRulesRepository {
     await _saveOverrides();
   }
 
-  Future<void> assignTrip(String transactionId, String tripId) async {
-    _tripAssignmentsCache[transactionId] = tripId;
-    await _saveTripAssignments();
+  Future<void> assignProject(String transactionId, String projectId) async {
+    _projectAssignmentsCache[transactionId] = projectId;
+    await _saveProjectAssignments();
   }
 
-  Future<void> clearTrip(String transactionId) async {
-    _tripAssignmentsCache.remove(transactionId);
-    await _saveTripAssignments();
+  Future<void> clearProject(String transactionId) async {
+    _projectAssignmentsCache.remove(transactionId);
+    await _saveProjectAssignments();
   }
 
   Future<void> addRule(
@@ -177,11 +196,12 @@ class UserRulesRepository {
     _overridesCache.clear();
     _rulesCache.clear();
     _exclusionsCache.clear();
-    _tripAssignmentsCache.clear();
+    _projectAssignmentsCache.clear();
     await _prefs.remove(_overridesKey);
     await _prefs.remove(_rulesKey);
     await _prefs.remove(_exclusionsKey);
-    await _prefs.remove(_tripAssignmentsKey);
+    await _prefs.remove(_projectAssignmentsKey);
+    await _prefs.remove(_legacyTripAssignmentsKey);
   }
 
   // --- Internal Persistence ---
@@ -210,10 +230,10 @@ class UserRulesRepository {
     await _prefs.setStringList(_exclusionsKey, _exclusionsCache.toList());
   }
 
-  Future<void> _saveTripAssignments() async {
+  Future<void> _saveProjectAssignments() async {
     await _prefs.setString(
-      _tripAssignmentsKey,
-      jsonEncode(_tripAssignmentsCache),
+      _projectAssignmentsKey,
+      jsonEncode(_projectAssignmentsCache),
     );
   }
 }

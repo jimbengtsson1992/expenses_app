@@ -11,7 +11,7 @@ import '../domain/category.dart';
 import '../domain/subcategory.dart';
 import '../application/categorization_service.dart';
 import 'user_rules_repository.dart';
-import '../../trips/domain/trip.dart';
+import '../../projects/domain/project.dart';
 
 enum MastercardSection { none, other, purchases }
 
@@ -30,17 +30,29 @@ class TransactionCsvParser {
   static const _csv = CsvDecoder(fieldDelimiter: ';');
   static final _dateRowPattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
-  /// Trip membership: user assignment (SharedPreferences) first, then the
-  /// hardcoded [knownTripTransactions]. Independent of category.
-  String? _resolveTripId(
+  /// Project membership, independent of category (category is only an
+  /// input for the lowest-priority matcher):
+  /// 1. user assignment (SharedPreferences)
+  /// 2. hardcoded [knownProjectTransactions]
+  /// 3. a project's category [Project.matchers]
+  String? _resolveProjectId(
     String id,
     String description,
     double amount,
     DateTime date,
+    Category category,
+    Subcategory subcategory,
   ) {
-    return _userRulesRepository.getTripId(id) ??
-        matchKnownTrip(description, amount, date);
+    return _userRulesRepository.getProjectId(id) ??
+        matchKnownProject(description, amount, date) ??
+        matchProjectByCategory(category, subcategory);
   }
+
+  /// Categories that are balance movements rather than earning/spending and
+  /// so never count in the overview (like internal transfers). A loan payout
+  /// is borrowed money, not income.
+  static bool isExcludedCategory(Category category, Subcategory subcategory) =>
+      category == Category.income && subcategory == Subcategory.loan;
 
   /// Categorize Priority:
   /// 1. Specific Override (ID based)
@@ -109,17 +121,25 @@ class TransactionCsvParser {
         idRegistry,
       );
 
-      final excludeFromOverview =
-          shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final tripId = _resolveTripId(id, description, amount, date);
-
       final (category, subcategory) = _resolveCategory(
         id,
         description,
         amount,
         date,
+      );
+
+      final excludeFromOverview =
+          shouldExcludeFromOverview(description, amount, date) ||
+          isExcludedCategory(category, subcategory) ||
+          _userRulesRepository.isExcluded(id);
+
+      final projectId = _resolveProjectId(
+        id,
+        description,
+        amount,
+        date,
+        category,
+        subcategory,
       );
 
       expenses.add(
@@ -134,7 +154,7 @@ class TransactionCsvParser {
           sourceFilename: filename,
           excludeFromOverview: excludeFromOverview,
           rawCsvData: row.join(';'),
-          tripId: tripId,
+          projectId: projectId,
         ),
       );
     }
@@ -210,17 +230,25 @@ class TransactionCsvParser {
         idRegistry,
       );
 
-      final excludeFromOverview =
-          shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final tripId = _resolveTripId(id, description, amount, date);
-
       final (category, subcategory) = _resolveCategory(
         id,
         description,
         amount,
         date,
+      );
+
+      final excludeFromOverview =
+          shouldExcludeFromOverview(description, amount, date) ||
+          isExcludedCategory(category, subcategory) ||
+          _userRulesRepository.isExcluded(id);
+
+      final projectId = _resolveProjectId(
+        id,
+        description,
+        amount,
+        date,
+        category,
+        subcategory,
       );
 
       expenses.add(
@@ -235,7 +263,7 @@ class TransactionCsvParser {
           sourceFilename: filename,
           excludeFromOverview: excludeFromOverview,
           rawCsvData: row.join(';'),
-          tripId: tripId,
+          projectId: projectId,
         ),
       );
     }
@@ -276,17 +304,25 @@ class TransactionCsvParser {
         idRegistry,
       );
 
-      final excludeFromOverview =
-          shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final tripId = _resolveTripId(id, description, amount, date);
-
       final (category, subcategory) = _resolveCategory(
         id,
         description,
         amount,
         date,
+      );
+
+      final excludeFromOverview =
+          shouldExcludeFromOverview(description, amount, date) ||
+          isExcludedCategory(category, subcategory) ||
+          _userRulesRepository.isExcluded(id);
+
+      final projectId = _resolveProjectId(
+        id,
+        description,
+        amount,
+        date,
+        category,
+        subcategory,
       );
 
       expenses.add(
@@ -301,7 +337,7 @@ class TransactionCsvParser {
           sourceFilename: filename,
           excludeFromOverview: excludeFromOverview,
           rawCsvData: row.join(';'),
-          tripId: tripId,
+          projectId: projectId,
         ),
       );
     }
@@ -454,7 +490,7 @@ class TransactionCsvParser {
       final accNum = acc.accountNumber;
       if (accNum == null) continue;
 
-      // Strip spaces from both sides to handle "3016 28 91261" vs "30162891261"
+      // Sproject spaces from both sides to handle "3016 28 91261" vs "30162891261"
       if (description.contains(accNum)) return true;
       if (description
           .replaceAll(' ', '')

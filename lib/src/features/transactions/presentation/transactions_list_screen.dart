@@ -1,8 +1,10 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+
 import '../../../common_widgets/net_result_badge.dart';
 
 import '../../shared/presentation/period_selector.dart';
@@ -148,12 +150,12 @@ class _TransactionsListScreenState
     final rules = rulesRepo.getAllRules();
     final overrides = rulesRepo.getAllOverrides();
     final exclusions = rulesRepo.getAllExclusions();
-    final tripAssignments = rulesRepo.getAllTripAssignments();
+    final projectAssignments = rulesRepo.getAllProjectAssignments();
     final hasAny =
         rules.isNotEmpty ||
         overrides.isNotEmpty ||
         exclusions.isNotEmpty ||
-        tripAssignments.isNotEmpty;
+        projectAssignments.isNotEmpty;
 
     // Fetch all transactions to look up details/CSV data for overrides
     // This ensures we have the data even if it's not in the current month view
@@ -172,7 +174,7 @@ class _TransactionsListScreenState
 
     if (!hasAny) {
       buffer.clear(); // Clear header
-      buffer.writeln('No rules, overrides, exclusions, or trip tags saved.');
+      buffer.writeln('No rules, overrides, exclusions, or project tags saved.');
     } else {
       // 1. General Rules
       if (rules.isNotEmpty) {
@@ -246,30 +248,30 @@ class _TransactionsListScreenState
         buffer.writeln();
       }
 
-      // 4. Trip Assignments
-      if (tripAssignments.isNotEmpty) {
-        buffer.writeln('### Trip Assignments');
+      // 4. Project Assignments
+      if (projectAssignments.isNotEmpty) {
+        buffer.writeln('### Project Assignments');
         buffer.writeln(
-          'Add each entry below to `knownTripTransactions` in `lib/src/features/trips/domain/trip.dart` '
-          'as a `KnownTripTransaction`. Matching is by description substring + amount + date. '
-          'A trip tag only groups the transaction under the trip; it does NOT affect its category. '
+          'Add each entry below to `knownProjectTransactions` in `lib/src/features/projects/domain/project.dart` '
+          'as a `KnownProjectTransaction`. Matching is by description substring + amount + date. '
+          'A project tag only groups the transaction under the project; it does NOT affect its category. '
           'If the same transaction also appears under Category Overrides or Keyword Rules above, add those as usual.',
         );
-        for (final entry in tripAssignments.entries) {
+        for (final entry in projectAssignments.entries) {
           final id = entry.key;
-          final tripId = entry.value;
+          final projectId = entry.value;
           final expense = expenseMap[id];
           if (expense != null) {
             final dateStr = DateFormat('yyyy-MM-dd').format(expense.date);
             buffer.writeln(
-              '- Trip `$tripId`: "${expense.description}" (Amount: ${expense.amount}, Date: $dateStr)',
+              '- Project `$projectId`: "${expense.description}" (Amount: ${expense.amount}, Date: $dateStr)',
             );
             buffer.writeln(
-              "  -> KnownTripTransaction(tripId: '$tripId', descriptionContains: '${expense.description}', amount: ${expense.amount}, year: ${expense.date.year}, month: ${expense.date.month}, day: ${expense.date.day})",
+              "  -> KnownProjectTransaction(projectId: '$projectId', descriptionContains: '${expense.description}', amount: ${expense.amount}, year: ${expense.date.year}, month: ${expense.date.month}, day: ${expense.date.day})",
             );
           } else {
             buffer.writeln(
-              '- Trip `$tripId`: Transaction ID `$id` (Details unknown)',
+              '- Project `$projectId`: Transaction ID `$id` (Details unknown)',
             );
           }
         }
@@ -667,9 +669,8 @@ class _TransactionsListScreenState
                             selected: isSelected,
                             onSelected: (_) => _toggleSubcategory(sub),
                             backgroundColor: Colors.black,
-                            selectedColor: Color(
-                              _filterCategory!.colorValue,
-                            ).withValues(alpha: 0.3),
+                            selectedColor: Color(_filterCategory!.colorValue)
+                                .withValues(alpha: 0.3),
                             checkmarkColor: Color(_filterCategory!.colorValue),
                           );
                         }).toList(),

@@ -30,7 +30,7 @@ void main() {
     required Subcategory subcategory,
     String description = 'Test transaction',
     bool excludeFromOverview = false,
-    String? tripId,
+    String? projectId,
   }) {
     return Transaction(
       id: 'id_${date.toIso8601String()}_$amount',
@@ -42,7 +42,7 @@ void main() {
       sourceAccount: Account.gemensamt,
       sourceFilename: 'test.csv',
       excludeFromOverview: excludeFromOverview,
-      tripId: tripId,
+      projectId: projectId,
     );
   }
 
@@ -157,7 +157,7 @@ void main() {
       expect(result.actualExpenses, 300);
     });
 
-    test('excludes trip-tagged transactions from actuals', () {
+    test('excludes project-tagged transactions from actuals', () {
       when(
         mockRecurringService.detectRecurringPatterns(
           any,
@@ -181,8 +181,8 @@ void main() {
           amount: -3000,
           category: Category.entertainment,
           subcategory: Subcategory.travel,
-          tripId: 'florence-2026',
-        ), // Trip-tagged: excluded
+          projectId: 'florence-2026',
+        ), // Project-tagged: excluded
       ];
 
       final result = service.calculateEstimate(period, transactions, now);
@@ -719,7 +719,7 @@ void main() {
       );
     });
 
-    test('excludes trip-tagged transactions from historical averages', () {
+    test('excludes project-tagged transactions from historical averages', () {
       when(
         mockRecurringService.detectRecurringPatterns(
           any,
@@ -739,13 +739,13 @@ void main() {
           category: Category.entertainment,
           subcategory: Subcategory.travel,
         ),
-        // Trip-tagged travel in January: excluded despite same category
+        // Project-tagged travel in January: excluded despite same category
         createTransaction(
           date: DateTime(2025, 1, 20),
           amount: -8000,
           category: Category.entertainment,
           subcategory: Subcategory.travel,
-          tripId: 'florence-2026',
+          projectId: 'florence-2026',
         ),
         // Normal travel in February: counts
         createTransaction(
@@ -760,7 +760,7 @@ void main() {
 
       expect(result, isNotNull);
 
-      // Average = (1000+2000)/2 = 1500 — the 8000 trip spend must not inflate it
+      // Average = (1000+2000)/2 = 1500 — the 8000 project spend must not inflate it
       final estimate = result!.categoryEstimates[Category.entertainment];
       expect(estimate, isNotNull);
       expect(estimate!.historicalAverage, 1500);

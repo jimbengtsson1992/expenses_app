@@ -47,12 +47,15 @@ if (col[2] == 'Specifikation') inSection = true;
 if (col[2].startsWith('Summa')) inSection = false;
 ```
 
-### Per-Row Priority (all 3 parsers, via `_resolveTripId` / `_resolveCategory` in `TransactionCsvParser`)
+### Per-Row Priority (all 3 parsers, via `_resolveCategory` / `_resolveProjectId` in `TransactionCsvParser`)
 ```dart
-tripId   = userRules.getTripId(id) ?? matchKnownTrip(desc, amount, date); // independent of category
-category = userRules.getOverride(id)            // 1. manual override wins
-        ?? userRules.getRule(desc)              // 2. user keyword rule
-        ?? categorizationService.categorize(...); // 3. code
+category  = userRules.getOverride(id)            // 1. manual override wins
+         ?? userRules.getRule(desc)              // 2. user keyword rule
+         ?? categorizationService.categorize(...); // 3. code
+excludeFromOverview = shouldExcludeFromOverview(...) || isExcludedCategory(category) /* income/loan */ || userRules.isExcluded(id);
+projectId = userRules.getProjectId(id)           // 1. manual tag
+         ?? matchKnownProject(desc, amount, date) // 2. hardcoded
+         ?? matchProjectByCategory(category);    // 3. project matchers — never changes category
 ```
 
 ### Amount Handling
@@ -68,4 +71,4 @@ bool _isInternalTransfer(String desc) {
 ```
 
 ## Routing (GoRouter)
-Type-safe routes via `go_router_builder`. `routes.dart`. Bottom-nav branch order in `@TypedStatefulShellRoute` **must** match `NavigationDestination` order in `common_widgets/scaffold_with_bottom_nav_bar.dart` (Översikt, Transaktioner, Resor, Fråga AI).
+Type-safe routes via `go_router_builder`. `routes.dart`. Bottom-nav branch order in `@TypedStatefulShellRoute` **must** match `NavigationDestination` order in `common_widgets/scaffold_with_bottom_nav_bar.dart` (Översikt, Transaktioner, Projekt, Fråga AI).

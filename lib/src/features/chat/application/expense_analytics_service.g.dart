@@ -46,16 +46,18 @@ final class ExpenseAnalyticsProvider
   }
 }
 
-String _$expenseAnalyticsHash() => r'96377bfed77cd6f0051a5dac93b6529f2cac01dd';
+String _$expenseAnalyticsHash() => r'56bff14b59a949490d3deb1ac5fea1d784c353d5';
 
-/// Analytics for transactions that are excluded from regular estimates
-/// (one-time/unusual expenses like kitchen renovations, loans)
+/// Analytics for special costs excluded from regular estimates
+/// (project transactions such as trips and renovations, plus any
+/// category in `excludedFromEstimates`)
 
 @ProviderFor(excludedExpenseAnalytics)
 final excludedExpenseAnalyticsProvider = ExcludedExpenseAnalyticsProvider._();
 
-/// Analytics for transactions that are excluded from regular estimates
-/// (one-time/unusual expenses like kitchen renovations, loans)
+/// Analytics for special costs excluded from regular estimates
+/// (project transactions such as trips and renovations, plus any
+/// category in `excludedFromEstimates`)
 
 final class ExcludedExpenseAnalyticsProvider
     extends
@@ -65,8 +67,9 @@ final class ExcludedExpenseAnalyticsProvider
           FutureOr<ExpenseAnalytics>
         >
     with $FutureModifier<ExpenseAnalytics>, $FutureProvider<ExpenseAnalytics> {
-  /// Analytics for transactions that are excluded from regular estimates
-  /// (one-time/unusual expenses like kitchen renovations, loans)
+  /// Analytics for special costs excluded from regular estimates
+  /// (project transactions such as trips and renovations, plus any
+  /// category in `excludedFromEstimates`)
   ExcludedExpenseAnalyticsProvider._()
     : super(
         from: null,
@@ -94,4 +97,4 @@ final class ExcludedExpenseAnalyticsProvider
 }
 
 String _$excludedExpenseAnalyticsHash() =>
-    r'9cabc9b7657511197f3d0f045880aeee06b70117';
+    r'ae858278263c69a5826bf53ef9cfc0c735a1ca88';

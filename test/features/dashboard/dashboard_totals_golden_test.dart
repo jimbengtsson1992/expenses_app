@@ -1,4 +1,5 @@
 import 'package:expenses/src/features/dashboard/application/dashboard_totals.dart';
+import 'package:expenses/src/features/projects/application/project_providers.dart';
 import 'package:expenses/src/features/shared/domain/excluded_from_estimates.dart';
 import 'package:expenses/src/features/transactions/domain/transaction.dart';
 import 'package:expenses/src/features/transactions/domain/transaction_type.dart';
@@ -6,10 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/real_data.dart';
 
-/// Per-month dashboard totals from the real CSVs with the "Renovering & Lån"
-/// switch on and off. The trips → projects migration must reproduce these
-/// numbers exactly ("on" = nothing excluded, "off" = kitchen, renovation and
-/// loan excluded).
+/// Per-month dashboard totals from the real CSVs with the old "Renovering &
+/// Lån" switch on and off, reproduced via project toggles ("on" = nothing
+/// excluded, "off" = Kök and Renovering excluded).
+///
+/// Only intended change from the migration: the 400 000 kr loan payout
+/// (2025-02) is hidden from the overview, so 2025-02 "on" income dropped by
+/// exactly that amount.
 ///
 /// Regenerate: UPDATE_GOLDENS=1 fvm flutter test test/features/dashboard/
 void main() {
@@ -25,9 +29,14 @@ void main() {
     }
   });
 
-  // Old inline rule from DashboardScreen.
+  // Old "Renovering & Lån" switch rule, kept as the reference the project
+  // toggles must reproduce.
   bool renovationAndLoanFilter(Transaction t) =>
       !isExcludedFromEstimates(t.category, t.subcategory);
+
+  // Projects that replaced the switch. The loan is no project: it is now
+  // hidden from the overview entirely (excludeFromOverview).
+  const oldSwitchProjects = {'kok', 'renovering'};
 
   Map<String, Object> summarize(DashboardTotals totals) => {
     'income': round2(totals.totalIncome),
@@ -75,11 +84,19 @@ void main() {
 
     for (final month in months) {
       final txs = byMonth[month]!;
+      // Project toggles: "on" = nothing excluded, "off" = the projects that
+      // replaced the old switch toggled off.
       final on = summarize(
-        computeDashboardTotals(txs, isIncluded: (_) => true),
+        computeDashboardTotals(
+          txs,
+          isIncluded: (t) => isIncludedInTotals(t, const {}),
+        ),
       );
       final off = summarize(
-        computeDashboardTotals(txs, isIncluded: renovationAndLoanFilter),
+        computeDashboardTotals(
+          txs,
+          isIncluded: (t) => isIncludedInTotals(t, oldSwitchProjects),
+        ),
       );
 
       expect(on, reference(txs, (_) => true), reason: '$month on');
