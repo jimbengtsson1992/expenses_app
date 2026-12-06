@@ -9,11 +9,9 @@ import '../../helpers/real_data.dart';
 
 /// Per-month dashboard totals from the real CSVs with the old "Renovering &
 /// Lån" switch on and off, reproduced via project toggles ("on" = nothing
-/// excluded, "off" = Köksrenovering excluded).
+/// excluded, "off" = Köksrenovering and its loan excluded).
 ///
-/// Intended changes vs. the original switch:
-/// - the 400 000 kr loan payout (2025-02) is hidden from the overview, so
-///   2025-02 "on" income dropped by exactly that amount;
+/// Intended change vs. the original switch:
 /// - housing/renovation is ordinary spending (no project), so 2026-08 "off"
 ///   expenses rose by the 1 907 kr handyman payment.
 ///
@@ -36,9 +34,8 @@ void main() {
   bool renovationAndLoanFilter(Transaction t) =>
       !isExcludedFromEstimates(t.category, t.subcategory);
 
-  // Projects that replaced the switch. The loan is no project: it is now
-  // hidden from the overview entirely (excludeFromOverview).
-  const oldSwitchProjects = {'kok'};
+  // Projects that replaced the switch.
+  const oldSwitchProjects = {'kok', 'lan-kok-2025'};
 
   Map<String, Object> summarize(DashboardTotals totals) => {
     'income': round2(totals.totalIncome),

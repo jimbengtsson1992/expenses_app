@@ -21,4 +21,4 @@
   - **Nordea**: Semicolon, `yyyy/MM/dd`, Filter internal transfers (`_isInternalTransfer`).
   - **Mastercard**: Semicolon, `yyyy-MM-dd`, Section-based ("Köp/uttag"), Inverted amounts.
 - **Projects** (trips, kitchen renovation, big purchases): `Transaction.projectId` groups special costs and lets the user toggle them out of dashboard totals; it does **NOT** affect category. Defined in `projects/domain/project.dart` (`allProjects`, `knownProjectTransactions`, category `matchers`); category overrides/rules for project transactions are added normally.
-- **Loans**: `income/loan` is borrowed money, not income → always `excludeFromOverview` (`TransactionCsvParser.isExcludedCategory`).
+- **Loans**: each loan payout is its **own project** (`kind: ProjectKind.loan`, `includedByDefault: false`), membership via `knownProjectTransactions` — never a category matcher, so loans don't merge.

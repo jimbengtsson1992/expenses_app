@@ -52,7 +52,7 @@ if (col[2].startsWith('Summa')) inSection = false;
 category  = userRules.getOverride(id)            // 1. manual override wins
          ?? userRules.getRule(desc)              // 2. user keyword rule
          ?? categorizationService.categorize(...); // 3. code
-excludeFromOverview = shouldExcludeFromOverview(...) || isExcludedCategory(category) /* income/loan */ || userRules.isExcluded(id);
+excludeFromOverview = shouldExcludeFromOverview(...) || userRules.isExcluded(id);
 projectId = userRules.getProjectId(id)           // 1. manual tag
          ?? matchKnownProject(desc, amount, date) // 2. hardcoded
          ?? matchProjectByCategory(category);    // 3. project matchers — never changes category

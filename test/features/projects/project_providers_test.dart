@@ -163,14 +163,35 @@ void main() {
       return (container, prefs);
     }
 
-    test('every project is included by default', () async {
+    test('projects follow includedByDefault (loans start excluded)', () async {
       final (container, _) = await makeContainer();
+      final notifier = container.read(excludedProjectsProvider.notifier);
 
+      expect(container.read(excludedProjectsProvider), {'lan-kok-2025'});
+      expect(notifier.isIncluded('kok'), isTrue);
+      expect(notifier.isIncluded('florence-2026'), isTrue);
+      expect(notifier.isIncluded('lan-kok-2025'), isFalse);
+    });
+
+    test('a default-off project can be switched on and back off', () async {
+      final (container, prefs) = await makeContainer();
+      final notifier = container.read(excludedProjectsProvider.notifier);
+
+      notifier.setIncluded('lan-kok-2025', included: true);
       expect(container.read(excludedProjectsProvider), isEmpty);
-      expect(
-        container.read(excludedProjectsProvider.notifier).isIncluded('kok'),
-        isTrue,
+      expect(prefs.getStringList('included_projects'), ['lan-kok-2025']);
+      expect(prefs.getStringList('excluded_projects'), isEmpty);
+
+      // Survives a restart.
+      final restarted = ProviderContainer(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
       );
+      addTearDown(restarted.dispose);
+      expect(restarted.read(excludedProjectsProvider), isEmpty);
+
+      notifier.setIncluded('lan-kok-2025', included: false);
+      expect(container.read(excludedProjectsProvider), {'lan-kok-2025'});
+      expect(prefs.getStringList('included_projects'), isEmpty);
     });
 
     test('toggling persists and can be reverted', () async {
@@ -178,11 +199,11 @@ void main() {
       final notifier = container.read(excludedProjectsProvider.notifier);
 
       notifier.setIncluded('kok', included: false);
-      expect(container.read(excludedProjectsProvider), {'kok'});
+      expect(container.read(excludedProjectsProvider), {'kok', 'lan-kok-2025'});
       expect(prefs.getStringList('excluded_projects'), ['kok']);
 
       notifier.setIncluded('kok', included: true);
-      expect(container.read(excludedProjectsProvider), isEmpty);
+      expect(container.read(excludedProjectsProvider), {'lan-kok-2025'});
       expect(prefs.getStringList('excluded_projects'), isEmpty);
     });
 
@@ -194,6 +215,7 @@ void main() {
       expect(container.read(excludedProjectsProvider), {
         'kok',
         'florence-2026',
+        'lan-kok-2025',
       });
     });
   });

@@ -2,7 +2,7 @@ import '../../transactions/domain/category.dart';
 import '../../transactions/domain/subcategory.dart';
 
 /// What sort of special cost a project is. Only used for display/grouping.
-enum ProjectKind { trip, renovation, purchase, other }
+enum ProjectKind { trip, renovation, purchase, loan, other }
 
 /// A bigger, special cost (trip, renovation, large purchase…) whose
 /// transactions are grouped so the total can be tracked — within a month or
@@ -20,6 +20,7 @@ class Project {
     this.emoji = '✈️',
     this.kind = ProjectKind.other,
     this.matchers = const [],
+    this.includedByDefault = true,
   });
 
   final String id;
@@ -30,6 +31,11 @@ class Project {
   /// Category/subcategory pairs whose transactions automatically belong to
   /// this project (lowest priority, after manual tags and known transactions).
   final List<ProjectMatcher> matchers;
+
+  /// Whether the project counts in dashboard totals until the user toggles
+  /// it. False for loans: borrowed money isn't earnings, so it's hidden
+  /// unless explicitly switched on.
+  final bool includedByDefault;
 
   bool matchesCategory(Category category, Subcategory subcategory) => matchers
       .any((m) => m.category == category && m.subcategory == subcategory);
@@ -47,6 +53,15 @@ const allProjects = [
       (category: Category.housing, subcategory: Subcategory.kitchenRenovation),
       (category: Category.income, subcategory: Subcategory.kitchenRenovation),
     ],
+  ),
+  // One project per loan (never a category matcher, so future loans don't
+  // merge into this one). Members via knownProjectTransactions.
+  Project(
+    id: 'lan-kok-2025',
+    name: 'Lån köksrenovering',
+    emoji: '🏦',
+    kind: ProjectKind.loan,
+    includedByDefault: false,
   ),
   Project(
     id: 'florence-2026',
@@ -115,6 +130,14 @@ const knownProjectTransactions = <KnownProjectTransaction>[
   //   amount: -2450.0,
   //   year: 2026, month: 6, day: 12,
   // ),
+  KnownProjectTransaction(
+    projectId: 'lan-kok-2025',
+    descriptionContains: 'Insättning',
+    amount: 400000.0,
+    year: 2025,
+    month: 2,
+    day: 3,
+  ),
   KnownProjectTransaction(
     projectId: 'florence-2026',
     descriptionContains: 'DISCOVERCARS',

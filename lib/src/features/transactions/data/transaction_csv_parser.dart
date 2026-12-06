@@ -48,12 +48,6 @@ class TransactionCsvParser {
         matchProjectByCategory(category, subcategory);
   }
 
-  /// Categories that are balance movements rather than earning/spending and
-  /// so never count in the overview (like internal transfers). A loan payout
-  /// is borrowed money, not income.
-  static bool isExcludedCategory(Category category, Subcategory subcategory) =>
-      category == Category.income && subcategory == Subcategory.loan;
-
   /// Categorize Priority:
   /// 1. Specific Override (ID based)
   /// 2. User Rule (Description based)
@@ -130,7 +124,6 @@ class TransactionCsvParser {
 
       final excludeFromOverview =
           shouldExcludeFromOverview(description, amount, date) ||
-          isExcludedCategory(category, subcategory) ||
           _userRulesRepository.isExcluded(id);
 
       final projectId = _resolveProjectId(
@@ -239,7 +232,6 @@ class TransactionCsvParser {
 
       final excludeFromOverview =
           shouldExcludeFromOverview(description, amount, date) ||
-          isExcludedCategory(category, subcategory) ||
           _userRulesRepository.isExcluded(id);
 
       final projectId = _resolveProjectId(
@@ -313,7 +305,6 @@ class TransactionCsvParser {
 
       final excludeFromOverview =
           shouldExcludeFromOverview(description, amount, date) ||
-          isExcludedCategory(category, subcategory) ||
           _userRulesRepository.isExcluded(id);
 
       final projectId = _resolveProjectId(

@@ -584,7 +584,7 @@ Datum;Händelse;Referens;Belopp
       });
 
       test(
-        'income/loan is hidden from the overview (borrowed, not earned)',
+        'the 400k loan payout joins its own loan project and is not hidden',
         () {
           when(mockCategorizationService.categorize(any, any, any))
               .thenReturn((Category.income, Subcategory.loan));
@@ -598,10 +598,29 @@ Datum;Händelse;Referens;Belopp
               )
               .single;
 
-          expect(t.excludeFromOverview, isTrue);
-          expect(t.projectId, isNull);
+          expect(t.excludeFromOverview, isFalse);
+          expect(t.projectId, 'lan-kok-2025');
+          expect(t.category, Category.income);
+          expect(t.subcategory, Subcategory.loan);
         },
       );
+
+      test('another loan payout does not join that loan project', () {
+        when(mockCategorizationService.categorize(any, any, any))
+            .thenReturn((Category.income, Subcategory.loan));
+
+        final t = parser
+            .parseNordeaCsv(
+              'Bokföringsdag;Belopp;Avsändare;Mottagare;Namn;Rubrik;Saldo;Valuta;\n'
+                  '2026/05/10;100000,00;;1127 25 18949;;Insättning;100000,00;SEK;\n',
+              'PERSONKONTO 1127 25 18949 - test.csv',
+              {},
+            )
+            .single;
+
+        expect(t.projectId, isNull);
+        expect(t.excludeFromOverview, isFalse);
+      });
 
       test('generates stable unique ids for identical transactions', () {
         const csvContent = '''

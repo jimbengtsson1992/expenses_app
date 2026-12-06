@@ -95,18 +95,27 @@ final class ProjectTransactionsFamily extends $Family
   String toString() => r'projectTransactionsProvider';
 }
 
-/// Projects the user has toggled out of the dashboard totals. Empty by
-/// default: every project (including newly added ones) is included.
+/// Ids of projects currently left out of the dashboard totals.
+///
+/// Each project starts from its [Project.includedByDefault] (true for most,
+/// false for loans); the user's toggles are stored as explicit overrides in
+/// both directions, so new projects follow their default automatically.
 
 @ProviderFor(ExcludedProjects)
 final excludedProjectsProvider = ExcludedProjectsProvider._();
 
-/// Projects the user has toggled out of the dashboard totals. Empty by
-/// default: every project (including newly added ones) is included.
+/// Ids of projects currently left out of the dashboard totals.
+///
+/// Each project starts from its [Project.includedByDefault] (true for most,
+/// false for loans); the user's toggles are stored as explicit overrides in
+/// both directions, so new projects follow their default automatically.
 final class ExcludedProjectsProvider
     extends $NotifierProvider<ExcludedProjects, Set<String>> {
-  /// Projects the user has toggled out of the dashboard totals. Empty by
-  /// default: every project (including newly added ones) is included.
+  /// Ids of projects currently left out of the dashboard totals.
+  ///
+  /// Each project starts from its [Project.includedByDefault] (true for most,
+  /// false for loans); the user's toggles are stored as explicit overrides in
+  /// both directions, so new projects follow their default automatically.
   ExcludedProjectsProvider._()
     : super(
         from: null,
@@ -134,10 +143,13 @@ final class ExcludedProjectsProvider
   }
 }
 
-String _$excludedProjectsHash() => r'43f947cf1d41b20e71c15a68aa898ff9960b2172';
+String _$excludedProjectsHash() => r'3e1b32ed92d2d3be8b6955ed7d0657348395d1d8';
 
-/// Projects the user has toggled out of the dashboard totals. Empty by
-/// default: every project (including newly added ones) is included.
+/// Ids of projects currently left out of the dashboard totals.
+///
+/// Each project starts from its [Project.includedByDefault] (true for most,
+/// false for loans); the user's toggles are stored as explicit overrides in
+/// both directions, so new projects follow their default automatically.
 
 abstract class _$ExcludedProjects extends $Notifier<Set<String>> {
   Set<String> build();

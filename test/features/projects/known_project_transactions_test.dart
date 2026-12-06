@@ -179,6 +179,22 @@ void main() {
       );
     });
 
+    test(
+      'the 2025-02-03 400k payout is its own loan project, off by default',
+      () {
+        expect(
+          matchKnownProject('Insättning', 400000.0, DateTime(2025, 2, 3)),
+          'lan-kok-2025',
+        );
+        expect(
+          matchKnownProject('Insättning', 400000.0, DateTime(2025, 2, 4)),
+          isNull,
+        );
+        expect(projectById('lan-kok-2025')!.includedByDefault, isFalse);
+        expect(projectById('lan-kok-2025')!.kind, ProjectKind.loan);
+      },
+    );
+
     test('project ids are unique', () {
       final ids = allProjects.map((p) => p.id).toList();
       expect(ids.toSet().length, ids.length);

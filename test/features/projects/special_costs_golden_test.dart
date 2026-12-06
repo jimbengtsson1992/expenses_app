@@ -26,7 +26,7 @@ void main() {
   const expectedProject = {
     'kitchen_renovation': 'kok',
     'renovation': null, // ordinary housing cost, not a project
-    'loan': null,
+    'loan': 'lan-kok-2025', // one project per loan, via known transaction
   };
 
   final groups = <String, bool Function(Transaction)>{
@@ -38,10 +38,10 @@ void main() {
         t.category == Category.income && t.subcategory == Subcategory.loan,
   };
 
-  test('loan payouts are hidden from the overview (not income)', () {
+  test('loan payout is a toggleable project, not hidden', () {
     final loans = all.where(groups['loan']!).toList();
     expect(loans, isNotEmpty);
-    expect(loans.every((t) => t.excludeFromOverview), isTrue);
+    expect(loans.any((t) => t.excludeFromOverview), isFalse);
   });
 
   for (final MapEntry(key: name, value: belongs) in groups.entries) {
