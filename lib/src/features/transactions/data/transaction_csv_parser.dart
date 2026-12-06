@@ -31,8 +31,9 @@ class TransactionCsvParser {
   static final _dateRowPattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
   /// Project membership, independent of category (category is only an
-  /// input for the lowest-priority matcher):
-  /// 1. user assignment (SharedPreferences)
+  /// input for the lowest-priority matcher). The first rule that applies
+  /// wins; [noProjectId] from 1 or 2 means "no project" and stops the chain.
+  /// 1. user assignment (SharedPreferences), if it names a known project
   /// 2. hardcoded [knownProjectTransactions]
   /// 3. a project's category [Project.matchers]
   String? _resolveProjectId(
@@ -43,9 +44,16 @@ class TransactionCsvParser {
     Category category,
     Subcategory subcategory,
   ) {
-    return _userRulesRepository.getProjectId(id) ??
-        matchKnownProject(description, amount, date) ??
-        matchProjectByCategory(category, subcategory);
+    final tagged = _userRulesRepository.getProjectId(id);
+    // Tags to projects that no longer exist fall through to the code rules.
+    final useTag =
+        tagged != null &&
+        (tagged == noProjectId || projectById(tagged) != null);
+    final resolved = useTag
+        ? tagged
+        : matchKnownProject(description, amount, date) ??
+              matchProjectByCategory(category, subcategory);
+    return resolved == noProjectId ? null : resolved;
   }
 
   /// Categorize Priority:

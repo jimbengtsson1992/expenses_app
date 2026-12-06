@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../domain/category.dart';
 import '../domain/subcategory.dart';
+import '../../projects/domain/project.dart';
 
 part 'user_rules_repository.g.dart';
 
@@ -162,10 +163,10 @@ class UserRulesRepository {
     await _saveProjectAssignments();
   }
 
-  Future<void> clearProject(String transactionId) async {
-    _projectAssignmentsCache.remove(transactionId);
-    await _saveProjectAssignments();
-  }
+  /// Marks the transaction as explicitly having no project ([noProjectId]),
+  /// so it also leaves projects it would get from matchers or known entries.
+  Future<void> clearProject(String transactionId) =>
+      assignProject(transactionId, noProjectId);
 
   Future<void> addRule(
     String keyword,

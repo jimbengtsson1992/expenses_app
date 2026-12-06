@@ -39,6 +39,11 @@ class Project {
 
 typedef ProjectMatcher = ({Category category, Subcategory subcategory});
 
+/// Project id meaning "explicitly no project". Stored by "Inget projekt" in
+/// the app (and usable in [knownProjectTransactions]) so a transaction can
+/// opt out of a project it would otherwise get from a matcher or known entry.
+const noProjectId = '';
+
 const allProjects = [
   Project(
     id: 'kok',

@@ -7,15 +7,17 @@ import '../domain/project.dart';
 part 'project_providers.g.dart';
 
 /// Groups project-tagged transactions by [Transaction.projectId], dropping
-/// untagged ones. Input order is preserved within each group (date-desc from the
-/// repository). Pass a period-filtered list to get per-period groups.
+/// untagged ones and rows hidden from the overview (so a card's total equals
+/// what its toggle removes from the dashboard). Input order is preserved
+/// within each group (date-desc from the repository). Pass a period-filtered
+/// list to get per-period groups.
 Map<String, List<Transaction>> groupByProject(
   Iterable<Transaction> transactions,
 ) {
   final groups = <String, List<Transaction>>{};
   for (final t in transactions) {
     final projectId = t.projectId;
-    if (projectId == null) continue;
+    if (projectId == null || t.excludeFromOverview) continue;
     groups.putIfAbsent(projectId, () => []).add(t);
   }
   return groups;

@@ -1,3 +1,4 @@
+import 'package:expenses/src/features/projects/domain/project.dart';
 import 'package:expenses/src/features/transactions/data/user_rules_repository.dart';
 import 'package:expenses/src/features/transactions/domain/category.dart';
 import 'package:expenses/src/features/transactions/domain/subcategory.dart';
@@ -29,12 +30,12 @@ void main() {
       expect(repo.getAllProjectAssignments(), {'tx1': 'florence-2026'});
     });
 
-    test('clearProject removes the assignment', () async {
+    test('clearProject stores an explicit "no project" marker', () async {
       await repo.assignProject('tx1', 'florence-2026');
       await repo.clearProject('tx1');
 
-      expect(repo.getProjectId('tx1'), isNull);
-      expect(repo.getAllProjectAssignments(), isEmpty);
+      expect(repo.getProjectId('tx1'), noProjectId);
+      expect(repo.getAllProjectAssignments(), {'tx1': noProjectId});
     });
 
     test('project assignments persist across a reload', () async {
