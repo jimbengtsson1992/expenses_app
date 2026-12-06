@@ -739,11 +739,11 @@
     },
     "off": {
       "income": 81745.0,
-      "expenses": 75558.48,
+      "expenses": 77465.48,
       "expenseCategories": {
         "fees": 2952.0,
         "food": 14365.64,
-        "housing": 22572.0,
+        "housing": 24479.0,
         "transport": 10685.12,
         "other": 1177.0,
         "entertainment": 2952.2,

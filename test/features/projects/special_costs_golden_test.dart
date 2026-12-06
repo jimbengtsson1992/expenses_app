@@ -25,7 +25,7 @@ void main() {
   /// Expected project per group after the migration (null = no project).
   const expectedProject = {
     'kitchen_renovation': 'kok',
-    'renovation': 'renovering',
+    'renovation': null, // ordinary housing cost, not a project
     'loan': null,
   };
 

@@ -263,8 +263,8 @@ void main() {
       },
     );
 
-    test('excludes every renovation/loan combination from actuals '
-        '(income/kitchenRenovation, housing/renovation, income/loan)', () {
+    test('excludes kitchen renovation income and loans from actuals, '
+        'but counts ordinary housing/renovation', () {
       when(
         mockRecurringService.detectRecurringPatterns(
           any,
@@ -294,7 +294,7 @@ void main() {
           amount: -1907,
           category: Category.housing,
           subcategory: Subcategory.renovation,
-        ), // Excluded
+        ), // Counted: ordinary housing cost
         createTransaction(
           date: DateTime(2025, 2, 7),
           amount: 30000,
@@ -313,8 +313,8 @@ void main() {
 
       expect(result, isNotNull);
       expect(result!.actualIncome, 30000);
-      expect(result.actualExpenses, 200);
-      expect(result.categoryEstimates[Category.housing]?.actual ?? 0, 0);
+      expect(result.actualExpenses, 200 + 1907);
+      expect(result.categoryEstimates[Category.housing]?.actual, 1907);
     });
 
     test('populates categoryActuals correctly', () {

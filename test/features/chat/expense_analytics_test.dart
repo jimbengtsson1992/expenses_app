@@ -154,38 +154,44 @@ void main() {
     tearDown(() => container.dispose());
 
     test(
-      'kitchen renovation, renovation and loan stay out of regular analytics',
+      'kitchen renovation and loan stay out of regular analytics; '
+      'ordinary renovation counts',
       () async {
         final regular = await container.read(expenseAnalyticsProvider.future);
 
-        expect(regular.totalExpenses, 500);
+        expect(regular.totalExpenses, 500 + 1907);
         expect(regular.totalIncome, 30000);
         expect(
           regular.compactTransactions
-              .where((l) => l.endsWith(';food') || l.endsWith(';salary'))
+              .where(
+                (l) =>
+                    l.endsWith(';food') ||
+                    l.endsWith(';salary') ||
+                    l.endsWith(';reno'),
+              )
               .length,
-          2,
+          3,
         );
-        expect(regular.compactTransactions.length, 2);
+        expect(regular.compactTransactions.length, 3);
       },
     );
 
     test(
-      'excluded analytics contain exactly the renovation/loan rows',
+      'excluded analytics contain exactly the kitchen renovation/loan rows',
       () async {
         final excluded = await container.read(
           excludedExpenseAnalyticsProvider.future,
         );
 
-        expect(excluded.totalExpenses, 90000 + 1907);
+        expect(excluded.totalExpenses, 90000);
         expect(excluded.totalIncome, 15000 + 400000);
-        expect(excluded.compactTransactions.length, 4);
+        expect(excluded.compactTransactions.length, 3);
         final summary = excluded.monthSummaries.single;
         expect(
           summary.subcategoryBreakdown[Subcategory.kitchenRenovation],
           90000,
         );
-        expect(summary.subcategoryBreakdown[Subcategory.renovation], 1907);
+        expect(summary.subcategoryBreakdown[Subcategory.renovation], isNull);
       },
     );
   });

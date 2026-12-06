@@ -164,10 +164,10 @@ void main() {
       );
     });
 
-    test('housing renovation belongs to renovering', () {
+    test('ordinary housing renovation is not a project', () {
       expect(
         matchProjectByCategory(Category.housing, Subcategory.renovation),
-        'renovering',
+        isNull,
       );
     });
 

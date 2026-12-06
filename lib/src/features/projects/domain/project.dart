@@ -49,15 +49,6 @@ const allProjects = [
     ],
   ),
   Project(
-    id: 'renovering',
-    name: 'Renovering',
-    emoji: '🔨',
-    kind: ProjectKind.renovation,
-    matchers: [
-      (category: Category.housing, subcategory: Subcategory.renovation),
-    ],
-  ),
-  Project(
     id: 'florence-2026',
     name: 'Florens',
     emoji: '🇮🇹',
