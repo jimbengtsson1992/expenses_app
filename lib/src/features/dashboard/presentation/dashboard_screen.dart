@@ -15,6 +15,7 @@ import '../../trips/application/trip_providers.dart';
 import '../../trips/domain/trip.dart';
 import '../../trips/presentation/trip_card.dart';
 
+import '../application/dashboard_totals.dart';
 import '../application/date_period_provider.dart';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -92,89 +93,26 @@ class _DashboardContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Calculate Totals
-    double totalIncome = 0;
-    double totalExpenses = 0;
-
-    final categoryTotals = <Category, double>{};
-    final incomeCategoryTotals = <Category, double>{};
-
-    final categoryCounts = <Category, int>{};
-    final incomeCategoryCounts = <Category, int>{};
-
-    // Map<Category, Map<Subcategory, double>>
-    final expenseSubcategoryTotals = <Category, Map<Subcategory, double>>{};
-    final incomeSubcategoryTotals = <Category, Map<Subcategory, double>>{};
-
-    final expenseSubcategoryCounts = <Category, Map<Subcategory, int>>{};
-    final incomeSubcategoryCounts = <Category, Map<Subcategory, int>>{};
-
     final includeRenovationAndLoan = ref.watch(
       dashboardIncludeRenovationAndLoanProvider,
     );
 
-    for (final e in expenses) {
-      if (e.excludeFromOverview) continue;
-
-      if (!includeRenovationAndLoan) {
-        if (isExcludedFromEstimates(e.category, e.subcategory)) {
-          continue;
-        }
-      }
-
-      if (e.type == TransactionType.income) {
-        totalIncome += e.amount.abs();
-        incomeCategoryTotals.update(
-          e.category,
-          (val) => val + e.amount.abs(),
-          ifAbsent: () => e.amount.abs(),
-        );
-        incomeCategoryCounts.update(
-          e.category,
-          (val) => val + 1,
-          ifAbsent: () => 1,
-        );
-
-        if (!incomeSubcategoryTotals.containsKey(e.category)) {
-          incomeSubcategoryTotals[e.category] = {};
-          incomeSubcategoryCounts[e.category] = {};
-        }
-        incomeSubcategoryTotals[e.category]!.update(
-          e.subcategory,
-          (val) => val + e.amount.abs(),
-          ifAbsent: () => e.amount.abs(),
-        );
-        incomeSubcategoryCounts[e.category]!.update(
-          e.subcategory,
-          (val) => val + 1,
-          ifAbsent: () => 1,
-        );
-      } else {
-        // Expense transaction
-        totalExpenses += e.amount.abs();
-        categoryTotals.update(
-          e.category,
-          (val) => val + e.amount.abs(),
-          ifAbsent: () => e.amount.abs(),
-        );
-        categoryCounts.update(e.category, (val) => val + 1, ifAbsent: () => 1);
-
-        if (!expenseSubcategoryTotals.containsKey(e.category)) {
-          expenseSubcategoryTotals[e.category] = {};
-          expenseSubcategoryCounts[e.category] = {};
-        }
-        expenseSubcategoryTotals[e.category]!.update(
-          e.subcategory,
-          (val) => val + e.amount.abs(),
-          ifAbsent: () => e.amount.abs(),
-        );
-        expenseSubcategoryCounts[e.category]!.update(
-          e.subcategory,
-          (val) => val + 1,
-          ifAbsent: () => 1,
-        );
-      }
-    }
+    final totals = computeDashboardTotals(
+      expenses,
+      isIncluded: (e) =>
+          includeRenovationAndLoan ||
+          !isExcludedFromEstimates(e.category, e.subcategory),
+    );
+    final totalIncome = totals.totalIncome;
+    final totalExpenses = totals.totalExpenses;
+    final categoryTotals = totals.categoryTotals;
+    final incomeCategoryTotals = totals.incomeCategoryTotals;
+    final categoryCounts = totals.categoryCounts;
+    final incomeCategoryCounts = totals.incomeCategoryCounts;
+    final expenseSubcategoryTotals = totals.expenseSubcategoryTotals;
+    final incomeSubcategoryTotals = totals.incomeSubcategoryTotals;
+    final expenseSubcategoryCounts = totals.expenseSubcategoryCounts;
+    final incomeSubcategoryCounts = totals.incomeSubcategoryCounts;
 
     final netResult = totalIncome - totalExpenses;
 

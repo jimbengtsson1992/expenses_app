@@ -1,0 +1,301 @@
+{
+  "count": 28,
+  "totalExpenses": 626122.35,
+  "totalIncome": 26260.0,
+  "monthly": {
+    "2025-01": {
+      "count": 3,
+      "expenses": 43938.25,
+      "income": 0.0
+    },
+    "2025-03": {
+      "count": 1,
+      "expenses": 80456.0,
+      "income": 0.0
+    },
+    "2025-04": {
+      "count": 5,
+      "expenses": 215127.1,
+      "income": 15000.0
+    },
+    "2025-05": {
+      "count": 7,
+      "expenses": 142411.0,
+      "income": 0.0
+    },
+    "2025-06": {
+      "count": 7,
+      "expenses": 98501.0,
+      "income": 0.0
+    },
+    "2025-07": {
+      "count": 1,
+      "expenses": 0.0,
+      "income": 2000.0
+    },
+    "2025-08": {
+      "count": 3,
+      "expenses": 45689.0,
+      "income": 2500.0
+    },
+    "2025-10": {
+      "count": 1,
+      "expenses": 0.0,
+      "income": 6760.0
+    }
+  },
+  "rows": [
+    {
+      "id": "0cec06b388e0cdad",
+      "date": "2025-01-02",
+      "amount": -21694.0,
+      "description": "ELGIGANTEN.SE",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "c6500e1b66737bae",
+      "date": "2025-01-02",
+      "amount": -14744.25,
+      "description": "SVEA*GRANSBYGDEN.S",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "63392a3682ad249f",
+      "date": "2025-01-27",
+      "amount": -7500.0,
+      "description": "Betalning BG 5212-1548 Platsbyggda",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "ce3dc0ecb877384e",
+      "date": "2025-03-26",
+      "amount": -80456.0,
+      "description": "Betalning BG 5212-1548 Platsbyggda",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "181eee8eefc8df0e",
+      "date": "2025-04-09",
+      "amount": -189074.0,
+      "description": "Betalning BG 5212-1548 Platsbyggda",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "4a3c949255f14389",
+      "date": "2025-04-13",
+      "amount": 3000.0,
+      "description": "Swish inbetalning LINN RHEGALLÈ",
+      "category": "income",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "ed549aca254d5820",
+      "date": "2025-04-13",
+      "amount": -10929.0,
+      "description": "KLARNA*VITVARUEXPERT",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "33be0c9c867774ca",
+      "date": "2025-04-18",
+      "amount": -15124.1,
+      "description": "BJELIN SWEDEN AB",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "b44607bf054cd12f",
+      "date": "2025-04-22",
+      "amount": 12000.0,
+      "description": "Swish inbetalning LINN RHEGALLÈ",
+      "category": "income",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "f4d460ce73c4362a",
+      "date": "2025-05-01",
+      "amount": -7164.0,
+      "description": "KLARNA*BESLAGONLINE.",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "f68a1c9d4dae0dea",
+      "date": "2025-05-07",
+      "amount": -3807.0,
+      "description": "BSH HOME APPLIANCES AB",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "b02dab938b6daf70",
+      "date": "2025-05-13",
+      "amount": -145.0,
+      "description": "Autogiro K*flottegulv",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "979be69716776087",
+      "date": "2025-05-18",
+      "amount": -789.0,
+      "description": "TIPTAPP.CO* TIPTAPP.CO",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "6df7bf53ba0b4180",
+      "date": "2025-05-21",
+      "amount": -98729.0,
+      "description": "Betalning BG 203-9469 Factoringgrup",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "8b77d90b88488a66",
+      "date": "2025-05-26",
+      "amount": -29112.0,
+      "description": "Betalning BG 203-9469 Factoringgrup",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "da7b94c0af5f52a9",
+      "date": "2025-05-28",
+      "amount": -2665.0,
+      "description": "Open Banking BG 133-3087 Allgas CMS",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "1aef9f5d99861dfb",
+      "date": "2025-06-05",
+      "amount": -36470.0,
+      "description": "Betalning BG 203-9469 Factoringgrup",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "98d29a526a956fa0",
+      "date": "2025-06-05",
+      "amount": -500.0,
+      "description": "Swish betalning DANIEL ESMATI",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "f71b979ae093faa6",
+      "date": "2025-06-10",
+      "amount": -3674.0,
+      "description": "KITCHENS.SE",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "eaf0c7b1e25bf191",
+      "date": "2025-06-24",
+      "amount": -5555.0,
+      "description": "Betalning BG 5368-4833 A & O MARMOR",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "23ea7304695fbc28",
+      "date": "2025-06-26",
+      "amount": -46880.0,
+      "description": "Kortköp 250625 SVEA BANK AB",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "9cfcdcc0d4a4c5fa",
+      "date": "2025-06-26",
+      "amount": -3482.0,
+      "description": "Betalning BG 5212-1548 Platsbyggda",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "bc8387a346ca521b",
+      "date": "2025-06-26",
+      "amount": -1940.0,
+      "description": "Kortköp 250625 SVEA BANK AB",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "f5867dc5db0ddc57",
+      "date": "2025-07-26",
+      "amount": 2000.0,
+      "description": "Swish inbetalning JOAKIM MALMQVIST",
+      "category": "income",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "5d6c10f0ce2badb6",
+      "date": "2025-08-10",
+      "amount": 1500.0,
+      "description": "Swish inbetalning ANDERSSON,MIKAEL",
+      "category": "income",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "2b37cdc62dd00666",
+      "date": "2025-08-11",
+      "amount": 1000.0,
+      "description": "Swish inbetalning AZMIR ALIC",
+      "category": "income",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "0b6400e14ee6e889",
+      "date": "2025-08-18",
+      "amount": -45689.0,
+      "description": "Betalning BG 203-9469 Factoringgrup",
+      "category": "housing",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    },
+    {
+      "id": "b7ea51218683b67c",
+      "date": "2025-10-28",
+      "amount": 6760.0,
+      "description": "NORDISKA KOK",
+      "category": "income",
+      "subcategory": "kitchenRenovation",
+      "excludeFromOverview": false
+    }
+  ]
+}
