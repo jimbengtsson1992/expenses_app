@@ -1,5 +1,4 @@
 import 'package:expenses/src/features/dashboard/application/dashboard_totals.dart';
-import 'package:expenses/src/features/projects/application/project_providers.dart';
 import 'package:expenses/src/features/shared/domain/excluded_from_estimates.dart';
 import 'package:expenses/src/features/transactions/domain/transaction.dart';
 import 'package:expenses/src/features/transactions/domain/transaction_type.dart';
@@ -85,17 +84,9 @@ void main() {
       final txs = byMonth[month]!;
       // Project toggles: "on" = nothing excluded, "off" = the projects that
       // replaced the old switch toggled off.
-      final on = summarize(
-        computeDashboardTotals(
-          txs,
-          isIncluded: (t) => isIncludedInTotals(t, const {}),
-        ),
-      );
+      final on = summarize(computeDashboardTotals(txs));
       final off = summarize(
-        computeDashboardTotals(
-          txs,
-          isIncluded: (t) => isIncludedInTotals(t, oldSwitchProjects),
-        ),
+        computeDashboardTotals(txs, excludedProjects: oldSwitchProjects),
       );
 
       expect(on, reference(txs, (_) => true), reason: '$month on');
@@ -116,7 +107,7 @@ void main() {
 
   test('computeDashboardTotals tracks subcategory totals and counts', () {
     final txs = byMonth.values.expand((l) => l).toList();
-    final totals = computeDashboardTotals(txs, isIncluded: (_) => true);
+    final totals = computeDashboardTotals(txs);
 
     final catSum = totals.categoryTotals.values.fold(0.0, (s, v) => s + v);
     final subSum = totals.expenseSubcategoryTotals.values

@@ -1,3 +1,4 @@
+import '../../projects/domain/project.dart';
 import '../../transactions/domain/category.dart';
 import '../../transactions/domain/subcategory.dart';
 import '../../transactions/domain/transaction.dart';
@@ -23,17 +24,17 @@ class DashboardTotals {
   double get netResult => totalIncome - totalExpenses;
 }
 
-/// Sums [transactions] for the dashboard. Rows with `excludeFromOverview` are
-/// always skipped; [isIncluded] decides about the rest.
+/// Sums [transactions] for the dashboard. Rows with `excludeFromOverview` and
+/// rows belonging to one of [excludedProjects] are skipped.
 DashboardTotals computeDashboardTotals(
   Iterable<Transaction> transactions, {
-  required bool Function(Transaction) isIncluded,
+  Set<String> excludedProjects = const {},
 }) {
   final totals = DashboardTotals();
 
   for (final e in transactions) {
     if (e.excludeFromOverview) continue;
-    if (!isIncluded(e)) continue;
+    if (!isIncludedInTotals(e, excludedProjects)) continue;
 
     final amount = e.amount.abs();
     final isIncome = e.type == TransactionType.income;

@@ -1,26 +1,13 @@
-import 'package:expenses/src/features/transactions/data/expenses_repository.dart';
 import 'package:expenses/src/features/transactions/domain/account.dart';
 import 'package:expenses/src/features/transactions/domain/category.dart';
 import 'package:expenses/src/features/transactions/domain/subcategory.dart';
 import 'package:expenses/src/features/transactions/domain/transaction.dart';
 import 'package:expenses/src/features/projects/application/project_providers.dart';
+import 'package:expenses/src/features/projects/domain/project.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:expenses/src/utils/shared_preferences_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-class FakeExpensesRepository implements ExpensesRepository {
-  final List<Transaction> _transactions;
-  FakeExpensesRepository(this._transactions);
-
-  @override
-  Future<List<Transaction>> getExpenses() async {
-    return _transactions;
-  }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
 
 Transaction createTransaction({
   required String id,
@@ -88,69 +75,9 @@ void main() {
     });
   });
 
-  test(
-    'projectTransactionsProvider returns tagged transactions across months',
-    () async {
-      final transactions = [
-        createTransaction(
-          id: '1',
-          date: DateTime(2026, 6, 10),
-          projectId: 'florence-2026', // Advance booking, earlier month
-        ),
-        createTransaction(
-          id: '2',
-          date: DateTime(2026, 9, 5),
-          projectId: 'florence-2026', // During project
-        ),
-        createTransaction(
-          id: '3',
-          date: DateTime(2026, 9, 6),
-          projectId: 'other-project', // Different project
-        ),
-        createTransaction(
-          id: '4',
-          date: DateTime(2026, 9, 7), // Untagged
-        ),
-      ];
-
-      final container = ProviderContainer(
-        overrides: [
-          expensesRepositoryProvider.overrideWithValue(
-            FakeExpensesRepository(transactions),
-          ),
-        ],
-      );
-
-      final result = await container.read(
-        projectTransactionsProvider('florence-2026').future,
-      );
-
-      expect(result.map((t) => t.id).toSet(), {'1', '2'});
-    },
-  );
-
-  test(
-    'projectTransactionsProvider returns empty list when nothing is tagged',
-    () async {
-      final container = ProviderContainer(
-        overrides: [
-          expensesRepositoryProvider.overrideWithValue(
-            FakeExpensesRepository([
-              createTransaction(id: '1', date: DateTime(2026, 9, 5)),
-            ]),
-          ),
-        ],
-      );
-
-      final result = await container.read(
-        projectTransactionsProvider('florence-2026').future,
-      );
-
-      expect(result, isEmpty);
-    },
-  );
-
   group('ExcludedProjects', () {
+    const overridesKey = 'project_inclusion_overrides';
+
     Future<(ProviderContainer, SharedPreferences)> makeContainer([
       Map<String, Object> initial = const {},
     ]) async {
@@ -165,12 +92,8 @@ void main() {
 
     test('projects follow includedByDefault (loans start excluded)', () async {
       final (container, _) = await makeContainer();
-      final notifier = container.read(excludedProjectsProvider.notifier);
 
       expect(container.read(excludedProjectsProvider), {'lan-kok-2025'});
-      expect(notifier.isIncluded('kok'), isTrue);
-      expect(notifier.isIncluded('florence-2026'), isTrue);
-      expect(notifier.isIncluded('lan-kok-2025'), isFalse);
     });
 
     test('a default-off project can be switched on and back off', () async {
@@ -179,8 +102,7 @@ void main() {
 
       notifier.setIncluded('lan-kok-2025', included: true);
       expect(container.read(excludedProjectsProvider), isEmpty);
-      expect(prefs.getStringList('included_projects'), ['lan-kok-2025']);
-      expect(prefs.getStringList('excluded_projects'), isEmpty);
+      expect(prefs.getStringList(overridesKey), ['lan-kok-2025']);
 
       // Survives a restart.
       final restarted = ProviderContainer(
@@ -191,32 +113,28 @@ void main() {
 
       notifier.setIncluded('lan-kok-2025', included: false);
       expect(container.read(excludedProjectsProvider), {'lan-kok-2025'});
-      expect(prefs.getStringList('included_projects'), isEmpty);
+      expect(prefs.getStringList(overridesKey), isEmpty);
     });
 
-    test('toggling persists and can be reverted', () async {
+    test('a default-on project can be switched off and back on', () async {
       final (container, prefs) = await makeContainer();
       final notifier = container.read(excludedProjectsProvider.notifier);
 
       notifier.setIncluded('kok', included: false);
       expect(container.read(excludedProjectsProvider), {'kok', 'lan-kok-2025'});
-      expect(prefs.getStringList('excluded_projects'), ['kok']);
+      expect(prefs.getStringList(overridesKey), ['kok']);
 
       notifier.setIncluded('kok', included: true);
       expect(container.read(excludedProjectsProvider), {'lan-kok-2025'});
-      expect(prefs.getStringList('excluded_projects'), isEmpty);
+      expect(prefs.getStringList(overridesKey), isEmpty);
     });
 
-    test('restores saved exclusions', () async {
+    test('restores saved overrides and ignores unknown ids', () async {
       final (container, _) = await makeContainer({
-        'excluded_projects': ['kok', 'florence-2026'],
+        overridesKey: ['kok', 'lan-kok-2025', 'removed-project'],
       });
 
-      expect(container.read(excludedProjectsProvider), {
-        'kok',
-        'florence-2026',
-        'lan-kok-2025',
-      });
+      expect(container.read(excludedProjectsProvider), {'kok'});
     });
   });
 

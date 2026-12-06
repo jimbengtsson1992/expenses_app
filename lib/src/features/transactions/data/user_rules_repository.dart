@@ -38,6 +38,8 @@ class UserRulesRepository {
   Map<String, String> _projectAssignmentsCache = {};
 
   void load() {
+    _migrateLegacyTripAssignments();
+
     // Load Overrides
     final overridesJson = _prefs.getString(_overridesKey);
     if (overridesJson != null) {
@@ -75,31 +77,27 @@ class UserRulesRepository {
       _exclusionsCache = exclusionsList.toSet();
     }
 
-    // Load Project Assignments (falling back to the legacy trip key)
-    final projectAssignmentsJson =
-        _prefs.getString(_projectAssignmentsKey) ??
-        _prefs.getString(_legacyTripAssignmentsKey);
+    // Load Project Assignments
+    final projectAssignmentsJson = _prefs.getString(_projectAssignmentsKey);
     if (projectAssignmentsJson != null) {
       try {
         final Map<String, dynamic> decoded = jsonDecode(projectAssignmentsJson);
         _projectAssignmentsCache = decoded.map(
           (key, value) => MapEntry(key, value as String),
         );
-        _migrateLegacyTripAssignments();
       } catch (e) {
         debugPrint('Error loading project assignments: $e');
       }
     }
   }
 
-  /// One-time move of trip tags saved before trips became projects.
+  /// One-time move of trip tags saved before trips became projects. The new
+  /// key wins if both exist.
   void _migrateLegacyTripAssignments() {
-    if (!_prefs.containsKey(_legacyTripAssignmentsKey)) return;
+    final legacy = _prefs.getString(_legacyTripAssignmentsKey);
+    if (legacy == null) return;
     if (!_prefs.containsKey(_projectAssignmentsKey)) {
-      _prefs.setString(
-        _projectAssignmentsKey,
-        jsonEncode(_projectAssignmentsCache),
-      );
+      _prefs.setString(_projectAssignmentsKey, legacy);
     }
     _prefs.remove(_legacyTripAssignmentsKey);
   }
@@ -201,7 +199,6 @@ class UserRulesRepository {
     await _prefs.remove(_rulesKey);
     await _prefs.remove(_exclusionsKey);
     await _prefs.remove(_projectAssignmentsKey);
-    await _prefs.remove(_legacyTripAssignmentsKey);
   }
 
   // --- Internal Persistence ---

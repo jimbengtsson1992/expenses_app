@@ -63,20 +63,8 @@ class _DashboardContent extends ConsumerWidget {
 
     final totals = computeDashboardTotals(
       expenses,
-      isIncluded: (e) => isIncludedInTotals(e, excludedProjects),
+      excludedProjects: excludedProjects,
     );
-    final totalIncome = totals.totalIncome;
-    final totalExpenses = totals.totalExpenses;
-    final categoryTotals = totals.categoryTotals;
-    final incomeCategoryTotals = totals.incomeCategoryTotals;
-    final categoryCounts = totals.categoryCounts;
-    final incomeCategoryCounts = totals.incomeCategoryCounts;
-    final expenseSubcategoryTotals = totals.expenseSubcategoryTotals;
-    final incomeSubcategoryTotals = totals.incomeSubcategoryTotals;
-    final expenseSubcategoryCounts = totals.expenseSubcategoryCounts;
-    final incomeSubcategoryCounts = totals.incomeSubcategoryCounts;
-
-    final netResult = totalIncome - totalExpenses;
 
     final estimatedNetResult = estimate != null
         ? estimate!.estimatedIncome - estimate!.estimatedExpenses
@@ -89,20 +77,20 @@ class _DashboardContent extends ConsumerWidget {
         final catEstimate = entry.value;
         // Add category with 0 actual if it has an estimated value but isn't in actuals
         if (cat != Category.income &&
-            !categoryTotals.containsKey(cat) &&
+            !totals.categoryTotals.containsKey(cat) &&
             catEstimate.estimated > 0) {
-          categoryTotals[cat] = 0;
+          totals.categoryTotals[cat] = 0;
         }
         if (cat == Category.income &&
-            !incomeCategoryTotals.containsKey(cat) &&
+            !totals.incomeCategoryTotals.containsKey(cat) &&
             catEstimate.estimated > 0) {
-          incomeCategoryTotals[cat] = 0;
+          totals.incomeCategoryTotals[cat] = 0;
         }
       }
     }
 
     // Sort categories
-    final sortedCategories = categoryTotals.entries.toList()
+    final sortedCategories = totals.categoryTotals.entries.toList()
       ..sort((a, b) {
         // Sort by estimated value if available, otherwise actual
         final aVal = estimate?.categoryEstimates[a.key]?.estimated ?? a.value;
@@ -110,7 +98,7 @@ class _DashboardContent extends ConsumerWidget {
         return bVal.compareTo(aVal);
       });
 
-    final sortedIncomeCategories = incomeCategoryTotals.entries.toList()
+    final sortedIncomeCategories = totals.incomeCategoryTotals.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
     // Projects that have at least one transaction in this period
@@ -158,7 +146,7 @@ class _DashboardContent extends ConsumerWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              currency.format(totalIncome),
+                              currency.format(totals.totalIncome),
                               style: Theme.of(context).textTheme.headlineSmall
                                   ?.copyWith(
                                     fontWeight: FontWeight.bold,
@@ -198,7 +186,7 @@ class _DashboardContent extends ConsumerWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              currency.format(totalExpenses),
+                              currency.format(totals.totalExpenses),
                               style: Theme.of(context).textTheme.headlineSmall
                                   ?.copyWith(fontWeight: FontWeight.bold),
                             ),
@@ -220,7 +208,7 @@ class _DashboardContent extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 16),
-                NetResultBadge(netResult: netResult),
+                NetResultBadge(netResult: totals.netResult),
                 if (estimatedNetResult != null) ...[
                   const SizedBox(height: 8),
                   Container(
@@ -289,11 +277,13 @@ class _DashboardContent extends ConsumerWidget {
         ...sortedCategories.map((e) {
           final cat = e.key;
           final amount = e.value;
-          final percentage = totalExpenses > 0 ? amount / totalExpenses : 0.0;
+          final percentage = totals.totalExpenses > 0
+              ? amount / totals.totalExpenses
+              : 0.0;
           final subs = Map<Subcategory, double>.from(
-            expenseSubcategoryTotals[cat] ?? {},
+            totals.expenseSubcategoryTotals[cat] ?? {},
           );
-          final count = categoryCounts[cat] ?? 0;
+          final count = totals.categoryCounts[cat] ?? 0;
 
           // Include subcategories from estimates that have no actual transactions
           if (estimate != null) {
@@ -407,7 +397,9 @@ class _DashboardContent extends ConsumerWidget {
                             final subAmount = subEntry.value;
                             final subName = subData.displayName;
                             final subCount =
-                                expenseSubcategoryCounts[cat]?[subData] ?? 0;
+                                totals
+                                    .expenseSubcategoryCounts[cat]?[subData] ??
+                                0;
                             final subEstimate = estimate
                                 ?.categoryEstimates[cat]
                                 ?.subcategoryEstimates[subData];
@@ -483,11 +475,13 @@ class _DashboardContent extends ConsumerWidget {
           ...sortedIncomeCategories.map((e) {
             final cat = e.key;
             final amount = e.value;
-            final percentage = totalIncome > 0 ? amount / totalIncome : 0.0;
+            final percentage = totals.totalIncome > 0
+                ? amount / totals.totalIncome
+                : 0.0;
             final subs = Map<Subcategory, double>.from(
-              incomeSubcategoryTotals[cat] ?? {},
+              totals.incomeSubcategoryTotals[cat] ?? {},
             );
-            final count = incomeCategoryCounts[cat] ?? 0;
+            final count = totals.incomeCategoryCounts[cat] ?? 0;
 
             // Include subcategories from estimates that have no actual transactions
             if (estimate != null) {
@@ -604,7 +598,9 @@ class _DashboardContent extends ConsumerWidget {
                               final subAmount = subEntry.value;
                               final subName = subData.displayName;
                               final subCount =
-                                  incomeSubcategoryCounts[cat]?[subData] ?? 0;
+                                  totals
+                                      .incomeSubcategoryCounts[cat]?[subData] ??
+                                  0;
                               final subEstimate = estimate
                                   ?.categoryEstimates[cat]
                                   ?.subcategoryEstimates[subData];

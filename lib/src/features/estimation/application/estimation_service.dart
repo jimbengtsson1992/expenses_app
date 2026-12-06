@@ -94,10 +94,7 @@ class EstimationService {
 
     for (final t in currentMonth) {
       if (t.excludeFromOverview) continue;
-      // Exclude renovation/loan from estimates
-      if (isExcludedFromEstimates(t.category, t.subcategory)) continue;
-      // Project-tagged transactions are one-offs — keep them out of estimates
-      if (t.projectId != null) continue;
+      if (isSpecialCost(t)) continue;
 
       if (t.type == TransactionType.income) {
         actualIncome += t.amount.abs();
@@ -219,8 +216,7 @@ class EstimationService {
     final monthlyTotals = <String, Map<Category, double>>{};
     for (final t in history) {
       if (t.excludeFromOverview) continue;
-      if (isExcludedFromEstimates(t.category, t.subcategory)) continue;
-      if (t.projectId != null) continue;
+      if (isSpecialCost(t)) continue;
       final key = '${t.date.year}-${t.date.month}';
       monthlyTotals.putIfAbsent(key, () => {});
       monthlyTotals[key]!.update(
@@ -259,8 +255,7 @@ class EstimationService {
     final monthlyTotals = <String, Map<Category, Map<Subcategory, double>>>{};
     for (final t in history) {
       if (t.excludeFromOverview) continue;
-      if (isExcludedFromEstimates(t.category, t.subcategory)) continue;
-      if (t.projectId != null) continue;
+      if (isSpecialCost(t)) continue;
       final key = '${t.date.year}-${t.date.month}';
       monthlyTotals.putIfAbsent(key, () => {});
       monthlyTotals[key]!.putIfAbsent(t.category, () => {});

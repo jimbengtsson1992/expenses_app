@@ -191,7 +191,6 @@ void main() {
           isNull,
         );
         expect(projectById('lan-kok-2025')!.includedByDefault, isFalse);
-        expect(projectById('lan-kok-2025')!.kind, ProjectKind.loan);
       },
     );
 

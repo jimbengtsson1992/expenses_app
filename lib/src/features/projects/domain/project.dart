@@ -1,10 +1,8 @@
 import '../../transactions/domain/category.dart';
 import '../../transactions/domain/subcategory.dart';
+import '../../transactions/domain/transaction.dart';
 
-/// What sort of special cost a project is. Only used for display/grouping.
-enum ProjectKind { trip, renovation, purchase, loan, other }
-
-/// A bigger, special cost (trip, renovation, large purchase…) whose
+/// A bigger, special cost (trip, renovation, loan, large purchase…) whose
 /// transactions are grouped so the total can be tracked — within a month or
 /// across several — and toggled in/out of the dashboard totals.
 ///
@@ -17,8 +15,7 @@ class Project {
   const Project({
     required this.id,
     required this.name,
-    this.emoji = '✈️',
-    this.kind = ProjectKind.other,
+    required this.emoji,
     this.matchers = const [],
     this.includedByDefault = true,
   });
@@ -26,7 +23,6 @@ class Project {
   final String id;
   final String name;
   final String emoji;
-  final ProjectKind kind;
 
   /// Category/subcategory pairs whose transactions automatically belong to
   /// this project (lowest priority, after manual tags and known transactions).
@@ -48,27 +44,22 @@ const allProjects = [
     id: 'kok',
     name: 'Köksrenovering',
     emoji: '🍳',
-    kind: ProjectKind.renovation,
     matchers: [
       (category: Category.housing, subcategory: Subcategory.kitchenRenovation),
       (category: Category.income, subcategory: Subcategory.kitchenRenovation),
     ],
   ),
   // One project per loan (never a category matcher, so future loans don't
-  // merge into this one). Members via knownProjectTransactions.
+  // merge into this one). Members via knownProjectTransactions; the payout's
+  // income/loan category comes from a specific override in
+  // CategorizationService (same description/amount/date).
   Project(
     id: 'lan-kok-2025',
     name: 'Lån köksrenovering',
     emoji: '🏦',
-    kind: ProjectKind.loan,
     includedByDefault: false,
   ),
-  Project(
-    id: 'florence-2026',
-    name: 'Florens',
-    emoji: '🇮🇹',
-    kind: ProjectKind.trip,
-  ),
+  Project(id: 'florence-2026', name: 'Florens', emoji: '🇮🇹'),
 ];
 
 Project? projectById(String? id) {
@@ -79,13 +70,9 @@ Project? projectById(String? id) {
   return null;
 }
 
-/// First project in [projects] whose matchers cover the given category.
-String? matchProjectByCategory(
-  Category category,
-  Subcategory subcategory, {
-  List<Project> projects = allProjects,
-}) {
-  for (final p in projects) {
+/// First project whose matchers cover the given category.
+String? matchProjectByCategory(Category category, Subcategory subcategory) {
+  for (final p in allProjects) {
     if (p.matchesCategory(category, subcategory)) return p.id;
   }
   return null;
@@ -191,3 +178,7 @@ String? matchKnownProject(
   }
   return null;
 }
+
+/// Whether [t] counts in dashboard totals given the [excluded] project ids.
+bool isIncludedInTotals(Transaction t, Set<String> excluded) =>
+    t.projectId == null || !excluded.contains(t.projectId);

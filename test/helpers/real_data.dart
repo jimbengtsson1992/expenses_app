@@ -12,10 +12,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// change them. Only rows dated on or before this day are snapshotted.
 final goldenCutoff = DateTime(2026, 12, 6);
 
-/// Loads every CSV in `assets/data/` the same way `ExpensesRepository`
-/// does, with empty user rules (no overrides, tags or exclusions), so the
-/// result only reflects hardcoded logic. Files are parsed in sorted order to
-/// keep collision-suffixed IDs stable.
+/// Loads every CSV in `assets/data/` via the same
+/// `TransactionCsvParser.parseByFilename` routing as `ExpensesRepository`,
+/// with empty user rules (no overrides, tags or exclusions), so the result
+/// only reflects hardcoded logic. Files are parsed in sorted order to keep
+/// collision-suffixed IDs stable.
 Future<List<Transaction>> loadRealTransactions() async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
@@ -33,18 +34,13 @@ Future<List<Transaction>> loadRealTransactions() async {
   final idRegistry = <String, int>{};
   final all = <Transaction>[];
   for (final file in files) {
-    final content = file.readAsStringSync();
-    final filename = file.uri.pathSegments.last;
-    final upper = filename.toUpperCase();
-    if (upper.contains('PERSONKONTO') ||
-        upper.contains('SPARKONTO') ||
-        upper.contains('VARDAGSKONTO')) {
-      all.addAll(parser.parseNordeaCsv(content, filename, idRegistry));
-    } else if (upper.contains('CARPAY')) {
-      all.addAll(parser.parseCarPayCsv(content, filename, idRegistry));
-    } else {
-      all.addAll(parser.parseSasMastercardCsv(content, filename, idRegistry));
-    }
+    all.addAll(
+      parser.parseByFilename(
+        file.readAsStringSync(),
+        file.uri.pathSegments.last,
+        idRegistry,
+      ),
+    );
   }
   all.sort((a, b) => b.date.compareTo(a.date));
   return all;

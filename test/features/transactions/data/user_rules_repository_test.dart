@@ -21,7 +21,7 @@ void main() {
       repo.load();
     });
 
-    test('assignProject and getProjectId roundproject', () async {
+    test('assignProject and getProjectId roundtrip', () async {
       await repo.assignProject('tx1', 'florence-2026');
 
       expect(repo.getProjectId('tx1'), 'florence-2026');

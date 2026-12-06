@@ -22,8 +22,8 @@ fvm flutter run
 2. Update `CategorizationService` & `test/`. See `.agent/categorization_rules.md`.
 
 ### Add Project (trip, renovation, big purchase…)
-1. Add one const entry to `allProjects` in `lib/src/features/projects/domain/project.dart`, e.g. `Project(id: 'x-2027', name: 'X', emoji: '🏝', kind: ProjectKind.trip)`. No codegen. Projects count in dashboard totals by default; set `includedByDefault: false` to start hidden (used for loans).
-   - **Loan**: one project per loan, `kind: ProjectKind.loan`, `includedByDefault: false`, membership via a `KnownProjectTransaction` for the payout (no category matcher, or all loans would merge).
+1. Add one const entry to `allProjects` in `lib/src/features/projects/domain/project.dart`, e.g. `Project(id: 'x-2027', name: 'X', emoji: '🏝')`. No codegen. Projects count in dashboard totals by default; set `includedByDefault: false` to start hidden (used for loans).
+   - **Loan**: one project per loan, `includedByDefault: false`, membership via a `KnownProjectTransaction` for the payout (no category matcher, or all loans would merge).
 2. Membership: user tags via transaction detail ("Projekt"), hardcoded `knownProjectTransactions`, and/or `matchers: [(category: …, subcategory: …)]` to claim a whole subcategory automatically (e.g. Köksrenovering claims `*/kitchenRenovation`). A subcategory should belong to at most one project.
 3. Projekt tab, dashboard card (only when it has transactions in the selected period) with include switch, and tagging UI pick it up automatically.
 4. Tests: `test/features/projects/`, `test/parsers/`, `test/features/transactions/data/user_rules_repository_test.dart`. Adding matchers changes `projectId` on real data → update `special_costs_golden_test.dart` expectations.

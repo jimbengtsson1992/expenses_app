@@ -33,11 +33,6 @@ Future<ExpenseAnalytics> excludedExpenseAnalytics(Ref ref) async {
   return ExpenseAnalyticsService().analyze(excluded);
 }
 
-/// Project-tagged or in `excludedFromEstimates` — kept apart from regular
-/// spending, same rule as `EstimationService`.
-bool isSpecialCost(Transaction t) =>
-    t.projectId != null || isExcludedFromEstimates(t.category, t.subcategory);
-
 class ExpenseAnalyticsService {
   ExpenseAnalytics analyze(List<Transaction> transactions) {
     final filtered = transactions;

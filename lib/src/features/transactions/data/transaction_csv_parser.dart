@@ -107,51 +107,38 @@ class TransactionCsvParser {
       // Filter Transfers - No longer filter them out completely
       // if (_isInternalTransfer(description)) continue;
 
-      final id = _generateStableId(
-        date,
-        amount,
-        description,
-        sourceAccount,
-        idRegistry,
-      );
-
-      final (category, subcategory) = _resolveCategory(
-        id,
-        description,
-        amount,
-        date,
-      );
-
-      final excludeFromOverview =
-          shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final projectId = _resolveProjectId(
-        id,
-        description,
-        amount,
-        date,
-        category,
-        subcategory,
-      );
-
       expenses.add(
-        Transaction(
-          id: id,
+        _buildTransaction(
           date: date,
           amount: amount,
           description: description,
-          category: category,
-          subcategory: subcategory,
           sourceAccount: sourceAccount,
-          sourceFilename: filename,
-          excludeFromOverview: excludeFromOverview,
-          rawCsvData: row.join(';'),
-          projectId: projectId,
+          filename: filename,
+          row: row,
+          idRegistry: idRegistry,
         ),
       );
     }
     return expenses;
+  }
+
+  /// Picks the parser from the export's filename (Nordea account exports,
+  /// CarPay statements, otherwise SAS Mastercard).
+  List<Transaction> parseByFilename(
+    String content,
+    String filename,
+    Map<String, int> idRegistry,
+  ) {
+    final upper = filename.toUpperCase();
+    if (upper.contains('PERSONKONTO') ||
+        upper.contains('SPARKONTO') ||
+        upper.contains('VARDAGSKONTO')) {
+      return parseNordeaCsv(content, filename, idRegistry);
+    }
+    if (upper.contains('CARPAY')) {
+      return parseCarPayCsv(content, filename, idRegistry);
+    }
+    return parseSasMastercardCsv(content, filename, idRegistry);
   }
 
   List<Transaction> parseSasMastercardCsv(
@@ -215,47 +202,15 @@ class TransactionCsvParser {
       // Mastercard CSV: positive = expense/fee, negative = refund. Invert to our convention.
       final amount = -rawAmount;
 
-      final id = _generateStableId(
-        date,
-        amount,
-        description,
-        sourceAccount,
-        idRegistry,
-      );
-
-      final (category, subcategory) = _resolveCategory(
-        id,
-        description,
-        amount,
-        date,
-      );
-
-      final excludeFromOverview =
-          shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final projectId = _resolveProjectId(
-        id,
-        description,
-        amount,
-        date,
-        category,
-        subcategory,
-      );
-
       expenses.add(
-        Transaction(
-          id: id,
+        _buildTransaction(
           date: date,
           amount: amount,
           description: description,
-          category: category,
-          subcategory: subcategory,
           sourceAccount: sourceAccount,
-          sourceFilename: filename,
-          excludeFromOverview: excludeFromOverview,
-          rawCsvData: row.join(';'),
-          projectId: projectId,
+          filename: filename,
+          row: row,
+          idRegistry: idRegistry,
         ),
       );
     }
@@ -288,51 +243,68 @@ class TransactionCsvParser {
 
       final amount = -rawAmount;
 
-      final id = _generateStableId(
-        date,
-        amount,
-        description,
-        sourceAccount,
-        idRegistry,
+      expenses.add(
+        _buildTransaction(
+          date: date,
+          amount: amount,
+          description: description,
+          sourceAccount: sourceAccount,
+          filename: filename,
+          row: row,
+          idRegistry: idRegistry,
+        ),
       );
+    }
+    return expenses;
+  }
 
-      final (category, subcategory) = _resolveCategory(
-        id,
-        description,
-        amount,
-        date,
-      );
-
-      final excludeFromOverview =
+  /// Shared per-row pipeline for all parsers: stable id → category →
+  /// overview exclusion → project (category is an input to project matchers
+  /// but is never changed by them).
+  Transaction _buildTransaction({
+    required DateTime date,
+    required double amount,
+    required String description,
+    required Account sourceAccount,
+    required String filename,
+    required List<dynamic> row,
+    required Map<String, int> idRegistry,
+  }) {
+    final id = _generateStableId(
+      date,
+      amount,
+      description,
+      sourceAccount,
+      idRegistry,
+    );
+    final (category, subcategory) = _resolveCategory(
+      id,
+      description,
+      amount,
+      date,
+    );
+    return Transaction(
+      id: id,
+      date: date,
+      amount: amount,
+      description: description,
+      category: category,
+      subcategory: subcategory,
+      sourceAccount: sourceAccount,
+      sourceFilename: filename,
+      excludeFromOverview:
           shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final projectId = _resolveProjectId(
+          _userRulesRepository.isExcluded(id),
+      rawCsvData: row.join(';'),
+      projectId: _resolveProjectId(
         id,
         description,
         amount,
         date,
         category,
         subcategory,
-      );
-
-      expenses.add(
-        Transaction(
-          id: id,
-          date: date,
-          amount: amount,
-          description: description,
-          category: category,
-          subcategory: subcategory,
-          sourceAccount: sourceAccount,
-          sourceFilename: filename,
-          excludeFromOverview: excludeFromOverview,
-          rawCsvData: row.join(';'),
-          projectId: projectId,
-        ),
-      );
-    }
-    return expenses;
+      ),
+    );
   }
 
   String _generateStableId(
@@ -481,7 +453,7 @@ class TransactionCsvParser {
       final accNum = acc.accountNumber;
       if (accNum == null) continue;
 
-      // Sproject spaces from both sides to handle "3016 28 91261" vs "30162891261"
+      // Strip spaces from both sides to handle "3016 28 91261" vs "30162891261"
       if (description.contains(accNum)) return true;
       if (description
           .replaceAll(' ', '')
