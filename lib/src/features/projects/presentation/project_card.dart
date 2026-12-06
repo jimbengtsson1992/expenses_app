@@ -35,8 +35,10 @@ class ProjectCard extends StatelessWidget {
       symbol: 'kr',
       decimalDigits: 0,
     );
-    // Net spend: expenses are negative amounts, so a refund subtracts
-    final total = transactions.fold<double>(0, (sum, t) => sum - t.amount);
+    // Net spend (expenses are negative amounts, so refunds subtract). A
+    // project that brought money in (e.g. a loan payout) shows as +income.
+    final netSpend = transactions.fold<double>(0, (sum, t) => sum - t.amount);
+    final isNetIncome = netSpend < 0;
 
     final card = Card(
       elevation: 2,
@@ -63,8 +65,13 @@ class ProjectCard extends StatelessWidget {
                 ),
               ),
               Text(
-                currency.format(total),
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                isNetIncome
+                    ? '+${currency.format(-netSpend)}'
+                    : currency.format(netSpend),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: isNetIncome ? Colors.greenAccent : null,
+                ),
               ),
               if (onIncludedChanged != null) ...[
                 const SizedBox(width: 4),

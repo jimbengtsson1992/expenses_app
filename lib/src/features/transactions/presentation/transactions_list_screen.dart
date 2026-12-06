@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../../common_widgets/net_result_badge.dart';
 
+import '../../projects/domain/project.dart';
 import '../../shared/presentation/period_selector.dart';
 import '../../dashboard/application/date_period_provider.dart';
 import '../data/expenses_providers.dart';
@@ -255,24 +256,26 @@ class _TransactionsListScreenState
           'Add each entry below to `knownProjectTransactions` in `lib/src/features/projects/domain/project.dart` '
           'as a `KnownProjectTransaction`. Matching is by description substring + amount + date. '
           'A project tag only groups the transaction under the project; it does NOT affect its category. '
+          '"No project" entries use `projectId: noProjectId` and opt the transaction out of a project it would otherwise get. '
           'If the same transaction also appears under Category Overrides or Keyword Rules above, add those as usual.',
         );
         for (final entry in projectAssignments.entries) {
           final id = entry.key;
           final projectId = entry.value;
+          final isNone = projectId == noProjectId;
+          final label = isNone ? 'No project' : 'Project `$projectId`';
+          final idArg = isNone ? 'noProjectId' : "'$projectId'";
           final expense = expenseMap[id];
           if (expense != null) {
             final dateStr = DateFormat('yyyy-MM-dd').format(expense.date);
             buffer.writeln(
-              '- Project `$projectId`: "${expense.description}" (Amount: ${expense.amount}, Date: $dateStr)',
+              '- $label: "${expense.description}" (Amount: ${expense.amount}, Date: $dateStr)',
             );
             buffer.writeln(
-              "  -> KnownProjectTransaction(projectId: '$projectId', descriptionContains: '${expense.description}', amount: ${expense.amount}, year: ${expense.date.year}, month: ${expense.date.month}, day: ${expense.date.day})",
+              "  -> KnownProjectTransaction(projectId: $idArg, descriptionContains: '${expense.description}', amount: ${expense.amount}, year: ${expense.date.year}, month: ${expense.date.month}, day: ${expense.date.day})",
             );
           } else {
-            buffer.writeln(
-              '- Project `$projectId`: Transaction ID `$id` (Details unknown)',
-            );
+            buffer.writeln('- $label: Transaction ID `$id` (Details unknown)');
           }
         }
       }

@@ -1,3 +1,4 @@
+import 'package:expenses/src/features/projects/domain/project.dart';
 import 'package:expenses/src/features/transactions/application/categorization_service.dart';
 import 'package:expenses/src/features/transactions/data/transaction_csv_parser.dart';
 import 'package:expenses/src/features/transactions/data/user_rules_repository.dart';
@@ -571,6 +572,29 @@ Datum;Händelse;Referens;Belopp
 
           expect(t.projectId, 'florence-2026');
           expect(t.subcategory, Subcategory.kitchenRenovation);
+        });
+
+        test('"Inget projekt" (noProjectId) opts out of the matcher', () {
+          when(mockCategorizationService.categorize(any, any, any))
+              .thenReturn((Category.housing, Subcategory.kitchenRenovation));
+          when(mockUserRulesRepository.getProjectId(any))
+              .thenReturn(noProjectId);
+
+          final t = parser.parseCarPayCsv(csvContent, 'carpay.csv', {}).first;
+
+          expect(t.projectId, isNull);
+          expect(t.subcategory, Subcategory.kitchenRenovation);
+        });
+
+        test('a tag to a project that no longer exists falls through', () {
+          when(mockCategorizationService.categorize(any, any, any))
+              .thenReturn((Category.housing, Subcategory.kitchenRenovation));
+          when(mockUserRulesRepository.getProjectId(any))
+              .thenReturn('removed-project');
+
+          final t = parser.parseCarPayCsv(csvContent, 'carpay.csv', {}).first;
+
+          expect(t.projectId, 'kok');
         });
 
         test('unmatched category gets no project', () {

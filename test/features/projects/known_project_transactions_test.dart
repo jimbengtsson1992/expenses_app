@@ -194,6 +194,10 @@ void main() {
       },
     );
 
+    test('no real project uses the "no project" id', () {
+      expect(projectById(noProjectId), isNull);
+    });
+
     test('project ids are unique', () {
       final ids = allProjects.map((p) => p.id).toList();
       expect(ids.toSet().length, ids.length);

@@ -29,7 +29,7 @@ fvm flutter run
 4. Tests: `test/features/projects/`, `test/parsers/`, `test/features/transactions/data/user_rules_repository_test.dart`. Adding matchers changes `projectId` on real data → update `special_costs_golden_test.dart` expectations.
 
 ### Hardcode Project Tags (from export prompt)
-Add a `KnownProjectTransaction(projectId:, descriptionContains:, amount:, year:, month:, day:)` to `knownProjectTransactions` in `lib/src/features/projects/domain/project.dart` for each `### Project Assignments` line. The project tag does not affect category; any override/keyword rule the export lists for the same transaction is added as usual. Test: `test/features/projects/known_project_transactions_test.dart`.
+Add a `KnownProjectTransaction(projectId:, descriptionContains:, amount:, year:, month:, day:)` to `knownProjectTransactions` in `lib/src/features/projects/domain/project.dart` for each `### Project Assignments` line ("No project" lines use `projectId: noProjectId`, which opts the transaction out of a matcher/known project). The project tag does not affect category; any override/keyword rule the export lists for the same transaction is added as usual. Test: `test/features/projects/known_project_transactions_test.dart`.
 
 ### UI Dev
 - **Files**: `lib/src/features/.../presentation/`.

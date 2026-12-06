@@ -13,6 +13,7 @@ Transaction createTransaction({
   required String id,
   required DateTime date,
   String? projectId,
+  bool excludeFromOverview = false,
 }) {
   return Transaction(
     id: id,
@@ -24,6 +25,7 @@ Transaction createTransaction({
     sourceAccount: Account.sasMastercard,
     sourceFilename: 'test.csv',
     projectId: projectId,
+    excludeFromOverview: excludeFromOverview,
   );
 }
 
@@ -42,6 +44,20 @@ void main() {
       expect(groups.keys, {'a', 'b'});
       expect(groups['a']!.map((t) => t.id), ['1', '4']);
       expect(groups['b']!.map((t) => t.id), ['3']);
+    });
+
+    test('drops rows hidden from the overview', () {
+      final groups = groupByProject([
+        createTransaction(id: '1', date: DateTime(2026, 9, 5), projectId: 'a'),
+        createTransaction(
+          id: '2',
+          date: DateTime(2026, 9, 4),
+          projectId: 'a',
+          excludeFromOverview: true,
+        ),
+      ]);
+
+      expect(groups['a']!.map((t) => t.id), ['1']);
     });
 
     test('returns empty map when nothing is tagged', () {
