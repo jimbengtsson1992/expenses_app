@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:crypto/crypto.dart';
 import 'package:csv/csv.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
@@ -23,6 +24,10 @@ class TransactionCsvParser {
   static final _startParams = DateTime(2024, 12, 1);
   static final _nordeaDateFormat = DateFormat('yyyy/MM/dd');
   static final _isoDashFormat = DateFormat('yyyy-MM-dd');
+
+  /// Semicolon-separated; handles LF/CRLF and skips blank lines. Cells stay
+  /// strings — each parser converts amounts itself.
+  static const _csv = CsvDecoder(fieldDelimiter: ';');
   static final _dateRowPattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
   /// Trip membership: user assignment (SharedPreferences) first, then the
@@ -61,10 +66,7 @@ class TransactionCsvParser {
   ) {
     // Nordea: Semicolon-separated. Format: Bokföringsdag;Belopp;Avsändare;Mottagare;Namn;Rubrik;Saldo;Valuta
     // Commas for decimals.
-    final rows = const CsvToListConverter(
-      fieldDelimiter: ';',
-      eol: '\n',
-    ).convert(content);
+    final rows = _csv.convert(content);
     final expenses = <Transaction>[];
 
     final sourceAccount = Account.values.firstWhere(
@@ -144,10 +146,7 @@ class TransactionCsvParser {
     String filename,
     Map<String, int> idRegistry,
   ) {
-    final rows = const CsvToListConverter(
-      fieldDelimiter: ';',
-      eol: '\n',
-    ).convert(content);
+    final rows = _csv.convert(content);
     final expenses = <Transaction>[];
     const sourceAccount = Account.sasMastercard;
 
@@ -155,7 +154,6 @@ class TransactionCsvParser {
 
     for (var i = 0; i < rows.length; i++) {
       final row = rows[i];
-      if (row.isEmpty) continue;
 
       final firstCol = row[0].toString();
 
@@ -191,12 +189,7 @@ class TransactionCsvParser {
       final date = _isoDashFormat.parse(firstCol);
       if (date.isBefore(_startParams)) continue;
 
-      double rawAmount = 0;
-      if (row[6] is num) {
-        rawAmount = (row[6] as num).toDouble();
-      } else {
-        rawAmount = double.tryParse(amountStr.replaceAll(',', '')) ?? 0;
-      }
+      final rawAmount = double.tryParse(amountStr.replaceAll(',', '')) ?? 0;
 
       if (section == MastercardSection.other) {
         // In "Totalt övriga händelser": negative = payment (skip), positive = fee (keep).
@@ -254,10 +247,7 @@ class TransactionCsvParser {
     String filename,
     Map<String, int> idRegistry,
   ) {
-    final rows = const CsvToListConverter(
-      fieldDelimiter: ';',
-      eol: '\n',
-    ).convert(content);
+    final rows = _csv.convert(content);
     final expenses = <Transaction>[];
     const sourceAccount = Account.carPay;
 
@@ -274,12 +264,7 @@ class TransactionCsvParser {
       final description = row[1].toString();
       final amountStr = row[3].toString();
 
-      double rawAmount = 0;
-      if (row[3] is num) {
-        rawAmount = (row[3] as num).toDouble();
-      } else {
-        rawAmount = double.tryParse(amountStr) ?? 0;
-      }
+      final rawAmount = double.tryParse(amountStr) ?? 0;
 
       final amount = -rawAmount;
 

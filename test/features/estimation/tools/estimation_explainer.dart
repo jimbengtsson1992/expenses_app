@@ -11,14 +11,12 @@ class EstimationExplainer {
   final DateTime _now;
 
   EstimationExplainer({
-    required RecurringDetectionService recurringService,
-    required List<Transaction> allTransactions,
+    required this._recurringService,
+    required this._allTransactions,
     required int targetYear,
     required int targetMonth,
     DateTime? now,
-  }) : _recurringService = recurringService,
-       _allTransactions = allTransactions,
-       _targetDate = DateTime(targetYear, targetMonth),
+  }) : _targetDate = DateTime(targetYear, targetMonth),
        _now = now ?? DateTime.now();
 
   String explain(

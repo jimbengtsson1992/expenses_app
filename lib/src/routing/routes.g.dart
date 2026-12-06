@@ -16,6 +16,7 @@ RouteBase get $bottomNavigationShell => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/dashboard',
+          hasOverriddenOnExit: false,
           factory: $DashboardRoute._fromState,
         ),
       ],
@@ -24,10 +25,12 @@ RouteBase get $bottomNavigationShell => StatefulShellRouteData.$route(
       routes: [
         GoRouteData.$route(
           path: '/transactions',
+          hasOverriddenOnExit: false,
           factory: $TransactionsListRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: 'detail/:id',
+              hasOverriddenOnExit: false,
               factory: $ExpenseDetailRoute._fromState,
             ),
           ],
@@ -36,12 +39,20 @@ RouteBase get $bottomNavigationShell => StatefulShellRouteData.$route(
     ),
     StatefulShellBranchData.$branch(
       routes: [
-        GoRouteData.$route(path: '/trips', factory: $TripsRoute._fromState),
+        GoRouteData.$route(
+          path: '/trips',
+          hasOverriddenOnExit: false,
+          factory: $TripsRoute._fromState,
+        ),
       ],
     ),
     StatefulShellBranchData.$branch(
       routes: [
-        GoRouteData.$route(path: '/chat', factory: $ChatRoute._fromState),
+        GoRouteData.$route(
+          path: '/chat',
+          hasOverriddenOnExit: false,
+          factory: $ChatRoute._fromState,
+        ),
       ],
     ),
   ],

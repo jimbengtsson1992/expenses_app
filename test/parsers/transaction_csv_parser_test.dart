@@ -28,9 +28,8 @@ void main() {
     );
 
     // Default mock behavior for categorization
-    when(
-      mockCategorizationService.categorize(any, any, any),
-    ).thenReturn((Category.other, Subcategory.unknown));
+    when(mockCategorizationService.categorize(any, any, any))
+        .thenReturn((Category.other, Subcategory.unknown));
   });
 
   group('TransactionCsvParser Tests', () {
@@ -193,24 +192,19 @@ void main() {
       },
     );
 
-    test(
-      'shouldExcludeFromOverview excludes new shared Avanza account transfers (95580675161)',
-      () {
-        expect(
-          parser.shouldExcludeFromOverview(
-            '95580675161',
-            -50000.0,
-            DateTime(2025, 2, 27),
-          ),
-          true,
-        );
-      },
-    );
+    test('shouldExcludeFromOverview excludes new shared Avanza account transfers (95580675161)', () {
+      expect(
+        parser.shouldExcludeFromOverview(
+          '95580675161',
+          -50000.0,
+          DateTime(2025, 2, 27),
+        ),
+        true,
+      );
+    });
 
-    test(
-      'parseSasMastercardCsv parses transactions and supports multiple sections',
-      () {
-        const csvContent = '''
+    test('parseSasMastercardCsv parses transactions and supports multiple sections', () {
+      const csvContent = '''
 Datum;Bokfört;Specifikation;Ort;Valuta;Utl. belopp;Belopp
 2025-07-30;2025-07-31;Some Purchase;;SEK;0;100
 ;;Summa utgifter/debiteringar;;;;100
@@ -221,37 +215,32 @@ Datum;Bokfört;Specifikation;Ort;Valuta;Utl. belopp;Belopp
 ;;Summa avgifter;;;;2630
 ''';
 
-        final idRegistry = <String, int>{};
-        final transactions = parser.parseSasMastercardCsv(
-          csvContent,
-          'test.csv',
-          idRegistry,
-        );
+      final idRegistry = <String, int>{};
+      final transactions = parser.parseSasMastercardCsv(
+        csvContent,
+        'test.csv',
+        idRegistry,
+      );
 
-        // We expect 3 transactions: Purchase, Fee 1, Fee 2.
-        // If the parser stops at "Summa utgifter", we get 1.
-        expect(
-          transactions.length,
-          3,
-          reason:
-              'Should parse all sections including fees. Found ${transactions.length}',
-        );
+      // We expect 3 transactions: Purchase, Fee 1, Fee 2.
+      // If the parser stops at "Summa utgifter", we get 1.
+      expect(
+        transactions.length,
+        3,
+        reason:
+            'Should parse all sections including fees. Found ${transactions.length}',
+      );
 
-        final fee1 = transactions.firstWhere(
-          (t) => t.description == 'ÅRSAVGIFT',
-        );
-        expect(fee1.amount, -2335.0); // Converted to negative
+      final fee1 = transactions.firstWhere((t) => t.description == 'ÅRSAVGIFT');
+      expect(fee1.amount, -2335.0); // Converted to negative
 
-        final fee2 = transactions.firstWhere(
-          (t) => t.description == 'EXTRAKORTSAVGIFT',
-        );
-        expect(fee2.amount, -295.0);
-      },
-    );
-    test(
-      'parseSasMastercardCsv parses "Totalt övriga händelser" but excludes payments (negative)',
-      () {
-        const csvContent = '''
+      final fee2 = transactions.firstWhere(
+        (t) => t.description == 'EXTRAKORTSAVGIFT',
+      );
+      expect(fee2.amount, -295.0);
+    });
+    test('parseSasMastercardCsv parses "Totalt övriga händelser" but excludes payments (negative)', () {
+      const csvContent = '''
 Transaktionsexport;;;;;;2026-01-25 16:14:59
 ;;;;;;
 Totalt övriga händelser;;;;;;
@@ -267,30 +256,29 @@ Datum;Bokfört;Specifikation;Ort;Valuta;Utl. belopp;Belopp
 2026-01-23;2026-01-23;ESPRESSO HOUSE 363;GOETEBORG;SEK;0;58
 ''';
 
-        final transactions = parser.parseSasMastercardCsv(
-          csvContent,
-          'mastercard_test.csv',
-          {},
-        );
+      final transactions = parser.parseSasMastercardCsv(
+        csvContent,
+        'mastercard_test.csv',
+        {},
+      );
 
-        // We expect:
-        // 1. ÅRSAVGIFT (2335 -> became -2335)
-        // 2. EXTRAKORTSAVGIFT (295 -> became -295)
-        // 3. ESPRESSO HOUSE (58 -> became -58)
-        // 4. BETALT BG DATUM (negative value) should be EXCLUDED.
+      // We expect:
+      // 1. ÅRSAVGIFT (2335 -> became -2335)
+      // 2. EXTRAKORTSAVGIFT (295 -> became -295)
+      // 3. ESPRESSO HOUSE (58 -> became -58)
+      // 4. BETALT BG DATUM (negative value) should be EXCLUDED.
 
-        expect(transactions.length, 3);
-        expect(transactions.any((t) => t.description == 'ÅRSAVGIFT'), isTrue);
-        expect(
-          transactions.any((t) => t.description == 'EXTRAKORTSAVGIFT'),
-          isTrue,
-        );
-        expect(
-          transactions.any((t) => t.description.contains('BETALT BG DATUM')),
-          isFalse,
-        );
-      },
-    );
+      expect(transactions.length, 3);
+      expect(transactions.any((t) => t.description == 'ÅRSAVGIFT'), isTrue);
+      expect(
+        transactions.any((t) => t.description == 'EXTRAKORTSAVGIFT'),
+        isTrue,
+      );
+      expect(
+        transactions.any((t) => t.description.contains('BETALT BG DATUM')),
+        isFalse,
+      );
+    });
 
     test('should filter transactions before 2024-12-01', () {
       const csvContent = '''
@@ -307,6 +295,61 @@ Bokföringsdag;Belopp;Avsändare;Mottagare;Namn;Rubrik;Saldo;Valuta;
 
       expect(transactions.length, 1);
       expect(transactions.first.description, 'December Transaction');
+    });
+
+    group('CSV decoding', () {
+      test('handles CRLF line endings (last column has no trailing \\r)', () {
+        const carPay =
+            'Datum;Händelse;Referens;Belopp\r\n'
+            '2026-03-21;St1 Sandsjobacka Vast;Lindome;659.71\r\n';
+        final carPayTx = parser.parseCarPayCsv(carPay, 'carpay.csv', {});
+        expect(carPayTx.single.amount, -659.71);
+
+        const nordea =
+            'Bokföringsdag;Belopp;Avsändare;Mottagare;Namn;Rubrik;Saldo;Valuta\r\n'
+            '2025/01/02;-150,50;;;Mottagare;ICA Kvantum;0;SEK\r\n';
+        final nordeaTx = parser.parseNordeaCsv(
+          nordea,
+          'PERSONKONTO 1234 56 78901.csv',
+          {},
+        );
+        expect(nordeaTx.single.amount, -150.5);
+        expect(nordeaTx.single.rawCsvData, endsWith(';SEK'));
+      });
+
+      test('keeps number-like cells as their original text', () {
+        const nordea = '''
+Bokföringsdag;Belopp;Avsändare;Mottagare;Namn;Rubrik;Saldo;Valuta
+2025/01/02;-150;;;Mottagare;0012345;0;SEK
+''';
+        final nordeaTx = parser.parseNordeaCsv(
+          nordea,
+          'PERSONKONTO 1234 56 78901.csv',
+          {},
+        );
+        expect(nordeaTx.single.description, '0012345');
+        expect(nordeaTx.single.amount, -150.0);
+
+        const mastercard = '''
+Datum;Bokfört;Specifikation;Ort;Valuta;Utl. belopp;Belopp
+2025-07-30;2025-07-31;Some Purchase;;SEK;0;1234.00
+''';
+        final mcTx = parser.parseSasMastercardCsv(mastercard, 'mc.csv', {});
+        expect(mcTx.single.amount, -1234.0);
+        expect(mcTx.single.rawCsvData, endsWith(';1234.00'));
+      });
+
+      test('skips blank and delimiter-only lines in Mastercard files', () {
+        const mastercard = '''
+Datum;Bokfört;Specifikation;Ort;Valuta;Utl. belopp;Belopp
+
+;;;;;;
+2025-07-30;2025-07-31;Some Purchase;;SEK;0;100
+
+''';
+        final mcTx = parser.parseSasMastercardCsv(mastercard, 'mc.csv', {});
+        expect(mcTx.single.description, 'Some Purchase');
+      });
     });
 
     group('parseCarPayCsv', () {
@@ -396,9 +439,8 @@ Datum;Händelse;Referens;Belopp
 Datum;Händelse;Referens;Belopp
 2026-03-21;St1 Sandsjobacka Vast;Lindome;659.71
 ''';
-        when(
-          mockUserRulesRepository.getTripId(any),
-        ).thenReturn('florence-2026');
+        when(mockUserRulesRepository.getTripId(any))
+            .thenReturn('florence-2026');
 
         final transactions = parser.parseCarPayCsv(
           csvContent,
@@ -415,12 +457,10 @@ Datum;Händelse;Referens;Belopp
 Datum;Händelse;Referens;Belopp
 2026-09-05;Trattoria Firenze;Firenze;450.00
 ''';
-        when(
-          mockUserRulesRepository.getTripId(any),
-        ).thenReturn('florence-2026');
-        when(
-          mockCategorizationService.categorize(any, any, any),
-        ).thenReturn((Category.food, Subcategory.restaurant));
+        when(mockUserRulesRepository.getTripId(any))
+            .thenReturn('florence-2026');
+        when(mockCategorizationService.categorize(any, any, any))
+            .thenReturn((Category.food, Subcategory.restaurant));
 
         final transactions = parser.parseCarPayCsv(
           csvContent,
@@ -438,15 +478,12 @@ Datum;Händelse;Referens;Belopp
 Datum;Händelse;Referens;Belopp
 2026-09-05;Conad Firenze;Firenze;120.00
 ''';
-        when(
-          mockUserRulesRepository.getTripId(any),
-        ).thenReturn('florence-2026');
-        when(
-          mockUserRulesRepository.getRule(any),
-        ).thenReturn((Category.food, Subcategory.groceries));
-        when(
-          mockCategorizationService.categorize(any, any, any),
-        ).thenReturn((Category.other, Subcategory.unknown));
+        when(mockUserRulesRepository.getTripId(any))
+            .thenReturn('florence-2026');
+        when(mockUserRulesRepository.getRule(any))
+            .thenReturn((Category.food, Subcategory.groceries));
+        when(mockCategorizationService.categorize(any, any, any))
+            .thenReturn((Category.other, Subcategory.unknown));
 
         final transactions = parser.parseCarPayCsv(
           csvContent,
@@ -465,12 +502,10 @@ Datum;Händelse;Referens;Belopp
 Datum;Händelse;Referens;Belopp
 2026-09-05;Trattoria Firenze;Firenze;450.00
 ''';
-        when(
-          mockUserRulesRepository.getTripId(any),
-        ).thenReturn('florence-2026');
-        when(
-          mockUserRulesRepository.getOverride(any),
-        ).thenReturn((Category.food, Subcategory.restaurant));
+        when(mockUserRulesRepository.getTripId(any))
+            .thenReturn('florence-2026');
+        when(mockUserRulesRepository.getOverride(any))
+            .thenReturn((Category.food, Subcategory.restaurant));
 
         final transactions = parser.parseCarPayCsv(
           csvContent,

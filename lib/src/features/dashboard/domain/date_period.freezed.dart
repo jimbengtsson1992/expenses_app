@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'date_period.dart';
@@ -9,6 +9,7 @@ part of 'date_period.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $DatePeriodCopyWith<DatePeriod> get copyWith => _$DatePeriodCopyWithImpl<DatePer
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DatePeriod&&(identical(other.year, year) || other.year == year));
+  final _this = this as DatePeriod;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DatePeriod&&(identical(other.year, _this.year) || other.year == _this.year));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,year);
+int get hashCode {
+  final _this = this as DatePeriod;
+  return Object.hash(runtimeType,_this.year);
+}
 
 @override
 String toString() {
-  return 'DatePeriod(year: $year)';
+  final _this = this as DatePeriod;
+  return 'DatePeriod(year: ${_this.year})';
 }
 
 
@@ -228,16 +234,18 @@ _$MonthCopyWith<_Month> get copyWith => __$MonthCopyWithImpl<_Month>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Month&&(identical(other.year, year) || other.year == year)&&(identical(other.month, month) || other.month == month));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Month&&(identical(other.year, year) || other.year == year)&&(identical(other.month, month) || other.month == month));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,year,month);
+int get hashCode {
+    return Object.hash(runtimeType,year,month);
+}
 
 @override
 String toString() {
-  return 'DatePeriod.month(year: $year, month: $month)';
+    return 'DatePeriod.month(year: $year, month: $month)';
 }
 
 
@@ -295,16 +303,18 @@ _$YearCopyWith<_Year> get copyWith => __$YearCopyWithImpl<_Year>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Year&&(identical(other.year, year) || other.year == year));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Year&&(identical(other.year, year) || other.year == year));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,year);
+int get hashCode {
+    return Object.hash(runtimeType,year);
+}
 
 @override
 String toString() {
-  return 'DatePeriod.year(year: $year)';
+    return 'DatePeriod.year(year: $year)';
 }
 
 
