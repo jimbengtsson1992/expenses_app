@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'monthly_estimate.dart';
@@ -9,6 +9,7 @@ part of 'monthly_estimate.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $MonthlyEstimateCopyWith<MonthlyEstimate> get copyWith => _$MonthlyEstimateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MonthlyEstimate&&(identical(other.actualIncome, actualIncome) || other.actualIncome == actualIncome)&&(identical(other.actualExpenses, actualExpenses) || other.actualExpenses == actualExpenses)&&(identical(other.estimatedIncome, estimatedIncome) || other.estimatedIncome == estimatedIncome)&&(identical(other.estimatedExpenses, estimatedExpenses) || other.estimatedExpenses == estimatedExpenses)&&const DeepCollectionEquality().equals(other.categoryEstimates, categoryEstimates)&&const DeepCollectionEquality().equals(other.pendingRecurring, pendingRecurring)&&const DeepCollectionEquality().equals(other.completedRecurring, completedRecurring));
+  final _this = this as MonthlyEstimate;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MonthlyEstimate&&(identical(other.actualIncome, _this.actualIncome) || other.actualIncome == _this.actualIncome)&&(identical(other.actualExpenses, _this.actualExpenses) || other.actualExpenses == _this.actualExpenses)&&(identical(other.estimatedIncome, _this.estimatedIncome) || other.estimatedIncome == _this.estimatedIncome)&&(identical(other.estimatedExpenses, _this.estimatedExpenses) || other.estimatedExpenses == _this.estimatedExpenses)&&const DeepCollectionEquality().equals(other.categoryEstimates, _this.categoryEstimates)&&const DeepCollectionEquality().equals(other.pendingRecurring, _this.pendingRecurring)&&const DeepCollectionEquality().equals(other.completedRecurring, _this.completedRecurring));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,actualIncome,actualExpenses,estimatedIncome,estimatedExpenses,const DeepCollectionEquality().hash(categoryEstimates),const DeepCollectionEquality().hash(pendingRecurring),const DeepCollectionEquality().hash(completedRecurring));
+int get hashCode {
+  final _this = this as MonthlyEstimate;
+  return Object.hash(runtimeType,_this.actualIncome,_this.actualExpenses,_this.estimatedIncome,_this.estimatedExpenses,const DeepCollectionEquality().hash(_this.categoryEstimates),const DeepCollectionEquality().hash(_this.pendingRecurring),const DeepCollectionEquality().hash(_this.completedRecurring));
+}
 
 @override
 String toString() {
-  return 'MonthlyEstimate(actualIncome: $actualIncome, actualExpenses: $actualExpenses, estimatedIncome: $estimatedIncome, estimatedExpenses: $estimatedExpenses, categoryEstimates: $categoryEstimates, pendingRecurring: $pendingRecurring, completedRecurring: $completedRecurring)';
+  final _this = this as MonthlyEstimate;
+  return 'MonthlyEstimate(actualIncome: ${_this.actualIncome}, actualExpenses: ${_this.actualExpenses}, estimatedIncome: ${_this.estimatedIncome}, estimatedExpenses: ${_this.estimatedExpenses}, categoryEstimates: ${_this.categoryEstimates}, pendingRecurring: ${_this.pendingRecurring}, completedRecurring: ${_this.completedRecurring})';
 }
 
 
@@ -63,7 +69,7 @@ class _$MonthlyEstimateCopyWithImpl<$Res>
 /// Create a copy of MonthlyEstimate
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? actualIncome = null,Object? actualExpenses = null,Object? estimatedIncome = null,Object? estimatedExpenses = null,Object? categoryEstimates = null,Object? pendingRecurring = null,Object? completedRecurring = null,}) {
-  return _then(_self.copyWith(
+  return _then(MonthlyEstimate(
 actualIncome: null == actualIncome ? _self.actualIncome : actualIncome // ignore: cast_nullable_to_non_nullable
 as double,actualExpenses: null == actualExpenses ? _self.actualExpenses : actualExpenses // ignore: cast_nullable_to_non_nullable
 as double,estimatedIncome: null == estimatedIncome ? _self.estimatedIncome : estimatedIncome // ignore: cast_nullable_to_non_nullable
@@ -212,7 +218,7 @@ return $default(_that.actualIncome,_that.actualExpenses,_that.estimatedIncome,_t
 
 
 class _MonthlyEstimate implements MonthlyEstimate {
-  const _MonthlyEstimate({required this.actualIncome, required this.actualExpenses, required this.estimatedIncome, required this.estimatedExpenses, required final  Map<Category, CategoryEstimate> categoryEstimates, required final  List<RecurringStatus> pendingRecurring, required final  List<RecurringStatus> completedRecurring}): _categoryEstimates = categoryEstimates,_pendingRecurring = pendingRecurring,_completedRecurring = completedRecurring;
+  const _MonthlyEstimate({required this.actualIncome, required this.actualExpenses, required this.estimatedIncome, required this.estimatedExpenses, required  Map<Category, CategoryEstimate> categoryEstimates, required  List<RecurringStatus> pendingRecurring, required  List<RecurringStatus> completedRecurring}): _categoryEstimates = categoryEstimates,_pendingRecurring = pendingRecurring,_completedRecurring = completedRecurring;
   
 
 @override final  double actualIncome;
@@ -251,16 +257,18 @@ _$MonthlyEstimateCopyWith<_MonthlyEstimate> get copyWith => __$MonthlyEstimateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MonthlyEstimate&&(identical(other.actualIncome, actualIncome) || other.actualIncome == actualIncome)&&(identical(other.actualExpenses, actualExpenses) || other.actualExpenses == actualExpenses)&&(identical(other.estimatedIncome, estimatedIncome) || other.estimatedIncome == estimatedIncome)&&(identical(other.estimatedExpenses, estimatedExpenses) || other.estimatedExpenses == estimatedExpenses)&&const DeepCollectionEquality().equals(other._categoryEstimates, _categoryEstimates)&&const DeepCollectionEquality().equals(other._pendingRecurring, _pendingRecurring)&&const DeepCollectionEquality().equals(other._completedRecurring, _completedRecurring));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MonthlyEstimate&&(identical(other.actualIncome, actualIncome) || other.actualIncome == actualIncome)&&(identical(other.actualExpenses, actualExpenses) || other.actualExpenses == actualExpenses)&&(identical(other.estimatedIncome, estimatedIncome) || other.estimatedIncome == estimatedIncome)&&(identical(other.estimatedExpenses, estimatedExpenses) || other.estimatedExpenses == estimatedExpenses)&&const DeepCollectionEquality().equals(other.categoryEstimates, _categoryEstimates)&&const DeepCollectionEquality().equals(other.pendingRecurring, _pendingRecurring)&&const DeepCollectionEquality().equals(other.completedRecurring, _completedRecurring));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,actualIncome,actualExpenses,estimatedIncome,estimatedExpenses,const DeepCollectionEquality().hash(_categoryEstimates),const DeepCollectionEquality().hash(_pendingRecurring),const DeepCollectionEquality().hash(_completedRecurring));
+int get hashCode {
+    return Object.hash(runtimeType,actualIncome,actualExpenses,estimatedIncome,estimatedExpenses,const DeepCollectionEquality().hash(_categoryEstimates),const DeepCollectionEquality().hash(_pendingRecurring),const DeepCollectionEquality().hash(_completedRecurring));
+}
 
 @override
 String toString() {
-  return 'MonthlyEstimate(actualIncome: $actualIncome, actualExpenses: $actualExpenses, estimatedIncome: $estimatedIncome, estimatedExpenses: $estimatedExpenses, categoryEstimates: $categoryEstimates, pendingRecurring: $pendingRecurring, completedRecurring: $completedRecurring)';
+    return 'MonthlyEstimate(actualIncome: $actualIncome, actualExpenses: $actualExpenses, estimatedIncome: $estimatedIncome, estimatedExpenses: $estimatedExpenses, categoryEstimates: $categoryEstimates, pendingRecurring: $pendingRecurring, completedRecurring: $completedRecurring)';
 }
 
 
@@ -318,16 +326,21 @@ $CategoryEstimateCopyWith<CategoryEstimate> get copyWith => _$CategoryEstimateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoryEstimate&&(identical(other.category, category) || other.category == category)&&(identical(other.actual, actual) || other.actual == actual)&&(identical(other.estimated, estimated) || other.estimated == estimated)&&(identical(other.historicalAverage, historicalAverage) || other.historicalAverage == historicalAverage)&&const DeepCollectionEquality().equals(other.subcategoryEstimates, subcategoryEstimates));
+  final _this = this as CategoryEstimate;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoryEstimate&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.actual, _this.actual) || other.actual == _this.actual)&&(identical(other.estimated, _this.estimated) || other.estimated == _this.estimated)&&(identical(other.historicalAverage, _this.historicalAverage) || other.historicalAverage == _this.historicalAverage)&&const DeepCollectionEquality().equals(other.subcategoryEstimates, _this.subcategoryEstimates));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,category,actual,estimated,historicalAverage,const DeepCollectionEquality().hash(subcategoryEstimates));
+int get hashCode {
+  final _this = this as CategoryEstimate;
+  return Object.hash(runtimeType,_this.category,_this.actual,_this.estimated,_this.historicalAverage,const DeepCollectionEquality().hash(_this.subcategoryEstimates));
+}
 
 @override
 String toString() {
-  return 'CategoryEstimate(category: $category, actual: $actual, estimated: $estimated, historicalAverage: $historicalAverage, subcategoryEstimates: $subcategoryEstimates)';
+  final _this = this as CategoryEstimate;
+  return 'CategoryEstimate(category: ${_this.category}, actual: ${_this.actual}, estimated: ${_this.estimated}, historicalAverage: ${_this.historicalAverage}, subcategoryEstimates: ${_this.subcategoryEstimates})';
 }
 
 
@@ -356,7 +369,7 @@ class _$CategoryEstimateCopyWithImpl<$Res>
 /// Create a copy of CategoryEstimate
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? category = null,Object? actual = null,Object? estimated = null,Object? historicalAverage = null,Object? subcategoryEstimates = null,}) {
-  return _then(_self.copyWith(
+  return _then(CategoryEstimate(
 category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as Category,actual: null == actual ? _self.actual : actual // ignore: cast_nullable_to_non_nullable
 as double,estimated: null == estimated ? _self.estimated : estimated // ignore: cast_nullable_to_non_nullable
@@ -503,7 +516,7 @@ return $default(_that.category,_that.actual,_that.estimated,_that.historicalAver
 
 
 class _CategoryEstimate implements CategoryEstimate {
-  const _CategoryEstimate({required this.category, required this.actual, required this.estimated, required this.historicalAverage, final  Map<Subcategory, SubcategoryEstimate> subcategoryEstimates = const {}}): _subcategoryEstimates = subcategoryEstimates;
+  const _CategoryEstimate({required this.category, required this.actual, required this.estimated, required this.historicalAverage,  Map<Subcategory, SubcategoryEstimate> subcategoryEstimates = const {}}): _subcategoryEstimates = subcategoryEstimates;
   
 
 @override final  Category category;
@@ -528,16 +541,18 @@ _$CategoryEstimateCopyWith<_CategoryEstimate> get copyWith => __$CategoryEstimat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CategoryEstimate&&(identical(other.category, category) || other.category == category)&&(identical(other.actual, actual) || other.actual == actual)&&(identical(other.estimated, estimated) || other.estimated == estimated)&&(identical(other.historicalAverage, historicalAverage) || other.historicalAverage == historicalAverage)&&const DeepCollectionEquality().equals(other._subcategoryEstimates, _subcategoryEstimates));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CategoryEstimate&&(identical(other.category, category) || other.category == category)&&(identical(other.actual, actual) || other.actual == actual)&&(identical(other.estimated, estimated) || other.estimated == estimated)&&(identical(other.historicalAverage, historicalAverage) || other.historicalAverage == historicalAverage)&&const DeepCollectionEquality().equals(other.subcategoryEstimates, _subcategoryEstimates));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,category,actual,estimated,historicalAverage,const DeepCollectionEquality().hash(_subcategoryEstimates));
+int get hashCode {
+    return Object.hash(runtimeType,category,actual,estimated,historicalAverage,const DeepCollectionEquality().hash(_subcategoryEstimates));
+}
 
 @override
 String toString() {
-  return 'CategoryEstimate(category: $category, actual: $actual, estimated: $estimated, historicalAverage: $historicalAverage, subcategoryEstimates: $subcategoryEstimates)';
+    return 'CategoryEstimate(category: $category, actual: $actual, estimated: $estimated, historicalAverage: $historicalAverage, subcategoryEstimates: $subcategoryEstimates)';
 }
 
 
@@ -593,16 +608,21 @@ $SubcategoryEstimateCopyWith<SubcategoryEstimate> get copyWith => _$SubcategoryE
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubcategoryEstimate&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.actual, actual) || other.actual == actual)&&(identical(other.estimated, estimated) || other.estimated == estimated)&&(identical(other.historicalAverage, historicalAverage) || other.historicalAverage == historicalAverage));
+  final _this = this as SubcategoryEstimate;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubcategoryEstimate&&(identical(other.subcategory, _this.subcategory) || other.subcategory == _this.subcategory)&&(identical(other.actual, _this.actual) || other.actual == _this.actual)&&(identical(other.estimated, _this.estimated) || other.estimated == _this.estimated)&&(identical(other.historicalAverage, _this.historicalAverage) || other.historicalAverage == _this.historicalAverage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,subcategory,actual,estimated,historicalAverage);
+int get hashCode {
+  final _this = this as SubcategoryEstimate;
+  return Object.hash(runtimeType,_this.subcategory,_this.actual,_this.estimated,_this.historicalAverage);
+}
 
 @override
 String toString() {
-  return 'SubcategoryEstimate(subcategory: $subcategory, actual: $actual, estimated: $estimated, historicalAverage: $historicalAverage)';
+  final _this = this as SubcategoryEstimate;
+  return 'SubcategoryEstimate(subcategory: ${_this.subcategory}, actual: ${_this.actual}, estimated: ${_this.estimated}, historicalAverage: ${_this.historicalAverage})';
 }
 
 
@@ -631,7 +651,7 @@ class _$SubcategoryEstimateCopyWithImpl<$Res>
 /// Create a copy of SubcategoryEstimate
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? subcategory = null,Object? actual = null,Object? estimated = null,Object? historicalAverage = null,}) {
-  return _then(_self.copyWith(
+  return _then(SubcategoryEstimate(
 subcategory: null == subcategory ? _self.subcategory : subcategory // ignore: cast_nullable_to_non_nullable
 as Subcategory,actual: null == actual ? _self.actual : actual // ignore: cast_nullable_to_non_nullable
 as double,estimated: null == estimated ? _self.estimated : estimated // ignore: cast_nullable_to_non_nullable
@@ -795,16 +815,18 @@ _$SubcategoryEstimateCopyWith<_SubcategoryEstimate> get copyWith => __$Subcatego
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubcategoryEstimate&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.actual, actual) || other.actual == actual)&&(identical(other.estimated, estimated) || other.estimated == estimated)&&(identical(other.historicalAverage, historicalAverage) || other.historicalAverage == historicalAverage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubcategoryEstimate&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.actual, actual) || other.actual == actual)&&(identical(other.estimated, estimated) || other.estimated == estimated)&&(identical(other.historicalAverage, historicalAverage) || other.historicalAverage == historicalAverage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,subcategory,actual,estimated,historicalAverage);
+int get hashCode {
+    return Object.hash(runtimeType,subcategory,actual,estimated,historicalAverage);
+}
 
 @override
 String toString() {
-  return 'SubcategoryEstimate(subcategory: $subcategory, actual: $actual, estimated: $estimated, historicalAverage: $historicalAverage)';
+    return 'SubcategoryEstimate(subcategory: $subcategory, actual: $actual, estimated: $estimated, historicalAverage: $historicalAverage)';
 }
 
 
@@ -859,16 +881,21 @@ $RecurringStatusCopyWith<RecurringStatus> get copyWith => _$RecurringStatusCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecurringStatus&&(identical(other.descriptionPattern, descriptionPattern) || other.descriptionPattern == descriptionPattern)&&(identical(other.averageAmount, averageAmount) || other.averageAmount == averageAmount)&&(identical(other.typicalDayOfMonth, typicalDayOfMonth) || other.typicalDayOfMonth == typicalDayOfMonth)&&(identical(other.category, category) || other.category == category)&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.type, type) || other.type == type)&&(identical(other.occurrenceCount, occurrenceCount) || other.occurrenceCount == occurrenceCount));
+  final _this = this as RecurringStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecurringStatus&&(identical(other.descriptionPattern, _this.descriptionPattern) || other.descriptionPattern == _this.descriptionPattern)&&(identical(other.averageAmount, _this.averageAmount) || other.averageAmount == _this.averageAmount)&&(identical(other.typicalDayOfMonth, _this.typicalDayOfMonth) || other.typicalDayOfMonth == _this.typicalDayOfMonth)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.subcategory, _this.subcategory) || other.subcategory == _this.subcategory)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.occurrenceCount, _this.occurrenceCount) || other.occurrenceCount == _this.occurrenceCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,descriptionPattern,averageAmount,typicalDayOfMonth,category,subcategory,type,occurrenceCount);
+int get hashCode {
+  final _this = this as RecurringStatus;
+  return Object.hash(runtimeType,_this.descriptionPattern,_this.averageAmount,_this.typicalDayOfMonth,_this.category,_this.subcategory,_this.type,_this.occurrenceCount);
+}
 
 @override
 String toString() {
-  return 'RecurringStatus(descriptionPattern: $descriptionPattern, averageAmount: $averageAmount, typicalDayOfMonth: $typicalDayOfMonth, category: $category, subcategory: $subcategory, type: $type, occurrenceCount: $occurrenceCount)';
+  final _this = this as RecurringStatus;
+  return 'RecurringStatus(descriptionPattern: ${_this.descriptionPattern}, averageAmount: ${_this.averageAmount}, typicalDayOfMonth: ${_this.typicalDayOfMonth}, category: ${_this.category}, subcategory: ${_this.subcategory}, type: ${_this.type}, occurrenceCount: ${_this.occurrenceCount})';
 }
 
 
@@ -897,7 +924,7 @@ class _$RecurringStatusCopyWithImpl<$Res>
 /// Create a copy of RecurringStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? descriptionPattern = null,Object? averageAmount = null,Object? typicalDayOfMonth = freezed,Object? category = null,Object? subcategory = null,Object? type = null,Object? occurrenceCount = null,}) {
-  return _then(_self.copyWith(
+  return _then(RecurringStatus(
 descriptionPattern: null == descriptionPattern ? _self.descriptionPattern : descriptionPattern // ignore: cast_nullable_to_non_nullable
 as String,averageAmount: null == averageAmount ? _self.averageAmount : averageAmount // ignore: cast_nullable_to_non_nullable
 as double,typicalDayOfMonth: freezed == typicalDayOfMonth ? _self.typicalDayOfMonth : typicalDayOfMonth // ignore: cast_nullable_to_non_nullable
@@ -1067,16 +1094,18 @@ _$RecurringStatusCopyWith<_RecurringStatus> get copyWith => __$RecurringStatusCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecurringStatus&&(identical(other.descriptionPattern, descriptionPattern) || other.descriptionPattern == descriptionPattern)&&(identical(other.averageAmount, averageAmount) || other.averageAmount == averageAmount)&&(identical(other.typicalDayOfMonth, typicalDayOfMonth) || other.typicalDayOfMonth == typicalDayOfMonth)&&(identical(other.category, category) || other.category == category)&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.type, type) || other.type == type)&&(identical(other.occurrenceCount, occurrenceCount) || other.occurrenceCount == occurrenceCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecurringStatus&&(identical(other.descriptionPattern, descriptionPattern) || other.descriptionPattern == descriptionPattern)&&(identical(other.averageAmount, averageAmount) || other.averageAmount == averageAmount)&&(identical(other.typicalDayOfMonth, typicalDayOfMonth) || other.typicalDayOfMonth == typicalDayOfMonth)&&(identical(other.category, category) || other.category == category)&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.type, type) || other.type == type)&&(identical(other.occurrenceCount, occurrenceCount) || other.occurrenceCount == occurrenceCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,descriptionPattern,averageAmount,typicalDayOfMonth,category,subcategory,type,occurrenceCount);
+int get hashCode {
+    return Object.hash(runtimeType,descriptionPattern,averageAmount,typicalDayOfMonth,category,subcategory,type,occurrenceCount);
+}
 
 @override
 String toString() {
-  return 'RecurringStatus(descriptionPattern: $descriptionPattern, averageAmount: $averageAmount, typicalDayOfMonth: $typicalDayOfMonth, category: $category, subcategory: $subcategory, type: $type, occurrenceCount: $occurrenceCount)';
+    return 'RecurringStatus(descriptionPattern: $descriptionPattern, averageAmount: $averageAmount, typicalDayOfMonth: $typicalDayOfMonth, category: $category, subcategory: $subcategory, type: $type, occurrenceCount: $occurrenceCount)';
 }
 
 

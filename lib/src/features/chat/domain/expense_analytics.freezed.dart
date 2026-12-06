@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'expense_analytics.dart';
@@ -9,6 +9,7 @@ part of 'expense_analytics.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $MonthSummaryCopyWith<MonthSummary> get copyWith => _$MonthSummaryCopyWithImpl<M
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MonthSummary&&(identical(other.year, year) || other.year == year)&&(identical(other.month, month) || other.month == month)&&(identical(other.income, income) || other.income == income)&&(identical(other.expenses, expenses) || other.expenses == expenses)&&const DeepCollectionEquality().equals(other.categoryBreakdown, categoryBreakdown)&&const DeepCollectionEquality().equals(other.subcategoryBreakdown, subcategoryBreakdown));
+  final _this = this as MonthSummary;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MonthSummary&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.month, _this.month) || other.month == _this.month)&&(identical(other.income, _this.income) || other.income == _this.income)&&(identical(other.expenses, _this.expenses) || other.expenses == _this.expenses)&&const DeepCollectionEquality().equals(other.categoryBreakdown, _this.categoryBreakdown)&&const DeepCollectionEquality().equals(other.subcategoryBreakdown, _this.subcategoryBreakdown));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,year,month,income,expenses,const DeepCollectionEquality().hash(categoryBreakdown),const DeepCollectionEquality().hash(subcategoryBreakdown));
+int get hashCode {
+  final _this = this as MonthSummary;
+  return Object.hash(runtimeType,_this.year,_this.month,_this.income,_this.expenses,const DeepCollectionEquality().hash(_this.categoryBreakdown),const DeepCollectionEquality().hash(_this.subcategoryBreakdown));
+}
 
 @override
 String toString() {
-  return 'MonthSummary(year: $year, month: $month, income: $income, expenses: $expenses, categoryBreakdown: $categoryBreakdown, subcategoryBreakdown: $subcategoryBreakdown)';
+  final _this = this as MonthSummary;
+  return 'MonthSummary(year: ${_this.year}, month: ${_this.month}, income: ${_this.income}, expenses: ${_this.expenses}, categoryBreakdown: ${_this.categoryBreakdown}, subcategoryBreakdown: ${_this.subcategoryBreakdown})';
 }
 
 
@@ -63,7 +69,7 @@ class _$MonthSummaryCopyWithImpl<$Res>
 /// Create a copy of MonthSummary
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? year = null,Object? month = null,Object? income = null,Object? expenses = null,Object? categoryBreakdown = null,Object? subcategoryBreakdown = null,}) {
-  return _then(_self.copyWith(
+  return _then(MonthSummary(
 year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
 as int,income: null == income ? _self.income : income // ignore: cast_nullable_to_non_nullable
@@ -211,7 +217,7 @@ return $default(_that.year,_that.month,_that.income,_that.expenses,_that.categor
 
 
 class _MonthSummary implements MonthSummary {
-  const _MonthSummary({required this.year, required this.month, required this.income, required this.expenses, required final  Map<Category, double> categoryBreakdown, required final  Map<Subcategory, double> subcategoryBreakdown}): _categoryBreakdown = categoryBreakdown,_subcategoryBreakdown = subcategoryBreakdown;
+  const _MonthSummary({required this.year, required this.month, required this.income, required this.expenses, required  Map<Category, double> categoryBreakdown, required  Map<Subcategory, double> subcategoryBreakdown}): _categoryBreakdown = categoryBreakdown,_subcategoryBreakdown = subcategoryBreakdown;
   
 
 @override final  int year;
@@ -243,16 +249,18 @@ _$MonthSummaryCopyWith<_MonthSummary> get copyWith => __$MonthSummaryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MonthSummary&&(identical(other.year, year) || other.year == year)&&(identical(other.month, month) || other.month == month)&&(identical(other.income, income) || other.income == income)&&(identical(other.expenses, expenses) || other.expenses == expenses)&&const DeepCollectionEquality().equals(other._categoryBreakdown, _categoryBreakdown)&&const DeepCollectionEquality().equals(other._subcategoryBreakdown, _subcategoryBreakdown));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MonthSummary&&(identical(other.year, year) || other.year == year)&&(identical(other.month, month) || other.month == month)&&(identical(other.income, income) || other.income == income)&&(identical(other.expenses, expenses) || other.expenses == expenses)&&const DeepCollectionEquality().equals(other.categoryBreakdown, _categoryBreakdown)&&const DeepCollectionEquality().equals(other.subcategoryBreakdown, _subcategoryBreakdown));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,year,month,income,expenses,const DeepCollectionEquality().hash(_categoryBreakdown),const DeepCollectionEquality().hash(_subcategoryBreakdown));
+int get hashCode {
+    return Object.hash(runtimeType,year,month,income,expenses,const DeepCollectionEquality().hash(_categoryBreakdown),const DeepCollectionEquality().hash(_subcategoryBreakdown));
+}
 
 @override
 String toString() {
-  return 'MonthSummary(year: $year, month: $month, income: $income, expenses: $expenses, categoryBreakdown: $categoryBreakdown, subcategoryBreakdown: $subcategoryBreakdown)';
+    return 'MonthSummary(year: $year, month: $month, income: $income, expenses: $expenses, categoryBreakdown: $categoryBreakdown, subcategoryBreakdown: $subcategoryBreakdown)';
 }
 
 
@@ -309,16 +317,21 @@ $ExpenseAnalyticsCopyWith<ExpenseAnalytics> get copyWith => _$ExpenseAnalyticsCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExpenseAnalytics&&const DeepCollectionEquality().equals(other.monthSummaries, monthSummaries)&&const DeepCollectionEquality().equals(other.categoryTotals, categoryTotals)&&(identical(other.totalIncome, totalIncome) || other.totalIncome == totalIncome)&&(identical(other.totalExpenses, totalExpenses) || other.totalExpenses == totalExpenses)&&const DeepCollectionEquality().equals(other.compactTransactions, compactTransactions));
+  final _this = this as ExpenseAnalytics;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExpenseAnalytics&&const DeepCollectionEquality().equals(other.monthSummaries, _this.monthSummaries)&&const DeepCollectionEquality().equals(other.categoryTotals, _this.categoryTotals)&&(identical(other.totalIncome, _this.totalIncome) || other.totalIncome == _this.totalIncome)&&(identical(other.totalExpenses, _this.totalExpenses) || other.totalExpenses == _this.totalExpenses)&&const DeepCollectionEquality().equals(other.compactTransactions, _this.compactTransactions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(monthSummaries),const DeepCollectionEquality().hash(categoryTotals),totalIncome,totalExpenses,const DeepCollectionEquality().hash(compactTransactions));
+int get hashCode {
+  final _this = this as ExpenseAnalytics;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.monthSummaries),const DeepCollectionEquality().hash(_this.categoryTotals),_this.totalIncome,_this.totalExpenses,const DeepCollectionEquality().hash(_this.compactTransactions));
+}
 
 @override
 String toString() {
-  return 'ExpenseAnalytics(monthSummaries: $monthSummaries, categoryTotals: $categoryTotals, totalIncome: $totalIncome, totalExpenses: $totalExpenses, compactTransactions: $compactTransactions)';
+  final _this = this as ExpenseAnalytics;
+  return 'ExpenseAnalytics(monthSummaries: ${_this.monthSummaries}, categoryTotals: ${_this.categoryTotals}, totalIncome: ${_this.totalIncome}, totalExpenses: ${_this.totalExpenses}, compactTransactions: ${_this.compactTransactions})';
 }
 
 
@@ -347,7 +360,7 @@ class _$ExpenseAnalyticsCopyWithImpl<$Res>
 /// Create a copy of ExpenseAnalytics
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? monthSummaries = null,Object? categoryTotals = null,Object? totalIncome = null,Object? totalExpenses = null,Object? compactTransactions = null,}) {
-  return _then(_self.copyWith(
+  return _then(ExpenseAnalytics(
 monthSummaries: null == monthSummaries ? _self.monthSummaries : monthSummaries // ignore: cast_nullable_to_non_nullable
 as List<MonthSummary>,categoryTotals: null == categoryTotals ? _self.categoryTotals : categoryTotals // ignore: cast_nullable_to_non_nullable
 as Map<Category, double>,totalIncome: null == totalIncome ? _self.totalIncome : totalIncome // ignore: cast_nullable_to_non_nullable
@@ -494,7 +507,7 @@ return $default(_that.monthSummaries,_that.categoryTotals,_that.totalIncome,_tha
 
 
 class _ExpenseAnalytics extends ExpenseAnalytics {
-  const _ExpenseAnalytics({required final  List<MonthSummary> monthSummaries, required final  Map<Category, double> categoryTotals, required this.totalIncome, required this.totalExpenses, required final  List<String> compactTransactions}): _monthSummaries = monthSummaries,_categoryTotals = categoryTotals,_compactTransactions = compactTransactions,super._();
+  const _ExpenseAnalytics({required  List<MonthSummary> monthSummaries, required  Map<Category, double> categoryTotals, required this.totalIncome, required this.totalExpenses, required  List<String> compactTransactions}): _monthSummaries = monthSummaries,_categoryTotals = categoryTotals,_compactTransactions = compactTransactions,super._();
   
 
  final  List<MonthSummary> _monthSummaries;
@@ -531,16 +544,18 @@ _$ExpenseAnalyticsCopyWith<_ExpenseAnalytics> get copyWith => __$ExpenseAnalytic
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExpenseAnalytics&&const DeepCollectionEquality().equals(other._monthSummaries, _monthSummaries)&&const DeepCollectionEquality().equals(other._categoryTotals, _categoryTotals)&&(identical(other.totalIncome, totalIncome) || other.totalIncome == totalIncome)&&(identical(other.totalExpenses, totalExpenses) || other.totalExpenses == totalExpenses)&&const DeepCollectionEquality().equals(other._compactTransactions, _compactTransactions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExpenseAnalytics&&const DeepCollectionEquality().equals(other.monthSummaries, _monthSummaries)&&const DeepCollectionEquality().equals(other.categoryTotals, _categoryTotals)&&(identical(other.totalIncome, totalIncome) || other.totalIncome == totalIncome)&&(identical(other.totalExpenses, totalExpenses) || other.totalExpenses == totalExpenses)&&const DeepCollectionEquality().equals(other.compactTransactions, _compactTransactions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_monthSummaries),const DeepCollectionEquality().hash(_categoryTotals),totalIncome,totalExpenses,const DeepCollectionEquality().hash(_compactTransactions));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_monthSummaries),const DeepCollectionEquality().hash(_categoryTotals),totalIncome,totalExpenses,const DeepCollectionEquality().hash(_compactTransactions));
+}
 
 @override
 String toString() {
-  return 'ExpenseAnalytics(monthSummaries: $monthSummaries, categoryTotals: $categoryTotals, totalIncome: $totalIncome, totalExpenses: $totalExpenses, compactTransactions: $compactTransactions)';
+    return 'ExpenseAnalytics(monthSummaries: $monthSummaries, categoryTotals: $categoryTotals, totalIncome: $totalIncome, totalExpenses: $totalExpenses, compactTransactions: $compactTransactions)';
 }
 
 

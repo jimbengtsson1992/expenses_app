@@ -48,7 +48,7 @@ abstract class _$DatePeriodNotifier extends $Notifier<DatePeriod> {
   DatePeriod build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<DatePeriod, DatePeriod>;
     final element =
         ref.element
@@ -58,6 +58,6 @@ abstract class _$DatePeriodNotifier extends $Notifier<DatePeriod> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

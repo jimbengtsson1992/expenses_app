@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+
 import '../../shared/presentation/period_selector.dart';
 import '../../transactions/data/expenses_providers.dart';
 import '../../transactions/domain/category.dart';
@@ -17,6 +18,7 @@ import '../../trips/presentation/trip_card.dart';
 import '../application/date_period_provider.dart';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../../../routing/routes.dart';
 
 import '../../../common_widgets/net_result_badge.dart';
@@ -72,7 +74,7 @@ class DashboardScreen extends ConsumerWidget {
                 _DashboardContent(expenses: expenses, estimate: estimate),
             loading: () =>
                 _DashboardContent(expenses: expenses, estimate: null),
-            error: (_, __) =>
+            error: (_, _) =>
                 _DashboardContent(expenses: expenses, estimate: null),
           );
         },
@@ -624,9 +626,8 @@ class _DashboardContent extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Theme(
-                  data: Theme.of(
-                    context,
-                  ).copyWith(dividerColor: Colors.transparent),
+                  data: Theme.of(context)
+                      .copyWith(dividerColor: Colors.transparent),
                   child: ExpansionTile(
                     tilePadding: const EdgeInsets.symmetric(
                       horizontal: 16,

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'transaction.dart';
@@ -9,6 +9,7 @@ part of 'transaction.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $TransactionCopyWith<Transaction> get copyWith => _$TransactionCopyWithImpl<Tran
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Transaction&&(identical(other.id, id) || other.id == id)&&(identical(other.date, date) || other.date == date)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.sourceAccount, sourceAccount) || other.sourceAccount == sourceAccount)&&(identical(other.sourceFilename, sourceFilename) || other.sourceFilename == sourceFilename)&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.excludeFromOverview, excludeFromOverview) || other.excludeFromOverview == excludeFromOverview)&&(identical(other.rawCsvData, rawCsvData) || other.rawCsvData == rawCsvData)&&(identical(other.tripId, tripId) || other.tripId == tripId));
+  final _this = this as Transaction;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Transaction&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.sourceAccount, _this.sourceAccount) || other.sourceAccount == _this.sourceAccount)&&(identical(other.sourceFilename, _this.sourceFilename) || other.sourceFilename == _this.sourceFilename)&&(identical(other.subcategory, _this.subcategory) || other.subcategory == _this.subcategory)&&(identical(other.excludeFromOverview, _this.excludeFromOverview) || other.excludeFromOverview == _this.excludeFromOverview)&&(identical(other.rawCsvData, _this.rawCsvData) || other.rawCsvData == _this.rawCsvData)&&(identical(other.tripId, _this.tripId) || other.tripId == _this.tripId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,date,amount,description,category,sourceAccount,sourceFilename,subcategory,excludeFromOverview,rawCsvData,tripId);
+int get hashCode {
+  final _this = this as Transaction;
+  return Object.hash(runtimeType,_this.id,_this.date,_this.amount,_this.description,_this.category,_this.sourceAccount,_this.sourceFilename,_this.subcategory,_this.excludeFromOverview,_this.rawCsvData,_this.tripId);
+}
 
 @override
 String toString() {
-  return 'Transaction(id: $id, date: $date, amount: $amount, description: $description, category: $category, sourceAccount: $sourceAccount, sourceFilename: $sourceFilename, subcategory: $subcategory, excludeFromOverview: $excludeFromOverview, rawCsvData: $rawCsvData, tripId: $tripId)';
+  final _this = this as Transaction;
+  return 'Transaction(id: ${_this.id}, date: ${_this.date}, amount: ${_this.amount}, description: ${_this.description}, category: ${_this.category}, sourceAccount: ${_this.sourceAccount}, sourceFilename: ${_this.sourceFilename}, subcategory: ${_this.subcategory}, excludeFromOverview: ${_this.excludeFromOverview}, rawCsvData: ${_this.rawCsvData}, tripId: ${_this.tripId})';
 }
 
 
@@ -66,7 +72,7 @@ class _$TransactionCopyWithImpl<$Res>
 /// Create a copy of Transaction
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? date = null,Object? amount = null,Object? description = null,Object? category = null,Object? sourceAccount = null,Object? sourceFilename = null,Object? subcategory = null,Object? excludeFromOverview = null,Object? rawCsvData = freezed,Object? tripId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Transaction(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
@@ -247,16 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Transaction&&(identical(other.id, id) || other.id == id)&&(identical(other.date, date) || other.date == date)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.sourceAccount, sourceAccount) || other.sourceAccount == sourceAccount)&&(identical(other.sourceFilename, sourceFilename) || other.sourceFilename == sourceFilename)&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.excludeFromOverview, excludeFromOverview) || other.excludeFromOverview == excludeFromOverview)&&(identical(other.rawCsvData, rawCsvData) || other.rawCsvData == rawCsvData)&&(identical(other.tripId, tripId) || other.tripId == tripId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Transaction&&(identical(other.id, id) || other.id == id)&&(identical(other.date, date) || other.date == date)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.sourceAccount, sourceAccount) || other.sourceAccount == sourceAccount)&&(identical(other.sourceFilename, sourceFilename) || other.sourceFilename == sourceFilename)&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.excludeFromOverview, excludeFromOverview) || other.excludeFromOverview == excludeFromOverview)&&(identical(other.rawCsvData, rawCsvData) || other.rawCsvData == rawCsvData)&&(identical(other.tripId, tripId) || other.tripId == tripId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,date,amount,description,category,sourceAccount,sourceFilename,subcategory,excludeFromOverview,rawCsvData,tripId);
+int get hashCode {
+    return Object.hash(runtimeType,id,date,amount,description,category,sourceAccount,sourceFilename,subcategory,excludeFromOverview,rawCsvData,tripId);
+}
 
 @override
 String toString() {
-  return 'Transaction(id: $id, date: $date, amount: $amount, description: $description, category: $category, sourceAccount: $sourceAccount, sourceFilename: $sourceFilename, subcategory: $subcategory, excludeFromOverview: $excludeFromOverview, rawCsvData: $rawCsvData, tripId: $tripId)';
+    return 'Transaction(id: $id, date: $date, amount: $amount, description: $description, category: $category, sourceAccount: $sourceAccount, sourceFilename: $sourceFilename, subcategory: $subcategory, excludeFromOverview: $excludeFromOverview, rawCsvData: $rawCsvData, tripId: $tripId)';
 }
 
 
