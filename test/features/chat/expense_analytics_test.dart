@@ -4,6 +4,8 @@ import 'package:expenses/src/features/transactions/domain/category.dart';
 import 'package:expenses/src/features/transactions/domain/subcategory.dart';
 import 'package:expenses/src/features/transactions/domain/transaction.dart';
 import 'package:expenses/src/features/transactions/domain/account.dart';
+import 'package:expenses/src/features/transactions/data/expenses_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -102,5 +104,95 @@ void main() {
         '2024-1-16;-500;Transport;Taxi & Voi;Uber',
       );
     });
+  });
+
+  group('Regular vs excluded analytics split', () {
+    Transaction tx(
+      String id,
+      double amount,
+      Category category,
+      Subcategory subcategory, {
+      bool excludeFromOverview = false,
+    }) => Transaction(
+      id: id,
+      date: DateTime(2025, 4, 10),
+      amount: amount,
+      description: id,
+      category: category,
+      subcategory: subcategory,
+      sourceAccount: Account.gemensamt,
+      sourceFilename: 'file',
+      excludeFromOverview: excludeFromOverview,
+    );
+
+    final transactions = [
+      tx('kitchen', -90000, Category.housing, Subcategory.kitchenRenovation),
+      tx('kitchenIn', 15000, Category.income, Subcategory.kitchenRenovation),
+      tx('reno', -1907, Category.housing, Subcategory.renovation),
+      tx('loan', 400000, Category.income, Subcategory.loan),
+      tx('food', -500, Category.food, Subcategory.groceries),
+      tx('salary', 30000, Category.income, Subcategory.salary),
+      tx(
+        'hidden',
+        -7000,
+        Category.housing,
+        Subcategory.kitchenRenovation,
+        excludeFromOverview: true,
+      ),
+    ];
+
+    late ProviderContainer container;
+
+    setUp(() {
+      container = ProviderContainer(
+        overrides: [
+          expensesListProvider.overrideWith((ref) async => transactions),
+        ],
+      );
+    });
+
+    tearDown(() => container.dispose());
+
+    test(
+      'kitchen renovation and loan stay out of regular analytics; '
+      'ordinary renovation counts',
+      () async {
+        final regular = await container.read(expenseAnalyticsProvider.future);
+
+        expect(regular.totalExpenses, 500 + 1907);
+        expect(regular.totalIncome, 30000);
+        expect(
+          regular.compactTransactions
+              .where(
+                (l) =>
+                    l.endsWith(';food') ||
+                    l.endsWith(';salary') ||
+                    l.endsWith(';reno'),
+              )
+              .length,
+          3,
+        );
+        expect(regular.compactTransactions.length, 3);
+      },
+    );
+
+    test(
+      'excluded analytics contain exactly the kitchen renovation/loan rows',
+      () async {
+        final excluded = await container.read(
+          excludedExpenseAnalyticsProvider.future,
+        );
+
+        expect(excluded.totalExpenses, 90000);
+        expect(excluded.totalIncome, 15000 + 400000);
+        expect(excluded.compactTransactions.length, 3);
+        final summary = excluded.monthSummaries.single;
+        expect(
+          summary.subcategoryBreakdown[Subcategory.kitchenRenovation],
+          90000,
+        );
+        expect(summary.subcategoryBreakdown[Subcategory.renovation], isNull);
+      },
+    );
   });
 }

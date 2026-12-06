@@ -1,0 +1,23 @@
+{
+  "count": 1,
+  "totalExpenses": 1907.0,
+  "totalIncome": 0.0,
+  "monthly": {
+    "2026-08": {
+      "count": 1,
+      "expenses": 1907.0,
+      "income": 0.0
+    }
+  },
+  "rows": [
+    {
+      "id": "6f3f4bafda73d378",
+      "date": "2026-08-25",
+      "amount": -1907.0,
+      "description": "Open banking 99604221700695",
+      "category": "housing",
+      "subcategory": "renovation",
+      "excludeFromOverview": false
+    }
+  ]
+}

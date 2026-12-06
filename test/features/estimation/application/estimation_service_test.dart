@@ -30,7 +30,7 @@ void main() {
     required Subcategory subcategory,
     String description = 'Test transaction',
     bool excludeFromOverview = false,
-    String? tripId,
+    String? projectId,
   }) {
     return Transaction(
       id: 'id_${date.toIso8601String()}_$amount',
@@ -42,7 +42,7 @@ void main() {
       sourceAccount: Account.gemensamt,
       sourceFilename: 'test.csv',
       excludeFromOverview: excludeFromOverview,
-      tripId: tripId,
+      projectId: projectId,
     );
   }
 
@@ -157,7 +157,7 @@ void main() {
       expect(result.actualExpenses, 300);
     });
 
-    test('excludes trip-tagged transactions from actuals', () {
+    test('excludes project-tagged transactions from actuals', () {
       when(
         mockRecurringService.detectRecurringPatterns(
           any,
@@ -181,8 +181,8 @@ void main() {
           amount: -3000,
           category: Category.entertainment,
           subcategory: Subcategory.travel,
-          tripId: 'florence-2026',
-        ), // Trip-tagged: excluded
+          projectId: 'florence-2026',
+        ), // Project-tagged: excluded
       ];
 
       final result = service.calculateEstimate(period, transactions, now);
@@ -262,6 +262,60 @@ void main() {
         expect(result!.actualExpenses, 200); // Only groceries counted
       },
     );
+
+    test('excludes kitchen renovation income and loans from actuals, '
+        'but counts ordinary housing/renovation', () {
+      when(
+        mockRecurringService.detectRecurringPatterns(
+          any,
+          forYear: anyNamed('forYear'),
+          forMonth: anyNamed('forMonth'),
+        ),
+      ).thenReturn([]);
+
+      final now = DateTime(2025, 2, 15);
+      const period = DatePeriod.month(2025, 2);
+
+      final transactions = [
+        createTransaction(
+          date: DateTime(2025, 2, 3),
+          amount: 15000,
+          category: Category.income,
+          subcategory: Subcategory.kitchenRenovation,
+        ), // Excluded
+        createTransaction(
+          date: DateTime(2025, 2, 4),
+          amount: 400000,
+          category: Category.income,
+          subcategory: Subcategory.loan,
+        ), // Excluded
+        createTransaction(
+          date: DateTime(2025, 2, 6),
+          amount: -1907,
+          category: Category.housing,
+          subcategory: Subcategory.renovation,
+        ), // Counted: ordinary housing cost
+        createTransaction(
+          date: DateTime(2025, 2, 7),
+          amount: 30000,
+          category: Category.income,
+          subcategory: Subcategory.salary,
+        ),
+        createTransaction(
+          date: DateTime(2025, 2, 10),
+          amount: -200,
+          category: Category.food,
+          subcategory: Subcategory.groceries,
+        ),
+      ];
+
+      final result = service.calculateEstimate(period, transactions, now);
+
+      expect(result, isNotNull);
+      expect(result!.actualIncome, 30000);
+      expect(result.actualExpenses, 200 + 1907);
+      expect(result.categoryEstimates[Category.housing]?.actual, 1907);
+    });
 
     test('populates categoryActuals correctly', () {
       when(
@@ -620,7 +674,52 @@ void main() {
       expect(foodEstimate!.historicalAverage, 1000);
     });
 
-    test('excludes trip-tagged transactions from historical averages', () {
+    test('excludes kitchenRenovation from housing historical averages', () {
+      when(
+        mockRecurringService.detectRecurringPatterns(
+          any,
+          forYear: anyNamed('forYear'),
+          forMonth: anyNamed('forMonth'),
+        ),
+      ).thenReturn([]);
+
+      final now = DateTime(2025, 3, 15);
+      const period = DatePeriod.month(2025, 3);
+
+      final history = [
+        createTransaction(
+          date: DateTime(2025, 1, 15),
+          amount: -1000,
+          category: Category.housing,
+          subcategory: Subcategory.electricity,
+        ),
+        createTransaction(
+          date: DateTime(2025, 1, 20),
+          amount: -90000,
+          category: Category.housing,
+          subcategory: Subcategory.kitchenRenovation,
+        ),
+        createTransaction(
+          date: DateTime(2025, 2, 15),
+          amount: -2000,
+          category: Category.housing,
+          subcategory: Subcategory.electricity,
+        ),
+      ];
+
+      final result = service.calculateEstimate(period, history, now);
+
+      // Average = (1000+2000)/2 = 1500 — the renovation must not inflate it
+      final estimate = result!.categoryEstimates[Category.housing];
+      expect(estimate, isNotNull);
+      expect(estimate!.historicalAverage, 1500);
+      expect(
+        estimate.subcategoryEstimates[Subcategory.kitchenRenovation],
+        isNull,
+      );
+    });
+
+    test('excludes project-tagged transactions from historical averages', () {
       when(
         mockRecurringService.detectRecurringPatterns(
           any,
@@ -640,13 +739,13 @@ void main() {
           category: Category.entertainment,
           subcategory: Subcategory.travel,
         ),
-        // Trip-tagged travel in January: excluded despite same category
+        // Project-tagged travel in January: excluded despite same category
         createTransaction(
           date: DateTime(2025, 1, 20),
           amount: -8000,
           category: Category.entertainment,
           subcategory: Subcategory.travel,
-          tripId: 'florence-2026',
+          projectId: 'florence-2026',
         ),
         // Normal travel in February: counts
         createTransaction(
@@ -661,7 +760,7 @@ void main() {
 
       expect(result, isNotNull);
 
-      // Average = (1000+2000)/2 = 1500 — the 8000 trip spend must not inflate it
+      // Average = (1000+2000)/2 = 1500 — the 8000 project spend must not inflate it
       final estimate = result!.categoryEstimates[Category.entertainment];
       expect(estimate, isNotNull);
       expect(estimate!.historicalAverage, 1500);
@@ -842,76 +941,73 @@ void main() {
   });
 
   // Existing test - kept for backward compatibility
-  test(
-    'Category estimate should equal sum of subcategory estimates when mixed recurring/variable exists',
-    () {
-      final now = DateTime(2025, 2, 15);
-      const period = DatePeriod.month(2025, 2);
+  test('Category estimate should equal sum of subcategory estimates when mixed recurring/variable exists', () {
+    final now = DateTime(2025, 2, 15);
+    const period = DatePeriod.month(2025, 2);
 
-      final history = [
-        createTransaction(
-          date: DateTime(2025, 1, 15),
-          amount: -1000,
-          category: Category.food,
-          subcategory: Subcategory.restaurant,
-          description: 'Tasty Burger',
-        ),
-      ];
-
-      final currentMonthTrans = <Transaction>[];
-      final allTransactions = [...history, ...currentMonthTrans];
-
-      const recurringPattern = RecurringStatus(
-        descriptionPattern: 'Coop',
-        averageAmount: 500,
-        typicalDayOfMonth: 20,
+    final history = [
+      createTransaction(
+        date: DateTime(2025, 1, 15),
+        amount: -1000,
         category: Category.food,
-        subcategory: Subcategory.groceries,
-        type: TransactionType.expense,
-        occurrenceCount: 5,
-      );
+        subcategory: Subcategory.restaurant,
+        description: 'Tasty Burger',
+      ),
+    ];
 
-      when(
-        mockRecurringService.detectRecurringPatterns(
-          any,
-          forYear: 2025,
-          forMonth: 2,
-        ),
-      ).thenReturn([recurringPattern]);
+    final currentMonthTrans = <Transaction>[];
+    final allTransactions = [...history, ...currentMonthTrans];
 
-      final result = service.calculateEstimate(period, allTransactions, now);
+    const recurringPattern = RecurringStatus(
+      descriptionPattern: 'Coop',
+      averageAmount: 500,
+      typicalDayOfMonth: 20,
+      category: Category.food,
+      subcategory: Subcategory.groceries,
+      type: TransactionType.expense,
+      occurrenceCount: 5,
+    );
 
-      expect(result, isNotNull);
+    when(
+      mockRecurringService.detectRecurringPatterns(
+        any,
+        forYear: 2025,
+        forMonth: 2,
+      ),
+    ).thenReturn([recurringPattern]);
 
-      final foodEstimate = result!.categoryEstimates[Category.food];
-      expect(foodEstimate, isNotNull);
+    final result = service.calculateEstimate(period, allTransactions, now);
 
-      final groceriesEst =
-          foodEstimate!.subcategoryEstimates[Subcategory.groceries];
-      expect(
-        groceriesEst?.estimated,
-        500,
-        reason:
-            'Groceries should be 500 (Recurring) but was ${groceriesEst?.estimated}',
-      );
+    expect(result, isNotNull);
 
-      final restaurantsEst =
-          foodEstimate.subcategoryEstimates[Subcategory.restaurant];
-      expect(restaurantsEst, isNotNull);
-      const expectedRestVar = 1000.0 * (13 / 28);
-      expect(
-        restaurantsEst!.estimated,
-        closeTo(expectedRestVar, 0.1),
-        reason: 'Restaurants should be variable estimate',
-      );
+    final foodEstimate = result!.categoryEstimates[Category.food];
+    expect(foodEstimate, isNotNull);
 
-      const expectedTotal = 500 + expectedRestVar;
-      expect(
-        foodEstimate.estimated,
-        closeTo(expectedTotal, 0.1),
-        reason:
-            'Category Estimate (${foodEstimate.estimated}) should equal sum of subcategories ($expectedTotal)',
-      );
-    },
-  );
+    final groceriesEst =
+        foodEstimate!.subcategoryEstimates[Subcategory.groceries];
+    expect(
+      groceriesEst?.estimated,
+      500,
+      reason:
+          'Groceries should be 500 (Recurring) but was ${groceriesEst?.estimated}',
+    );
+
+    final restaurantsEst =
+        foodEstimate.subcategoryEstimates[Subcategory.restaurant];
+    expect(restaurantsEst, isNotNull);
+    const expectedRestVar = 1000.0 * (13 / 28);
+    expect(
+      restaurantsEst!.estimated,
+      closeTo(expectedRestVar, 0.1),
+      reason: 'Restaurants should be variable estimate',
+    );
+
+    const expectedTotal = 500 + expectedRestVar;
+    expect(
+      foodEstimate.estimated,
+      closeTo(expectedTotal, 0.1),
+      reason:
+          'Category Estimate (${foodEstimate.estimated}) should equal sum of subcategories ($expectedTotal)',
+    );
+  });
 }

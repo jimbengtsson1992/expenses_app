@@ -2,12 +2,13 @@ import 'package:expenses/src/features/dashboard/presentation/dashboard_screen.da
 import 'package:expenses/src/features/transactions/presentation/transaction_detail_screen.dart';
 import 'package:expenses/src/features/transactions/presentation/transactions_list_screen.dart';
 import 'package:expenses/src/features/chat/presentation/chat_screen.dart';
-import 'package:expenses/src/features/trips/presentation/trips_screen.dart';
+import 'package:expenses/src/features/projects/presentation/projects_screen.dart';
 import 'package:expenses/src/features/transactions/domain/account.dart';
 import 'package:expenses/src/features/transactions/domain/category.dart';
 import 'package:expenses/src/features/transactions/domain/transaction_type.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../common_widgets/scaffold_with_bottom_nav_bar.dart';
 
 part 'routes.g.dart';
@@ -27,8 +28,8 @@ final rootNavigatorKey = GlobalKey<NavigatorState>();
         ),
       ],
     ),
-    TypedStatefulShellBranch<TripsBranch>(
-      routes: [TypedGoRoute<TripsRoute>(path: '/trips')],
+    TypedStatefulShellBranch<ProjectsBranch>(
+      routes: [TypedGoRoute<ProjectsRoute>(path: '/projects')],
     ),
     TypedStatefulShellBranch<ChatBranch>(
       routes: [TypedGoRoute<ChatRoute>(path: '/chat')],
@@ -58,8 +59,8 @@ class TransactionsBranch extends StatefulShellBranchData {
   const TransactionsBranch();
 }
 
-class TripsBranch extends StatefulShellBranchData {
-  const TripsBranch();
+class ProjectsBranch extends StatefulShellBranchData {
+  const ProjectsBranch();
 }
 
 class ChatBranch extends StatefulShellBranchData {
@@ -116,12 +117,12 @@ class ExpenseDetailRoute extends GoRouteData with $ExpenseDetailRoute {
 }
 
 @immutable
-class TripsRoute extends GoRouteData with $TripsRoute {
-  const TripsRoute();
+class ProjectsRoute extends GoRouteData with $ProjectsRoute {
+  const ProjectsRoute();
 
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) {
-    return const NoTransitionPage(child: TripsScreen());
+    return const NoTransitionPage(child: ProjectsScreen());
   }
 }
 

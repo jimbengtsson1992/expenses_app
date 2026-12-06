@@ -10,29 +10,16 @@ import '../../transactions/domain/transaction.dart';
 import '../../transactions/domain/transaction_type.dart';
 import '../../estimation/application/monthly_estimate_provider.dart';
 import '../../estimation/domain/monthly_estimate.dart';
-import '../../shared/domain/excluded_from_estimates.dart';
-import '../../trips/application/trip_providers.dart';
-import '../../trips/domain/trip.dart';
-import '../../trips/presentation/trip_card.dart';
+import '../../projects/application/project_providers.dart';
+import '../../projects/domain/project.dart';
+import '../../projects/presentation/project_card.dart';
 
+import '../application/dashboard_totals.dart';
 import '../application/date_period_provider.dart';
-
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../routing/routes.dart';
 
 import '../../../common_widgets/net_result_badge.dart';
-
-part 'dashboard_screen.g.dart';
-
-@riverpod
-class DashboardIncludeRenovationAndLoan
-    extends _$DashboardIncludeRenovationAndLoan {
-  @override
-  bool build() => true;
-
-  void toggle() => state = !state;
-}
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -43,27 +30,7 @@ class DashboardScreen extends ConsumerWidget {
     final expensesAsync = ref.watch(expensesForPeriodProvider(currentPeriod));
 
     return Scaffold(
-      appBar: AppBar(
-        title: const PeriodSelector(),
-        actions: [
-          Row(
-            children: [
-              Text(
-                'Renovering & Lån',
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-              Switch(
-                value: ref.watch(dashboardIncludeRenovationAndLoanProvider),
-                onChanged: (_) => ref
-                    .read(dashboardIncludeRenovationAndLoanProvider.notifier)
-                    .toggle(),
-              ),
-            ],
-          ),
-          const SizedBox(width: 8),
-        ],
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const PeriodSelector(), centerTitle: true),
       body: expensesAsync.when(
         data: (expenses) {
           final estimateAsync = ref.watch(
@@ -92,91 +59,12 @@ class _DashboardContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Calculate Totals
-    double totalIncome = 0;
-    double totalExpenses = 0;
+    final excludedProjects = ref.watch(excludedProjectsProvider);
 
-    final categoryTotals = <Category, double>{};
-    final incomeCategoryTotals = <Category, double>{};
-
-    final categoryCounts = <Category, int>{};
-    final incomeCategoryCounts = <Category, int>{};
-
-    // Map<Category, Map<Subcategory, double>>
-    final expenseSubcategoryTotals = <Category, Map<Subcategory, double>>{};
-    final incomeSubcategoryTotals = <Category, Map<Subcategory, double>>{};
-
-    final expenseSubcategoryCounts = <Category, Map<Subcategory, int>>{};
-    final incomeSubcategoryCounts = <Category, Map<Subcategory, int>>{};
-
-    final includeRenovationAndLoan = ref.watch(
-      dashboardIncludeRenovationAndLoanProvider,
+    final totals = computeDashboardTotals(
+      expenses,
+      excludedProjects: excludedProjects,
     );
-
-    for (final e in expenses) {
-      if (e.excludeFromOverview) continue;
-
-      if (!includeRenovationAndLoan) {
-        if (isExcludedFromEstimates(e.category, e.subcategory)) {
-          continue;
-        }
-      }
-
-      if (e.type == TransactionType.income) {
-        totalIncome += e.amount.abs();
-        incomeCategoryTotals.update(
-          e.category,
-          (val) => val + e.amount.abs(),
-          ifAbsent: () => e.amount.abs(),
-        );
-        incomeCategoryCounts.update(
-          e.category,
-          (val) => val + 1,
-          ifAbsent: () => 1,
-        );
-
-        if (!incomeSubcategoryTotals.containsKey(e.category)) {
-          incomeSubcategoryTotals[e.category] = {};
-          incomeSubcategoryCounts[e.category] = {};
-        }
-        incomeSubcategoryTotals[e.category]!.update(
-          e.subcategory,
-          (val) => val + e.amount.abs(),
-          ifAbsent: () => e.amount.abs(),
-        );
-        incomeSubcategoryCounts[e.category]!.update(
-          e.subcategory,
-          (val) => val + 1,
-          ifAbsent: () => 1,
-        );
-      } else {
-        // Expense transaction
-        totalExpenses += e.amount.abs();
-        categoryTotals.update(
-          e.category,
-          (val) => val + e.amount.abs(),
-          ifAbsent: () => e.amount.abs(),
-        );
-        categoryCounts.update(e.category, (val) => val + 1, ifAbsent: () => 1);
-
-        if (!expenseSubcategoryTotals.containsKey(e.category)) {
-          expenseSubcategoryTotals[e.category] = {};
-          expenseSubcategoryCounts[e.category] = {};
-        }
-        expenseSubcategoryTotals[e.category]!.update(
-          e.subcategory,
-          (val) => val + e.amount.abs(),
-          ifAbsent: () => e.amount.abs(),
-        );
-        expenseSubcategoryCounts[e.category]!.update(
-          e.subcategory,
-          (val) => val + 1,
-          ifAbsent: () => 1,
-        );
-      }
-    }
-
-    final netResult = totalIncome - totalExpenses;
 
     final estimatedNetResult = estimate != null
         ? estimate!.estimatedIncome - estimate!.estimatedExpenses
@@ -189,20 +77,20 @@ class _DashboardContent extends ConsumerWidget {
         final catEstimate = entry.value;
         // Add category with 0 actual if it has an estimated value but isn't in actuals
         if (cat != Category.income &&
-            !categoryTotals.containsKey(cat) &&
+            !totals.categoryTotals.containsKey(cat) &&
             catEstimate.estimated > 0) {
-          categoryTotals[cat] = 0;
+          totals.categoryTotals[cat] = 0;
         }
         if (cat == Category.income &&
-            !incomeCategoryTotals.containsKey(cat) &&
+            !totals.incomeCategoryTotals.containsKey(cat) &&
             catEstimate.estimated > 0) {
-          incomeCategoryTotals[cat] = 0;
+          totals.incomeCategoryTotals[cat] = 0;
         }
       }
     }
 
     // Sort categories
-    final sortedCategories = categoryTotals.entries.toList()
+    final sortedCategories = totals.categoryTotals.entries.toList()
       ..sort((a, b) {
         // Sort by estimated value if available, otherwise actual
         final aVal = estimate?.categoryEstimates[a.key]?.estimated ?? a.value;
@@ -210,13 +98,13 @@ class _DashboardContent extends ConsumerWidget {
         return bVal.compareTo(aVal);
       });
 
-    final sortedIncomeCategories = incomeCategoryTotals.entries.toList()
+    final sortedIncomeCategories = totals.incomeCategoryTotals.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
 
-    // Trips that have at least one transaction in this period
-    final tripGroups = groupByTrip(expenses);
-    final tripsInPeriod = allTrips
-        .where((t) => tripGroups.containsKey(t.id))
+    // Projects that have at least one transaction in this period
+    final projectGroups = groupByProject(expenses);
+    final projectsInPeriod = allProjects
+        .where((t) => projectGroups.containsKey(t.id))
         .toList();
 
     // Formatter
@@ -258,7 +146,7 @@ class _DashboardContent extends ConsumerWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              currency.format(totalIncome),
+                              currency.format(totals.totalIncome),
                               style: Theme.of(context).textTheme.headlineSmall
                                   ?.copyWith(
                                     fontWeight: FontWeight.bold,
@@ -298,7 +186,7 @@ class _DashboardContent extends ConsumerWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              currency.format(totalExpenses),
+                              currency.format(totals.totalExpenses),
                               style: Theme.of(context).textTheme.headlineSmall
                                   ?.copyWith(fontWeight: FontWeight.bold),
                             ),
@@ -320,7 +208,7 @@ class _DashboardContent extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 16),
-                NetResultBadge(netResult: netResult),
+                NetResultBadge(netResult: totals.netResult),
                 if (estimatedNetResult != null) ...[
                   const SizedBox(height: 8),
                   Container(
@@ -358,17 +246,21 @@ class _DashboardContent extends ConsumerWidget {
         ),
         const SizedBox(height: 24),
 
-        // Trips with transactions in the selected period only
-        if (tripsInPeriod.isNotEmpty) ...[
-          Text('Resor', style: Theme.of(context).textTheme.titleLarge),
+        // Projects with transactions in the selected period only
+        if (projectsInPeriod.isNotEmpty) ...[
+          Text('Projekt', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
-          ...tripsInPeriod.map(
-            (t) => Padding(
+          ...projectsInPeriod.map(
+            (p) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: TripCard(
-                trip: t,
-                transactions: tripGroups[t.id]!,
+              child: ProjectCard(
+                project: p,
+                transactions: projectGroups[p.id]!,
                 subtitle: 'Denna period',
+                included: !excludedProjects.contains(p.id),
+                onIncludedChanged: (included) => ref
+                    .read(excludedProjectsProvider.notifier)
+                    .setIncluded(p.id, included: included),
               ),
             ),
           ),
@@ -385,11 +277,13 @@ class _DashboardContent extends ConsumerWidget {
         ...sortedCategories.map((e) {
           final cat = e.key;
           final amount = e.value;
-          final percentage = totalExpenses > 0 ? amount / totalExpenses : 0.0;
+          final percentage = totals.totalExpenses > 0
+              ? amount / totals.totalExpenses
+              : 0.0;
           final subs = Map<Subcategory, double>.from(
-            expenseSubcategoryTotals[cat] ?? {},
+            totals.expenseSubcategoryTotals[cat] ?? {},
           );
-          final count = categoryCounts[cat] ?? 0;
+          final count = totals.categoryCounts[cat] ?? 0;
 
           // Include subcategories from estimates that have no actual transactions
           if (estimate != null) {
@@ -503,7 +397,9 @@ class _DashboardContent extends ConsumerWidget {
                             final subAmount = subEntry.value;
                             final subName = subData.displayName;
                             final subCount =
-                                expenseSubcategoryCounts[cat]?[subData] ?? 0;
+                                totals
+                                    .expenseSubcategoryCounts[cat]?[subData] ??
+                                0;
                             final subEstimate = estimate
                                 ?.categoryEstimates[cat]
                                 ?.subcategoryEstimates[subData];
@@ -579,11 +475,13 @@ class _DashboardContent extends ConsumerWidget {
           ...sortedIncomeCategories.map((e) {
             final cat = e.key;
             final amount = e.value;
-            final percentage = totalIncome > 0 ? amount / totalIncome : 0.0;
+            final percentage = totals.totalIncome > 0
+                ? amount / totals.totalIncome
+                : 0.0;
             final subs = Map<Subcategory, double>.from(
-              incomeSubcategoryTotals[cat] ?? {},
+              totals.incomeSubcategoryTotals[cat] ?? {},
             );
-            final count = incomeCategoryCounts[cat] ?? 0;
+            final count = totals.incomeCategoryCounts[cat] ?? 0;
 
             // Include subcategories from estimates that have no actual transactions
             if (estimate != null) {
@@ -700,7 +598,9 @@ class _DashboardContent extends ConsumerWidget {
                               final subAmount = subEntry.value;
                               final subName = subData.displayName;
                               final subCount =
-                                  incomeSubcategoryCounts[cat]?[subData] ?? 0;
+                                  totals
+                                      .incomeSubcategoryCounts[cat]?[subData] ??
+                                  0;
                               final subEstimate = estimate
                                   ?.categoryEstimates[cat]
                                   ?.subcategoryEstimates[subData];

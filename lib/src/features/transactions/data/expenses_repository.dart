@@ -40,23 +40,7 @@ class ExpensesRepository {
     for (final path in filePaths) {
       final content = await rootBundle.loadString(path);
       final filename = path.split('/').last;
-
-      if (filename.toUpperCase().contains('PERSONKONTO') ||
-          filename.toUpperCase().contains('SPARKONTO') ||
-          filename.toUpperCase().contains('VARDAGSKONTO')) {
-        allExpenses.addAll(
-          parser.parseNordeaCsv(content, filename, idRegistry),
-        );
-      } else if (filename.toUpperCase().contains('CARPAY')) {
-        allExpenses.addAll(
-          parser.parseCarPayCsv(content, filename, idRegistry),
-        );
-      } else {
-        // Assume SAS/Transaction export
-        allExpenses.addAll(
-          parser.parseSasMastercardCsv(content, filename, idRegistry),
-        );
-      }
+      allExpenses.addAll(parser.parseByFilename(content, filename, idRegistry));
     }
 
     // Sort by date descending

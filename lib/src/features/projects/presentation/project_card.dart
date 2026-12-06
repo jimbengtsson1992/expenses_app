@@ -1,24 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import '../../transactions/domain/transaction.dart';
 import '../../transactions/presentation/transaction_list_tile.dart';
-import '../domain/trip.dart';
+import '../domain/project.dart';
 
-/// Expandable card showing a trip's net spend for the given [transactions].
+/// Expandable card showing a project's net spend for the given [transactions].
 ///
 /// Pure widget: the caller decides the scope (selected period on the
-/// dashboard, all months on the trips tab) and describes it via [subtitle].
-class TripCard extends StatelessWidget {
-  const TripCard({
+/// dashboard, all months on the projects tab) and describes it via [subtitle].
+/// When [onIncludedChanged] is given, a switch toggles whether the project
+/// counts in the dashboard totals; an excluded card is dimmed but still shows
+/// its amount.
+class ProjectCard extends StatelessWidget {
+  const ProjectCard({
     super.key,
-    required this.trip,
+    required this.project,
     required this.transactions,
     required this.subtitle,
+    this.included = true,
+    this.onIncludedChanged,
   });
 
-  final Trip trip;
+  final Project project;
   final List<Transaction> transactions;
   final String subtitle;
+  final bool included;
+  final ValueChanged<bool>? onIncludedChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +38,7 @@ class TripCard extends StatelessWidget {
     // Net spend: expenses are negative amounts, so a refund subtracts
     final total = transactions.fold<double>(0, (sum, t) => sum - t.amount);
 
-    return Card(
+    final card = Card(
       elevation: 2,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -44,13 +52,13 @@ class TripCard extends StatelessWidget {
               color: Colors.teal.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(trip.emoji, style: const TextStyle(fontSize: 20)),
+            child: Text(project.emoji, style: const TextStyle(fontSize: 20)),
           ),
           title: Row(
             children: [
               Expanded(
                 child: Text(
-                  '${trip.name} (${transactions.length})',
+                  '${project.name} (${transactions.length})',
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),
@@ -58,6 +66,15 @@ class TripCard extends StatelessWidget {
                 currency.format(total),
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
+              if (onIncludedChanged != null) ...[
+                const SizedBox(width: 4),
+                Tooltip(
+                  message: included
+                      ? 'Räknas med i totalen'
+                      : 'Räknas inte med i totalen',
+                  child: Switch(value: included, onChanged: onIncludedChanged),
+                ),
+              ],
             ],
           ),
           subtitle: Text(
@@ -76,7 +93,7 @@ class TripCard extends StatelessWidget {
             ...transactions.map(
               (t) => TransactionListTile(
                 transaction: t,
-                showTrip: false,
+                showProject: false,
                 unsignedAmount: true,
               ),
             ),
@@ -84,5 +101,7 @@ class TripCard extends StatelessWidget {
         ),
       ),
     );
+
+    return included ? card : Opacity(opacity: 0.5, child: card);
   }
 }

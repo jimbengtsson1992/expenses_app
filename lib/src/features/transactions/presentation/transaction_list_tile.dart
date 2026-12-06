@@ -1,27 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import '../../../routing/routes.dart';
-import '../../trips/domain/trip.dart';
+import '../../projects/domain/project.dart';
 import '../domain/subcategory.dart';
 import '../domain/transaction.dart';
 import '../domain/transaction_type.dart';
 
-/// A single transaction row, shared by the transactions list and trip cards.
+/// A single transaction row, shared by the transactions list and project cards.
 ///
-/// Tapping opens the transaction detail screen. Set [showTrip] to false when
-/// the surrounding context already identifies the trip (e.g. inside a
-/// [TripCard]). Set [unsignedAmount] to show expenses as positive numbers,
+/// Tapping opens the transaction detail screen. Set [showProject] to false when
+/// the surrounding context already identifies the project (e.g. inside a
+/// [ProjectCard]). Set [unsignedAmount] to show expenses as positive numbers,
 /// matching a card whose total is already presented as net spend.
 class TransactionListTile extends StatelessWidget {
   const TransactionListTile({
     super.key,
     required this.transaction,
-    this.showTrip = true,
+    this.showProject = true,
     this.unsignedAmount = false,
   });
 
   final Transaction transaction;
-  final bool showTrip;
+  final bool showProject;
   final bool unsignedAmount;
 
   @override
@@ -35,7 +36,7 @@ class TransactionListTile extends StatelessWidget {
 
     final isIncome = transaction.type == TransactionType.income;
     final color = isIncome ? Colors.green : Colors.white;
-    final trip = showTrip ? tripById(transaction.tripId) : null;
+    final project = showProject ? projectById(transaction.projectId) : null;
     final amount = unsignedAmount
         ? transaction.amount.abs()
         : transaction.amount;
@@ -67,10 +68,10 @@ class TransactionListTile extends StatelessWidget {
               style: const TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ],
-          if (trip != null) ...[
+          if (project != null) ...[
             const SizedBox(width: 8),
             Text(
-              '• ${trip.emoji} ${trip.name}',
+              '• ${project.emoji} ${project.name}',
               style: const TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ],

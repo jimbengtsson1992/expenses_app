@@ -11,7 +11,7 @@ import '../domain/category.dart';
 import '../domain/subcategory.dart';
 import '../application/categorization_service.dart';
 import 'user_rules_repository.dart';
-import '../../trips/domain/trip.dart';
+import '../../projects/domain/project.dart';
 
 enum MastercardSection { none, other, purchases }
 
@@ -30,16 +30,22 @@ class TransactionCsvParser {
   static const _csv = CsvDecoder(fieldDelimiter: ';');
   static final _dateRowPattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
-  /// Trip membership: user assignment (SharedPreferences) first, then the
-  /// hardcoded [knownTripTransactions]. Independent of category.
-  String? _resolveTripId(
+  /// Project membership, independent of category (category is only an
+  /// input for the lowest-priority matcher):
+  /// 1. user assignment (SharedPreferences)
+  /// 2. hardcoded [knownProjectTransactions]
+  /// 3. a project's category [Project.matchers]
+  String? _resolveProjectId(
     String id,
     String description,
     double amount,
     DateTime date,
+    Category category,
+    Subcategory subcategory,
   ) {
-    return _userRulesRepository.getTripId(id) ??
-        matchKnownTrip(description, amount, date);
+    return _userRulesRepository.getProjectId(id) ??
+        matchKnownProject(description, amount, date) ??
+        matchProjectByCategory(category, subcategory);
   }
 
   /// Categorize Priority:
@@ -101,44 +107,38 @@ class TransactionCsvParser {
       // Filter Transfers - No longer filter them out completely
       // if (_isInternalTransfer(description)) continue;
 
-      final id = _generateStableId(
-        date,
-        amount,
-        description,
-        sourceAccount,
-        idRegistry,
-      );
-
-      final excludeFromOverview =
-          shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final tripId = _resolveTripId(id, description, amount, date);
-
-      final (category, subcategory) = _resolveCategory(
-        id,
-        description,
-        amount,
-        date,
-      );
-
       expenses.add(
-        Transaction(
-          id: id,
+        _buildTransaction(
           date: date,
           amount: amount,
           description: description,
-          category: category,
-          subcategory: subcategory,
           sourceAccount: sourceAccount,
-          sourceFilename: filename,
-          excludeFromOverview: excludeFromOverview,
-          rawCsvData: row.join(';'),
-          tripId: tripId,
+          filename: filename,
+          row: row,
+          idRegistry: idRegistry,
         ),
       );
     }
     return expenses;
+  }
+
+  /// Picks the parser from the export's filename (Nordea account exports,
+  /// CarPay statements, otherwise SAS Mastercard).
+  List<Transaction> parseByFilename(
+    String content,
+    String filename,
+    Map<String, int> idRegistry,
+  ) {
+    final upper = filename.toUpperCase();
+    if (upper.contains('PERSONKONTO') ||
+        upper.contains('SPARKONTO') ||
+        upper.contains('VARDAGSKONTO')) {
+      return parseNordeaCsv(content, filename, idRegistry);
+    }
+    if (upper.contains('CARPAY')) {
+      return parseCarPayCsv(content, filename, idRegistry);
+    }
+    return parseSasMastercardCsv(content, filename, idRegistry);
   }
 
   List<Transaction> parseSasMastercardCsv(
@@ -202,40 +202,15 @@ class TransactionCsvParser {
       // Mastercard CSV: positive = expense/fee, negative = refund. Invert to our convention.
       final amount = -rawAmount;
 
-      final id = _generateStableId(
-        date,
-        amount,
-        description,
-        sourceAccount,
-        idRegistry,
-      );
-
-      final excludeFromOverview =
-          shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final tripId = _resolveTripId(id, description, amount, date);
-
-      final (category, subcategory) = _resolveCategory(
-        id,
-        description,
-        amount,
-        date,
-      );
-
       expenses.add(
-        Transaction(
-          id: id,
+        _buildTransaction(
           date: date,
           amount: amount,
           description: description,
-          category: category,
-          subcategory: subcategory,
           sourceAccount: sourceAccount,
-          sourceFilename: filename,
-          excludeFromOverview: excludeFromOverview,
-          rawCsvData: row.join(';'),
-          tripId: tripId,
+          filename: filename,
+          row: row,
+          idRegistry: idRegistry,
         ),
       );
     }
@@ -268,44 +243,68 @@ class TransactionCsvParser {
 
       final amount = -rawAmount;
 
-      final id = _generateStableId(
-        date,
-        amount,
-        description,
-        sourceAccount,
-        idRegistry,
-      );
-
-      final excludeFromOverview =
-          shouldExcludeFromOverview(description, amount, date) ||
-          _userRulesRepository.isExcluded(id);
-
-      final tripId = _resolveTripId(id, description, amount, date);
-
-      final (category, subcategory) = _resolveCategory(
-        id,
-        description,
-        amount,
-        date,
-      );
-
       expenses.add(
-        Transaction(
-          id: id,
+        _buildTransaction(
           date: date,
           amount: amount,
           description: description,
-          category: category,
-          subcategory: subcategory,
           sourceAccount: sourceAccount,
-          sourceFilename: filename,
-          excludeFromOverview: excludeFromOverview,
-          rawCsvData: row.join(';'),
-          tripId: tripId,
+          filename: filename,
+          row: row,
+          idRegistry: idRegistry,
         ),
       );
     }
     return expenses;
+  }
+
+  /// Shared per-row pipeline for all parsers: stable id → category →
+  /// overview exclusion → project (category is an input to project matchers
+  /// but is never changed by them).
+  Transaction _buildTransaction({
+    required DateTime date,
+    required double amount,
+    required String description,
+    required Account sourceAccount,
+    required String filename,
+    required List<dynamic> row,
+    required Map<String, int> idRegistry,
+  }) {
+    final id = _generateStableId(
+      date,
+      amount,
+      description,
+      sourceAccount,
+      idRegistry,
+    );
+    final (category, subcategory) = _resolveCategory(
+      id,
+      description,
+      amount,
+      date,
+    );
+    return Transaction(
+      id: id,
+      date: date,
+      amount: amount,
+      description: description,
+      category: category,
+      subcategory: subcategory,
+      sourceAccount: sourceAccount,
+      sourceFilename: filename,
+      excludeFromOverview:
+          shouldExcludeFromOverview(description, amount, date) ||
+          _userRulesRepository.isExcluded(id),
+      rawCsvData: row.join(';'),
+      projectId: _resolveProjectId(
+        id,
+        description,
+        amount,
+        date,
+        category,
+        subcategory,
+      ),
+    );
   }
 
   String _generateStableId(

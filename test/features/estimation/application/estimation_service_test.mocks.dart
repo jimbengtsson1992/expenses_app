@@ -38,15 +38,13 @@ class MockRecurringDetectionService extends _i1.Mock
     List<_i4.Transaction>? history, {
     int? forYear,
     int? forMonth,
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(
-              #detectRecurringPatterns,
-              [history],
-              {#forYear: forYear, #forMonth: forMonth},
-            ),
-            returnValue: <_i3.RecurringStatus>[],
-            returnValueForMissingStub: <_i3.RecurringStatus>[],
-          )
-          as List<_i3.RecurringStatus>);
+  }) => (super.noSuchMethod(
+    Invocation.method(
+      #detectRecurringPatterns,
+      [history],
+      {#forYear: forYear, #forMonth: forMonth},
+    ),
+    returnValue: <_i3.RecurringStatus>[],
+    returnValueForMissingStub: <_i3.RecurringStatus>[],
+  ) as List<_i3.RecurringStatus>);
 }

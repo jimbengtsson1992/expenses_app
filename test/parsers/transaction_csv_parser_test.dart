@@ -434,12 +434,12 @@ Datum;Händelse;Referens;Belopp
         expect(transactions.first.description, 'Circle K Ulricehamn');
       });
 
-      test('populates tripId from user rules repository', () {
+      test('populates projectId from user rules repository', () {
         const csvContent = '''
 Datum;Händelse;Referens;Belopp
 2026-03-21;St1 Sandsjobacka Vast;Lindome;659.71
 ''';
-        when(mockUserRulesRepository.getTripId(any))
+        when(mockUserRulesRepository.getProjectId(any))
             .thenReturn('florence-2026');
 
         final transactions = parser.parseCarPayCsv(
@@ -449,15 +449,15 @@ Datum;Händelse;Referens;Belopp
         );
 
         expect(transactions.length, 1);
-        expect(transactions.first.tripId, 'florence-2026');
+        expect(transactions.first.projectId, 'florence-2026');
       });
 
-      test('trip-tagged transaction keeps its normal category', () {
+      test('project-tagged transaction keeps its normal category', () {
         const csvContent = '''
 Datum;Händelse;Referens;Belopp
 2026-09-05;Trattoria Firenze;Firenze;450.00
 ''';
-        when(mockUserRulesRepository.getTripId(any))
+        when(mockUserRulesRepository.getProjectId(any))
             .thenReturn('florence-2026');
         when(mockCategorizationService.categorize(any, any, any))
             .thenReturn((Category.food, Subcategory.restaurant));
@@ -468,17 +468,17 @@ Datum;Händelse;Referens;Belopp
           {},
         );
 
-        expect(transactions.first.tripId, 'florence-2026');
+        expect(transactions.first.projectId, 'florence-2026');
         expect(transactions.first.category, Category.food);
         expect(transactions.first.subcategory, Subcategory.restaurant);
       });
 
-      test('user keyword rule applies alongside trip tag', () {
+      test('user keyword rule applies alongside project tag', () {
         const csvContent = '''
 Datum;Händelse;Referens;Belopp
 2026-09-05;Conad Firenze;Firenze;120.00
 ''';
-        when(mockUserRulesRepository.getTripId(any))
+        when(mockUserRulesRepository.getProjectId(any))
             .thenReturn('florence-2026');
         when(mockUserRulesRepository.getRule(any))
             .thenReturn((Category.food, Subcategory.groceries));
@@ -491,18 +491,18 @@ Datum;Händelse;Referens;Belopp
           {},
         );
 
-        expect(transactions.first.tripId, 'florence-2026');
+        expect(transactions.first.projectId, 'florence-2026');
         expect(transactions.first.category, Category.food);
         expect(transactions.first.subcategory, Subcategory.groceries);
         verifyNever(mockCategorizationService.categorize(any, any, any));
       });
 
-      test('user override applies alongside trip tag', () {
+      test('user override applies alongside project tag', () {
         const csvContent = '''
 Datum;Händelse;Referens;Belopp
 2026-09-05;Trattoria Firenze;Firenze;450.00
 ''';
-        when(mockUserRulesRepository.getTripId(any))
+        when(mockUserRulesRepository.getProjectId(any))
             .thenReturn('florence-2026');
         when(mockUserRulesRepository.getOverride(any))
             .thenReturn((Category.food, Subcategory.restaurant));
@@ -513,12 +513,12 @@ Datum;Händelse;Referens;Belopp
           {},
         );
 
-        expect(transactions.first.tripId, 'florence-2026');
+        expect(transactions.first.projectId, 'florence-2026');
         expect(transactions.first.category, Category.food);
         expect(transactions.first.subcategory, Subcategory.restaurant);
       });
 
-      test('tripId is null when no trip assignment exists', () {
+      test('projectId is null when no project assignment exists', () {
         const csvContent = '''
 Datum;Händelse;Referens;Belopp
 2026-03-21;St1 Sandsjobacka Vast;Lindome;659.71
@@ -530,7 +530,96 @@ Datum;Händelse;Referens;Belopp
         );
 
         expect(transactions.length, 1);
-        expect(transactions.first.tripId, isNull);
+        expect(transactions.first.projectId, isNull);
+      });
+
+      group('project match rules (category matchers)', () {
+        const csvContent = '''
+Datum;Händelse;Referens;Belopp
+2025-04-10;Byggmax;Goteborg;5000.00
+''';
+
+        test('kitchenRenovation category joins the kok project', () {
+          when(mockCategorizationService.categorize(any, any, any))
+              .thenReturn((Category.housing, Subcategory.kitchenRenovation));
+
+          final t = parser.parseCarPayCsv(csvContent, 'carpay.csv', {}).first;
+
+          expect(t.projectId, 'kok');
+          expect(t.category, Category.housing);
+          expect(t.subcategory, Subcategory.kitchenRenovation);
+        });
+
+        test('matcher uses the resolved category (user override wins)', () {
+          when(mockCategorizationService.categorize(any, any, any))
+              .thenReturn((Category.shopping, Subcategory.furniture));
+          when(mockUserRulesRepository.getOverride(any))
+              .thenReturn((Category.housing, Subcategory.kitchenRenovation));
+
+          final t = parser.parseCarPayCsv(csvContent, 'carpay.csv', {}).first;
+
+          expect(t.projectId, 'kok');
+        });
+
+        test('manual tag beats the category matcher', () {
+          when(mockCategorizationService.categorize(any, any, any))
+              .thenReturn((Category.housing, Subcategory.kitchenRenovation));
+          when(mockUserRulesRepository.getProjectId(any))
+              .thenReturn('florence-2026');
+
+          final t = parser.parseCarPayCsv(csvContent, 'carpay.csv', {}).first;
+
+          expect(t.projectId, 'florence-2026');
+          expect(t.subcategory, Subcategory.kitchenRenovation);
+        });
+
+        test('unmatched category gets no project', () {
+          when(mockCategorizationService.categorize(any, any, any))
+              .thenReturn((Category.housing, Subcategory.electricity));
+
+          final t = parser.parseCarPayCsv(csvContent, 'carpay.csv', {}).first;
+
+          expect(t.projectId, isNull);
+        });
+      });
+
+      test(
+        'the 400k loan payout joins its own loan project and is not hidden',
+        () {
+          when(mockCategorizationService.categorize(any, any, any))
+              .thenReturn((Category.income, Subcategory.loan));
+
+          final t = parser
+              .parseNordeaCsv(
+                'Bokföringsdag;Belopp;Avsändare;Mottagare;Namn;Rubrik;Saldo;Valuta;\n'
+                    '2025/02/03;400000,00;;1127 25 18949;;Insättning;400000,00;SEK;\n',
+                'PERSONKONTO 1127 25 18949 - test.csv',
+                {},
+              )
+              .single;
+
+          expect(t.excludeFromOverview, isFalse);
+          expect(t.projectId, 'lan-kok-2025');
+          expect(t.category, Category.income);
+          expect(t.subcategory, Subcategory.loan);
+        },
+      );
+
+      test('another loan payout does not join that loan project', () {
+        when(mockCategorizationService.categorize(any, any, any))
+            .thenReturn((Category.income, Subcategory.loan));
+
+        final t = parser
+            .parseNordeaCsv(
+              'Bokföringsdag;Belopp;Avsändare;Mottagare;Namn;Rubrik;Saldo;Valuta;\n'
+                  '2026/05/10;100000,00;;1127 25 18949;;Insättning;100000,00;SEK;\n',
+              'PERSONKONTO 1127 25 18949 - test.csv',
+              {},
+            )
+            .single;
+
+        expect(t.projectId, isNull);
+        expect(t.excludeFromOverview, isFalse);
       });
 
       test('generates stable unique ids for identical transactions', () {

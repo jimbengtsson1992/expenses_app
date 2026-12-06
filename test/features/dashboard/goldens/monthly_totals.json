@@ -1,0 +1,790 @@
+{
+  "2024-12": {
+    "on": {
+      "income": 107251.9,
+      "expenses": 99449.7,
+      "expenseCategories": {
+        "food": 16734.89,
+        "fees": 2855.0,
+        "shopping": 16386.3,
+        "transport": 1170.0,
+        "entertainment": 10830.81,
+        "housing": 29531.0,
+        "health": 2864.9,
+        "other": 19076.8
+      },
+      "incomeCategories": {
+        "income": 107251.9
+      }
+    },
+    "off": {
+      "income": 107251.9,
+      "expenses": 99449.7,
+      "expenseCategories": {
+        "food": 16734.89,
+        "fees": 2855.0,
+        "shopping": 16386.3,
+        "transport": 1170.0,
+        "entertainment": 10830.81,
+        "housing": 29531.0,
+        "health": 2864.9,
+        "other": 19076.8
+      },
+      "incomeCategories": {
+        "income": 107251.9
+      }
+    }
+  },
+  "2025-01": {
+    "on": {
+      "income": 73576.0,
+      "expenses": 124866.48,
+      "expenseCategories": {
+        "food": 12437.31,
+        "fees": 2676.0,
+        "housing": 79134.25,
+        "shopping": 7720.25,
+        "entertainment": 10789.76,
+        "transport": 799.0,
+        "other": 5807.91,
+        "health": 5502.0
+      },
+      "incomeCategories": {
+        "income": 73576.0
+      }
+    },
+    "off": {
+      "income": 73576.0,
+      "expenses": 80928.23,
+      "expenseCategories": {
+        "food": 12437.31,
+        "fees": 2676.0,
+        "housing": 35196.0,
+        "shopping": 7720.25,
+        "entertainment": 10789.76,
+        "transport": 799.0,
+        "other": 5807.91,
+        "health": 5502.0
+      },
+      "incomeCategories": {
+        "income": 73576.0
+      }
+    }
+  },
+  "2025-02": {
+    "on": {
+      "income": 487745.0,
+      "expenses": 99895.25,
+      "expenseCategories": {
+        "housing": 34759.0,
+        "health": 4498.9,
+        "fees": 1521.0,
+        "entertainment": 7293.5,
+        "food": 26276.1,
+        "other": 5624.9,
+        "transport": 856.0,
+        "shopping": 19065.85
+      },
+      "incomeCategories": {
+        "income": 487745.0
+      }
+    },
+    "off": {
+      "income": 87745.0,
+      "expenses": 99895.25,
+      "expenseCategories": {
+        "housing": 34759.0,
+        "health": 4498.9,
+        "fees": 1521.0,
+        "entertainment": 7293.5,
+        "food": 26276.1,
+        "other": 5624.9,
+        "transport": 856.0,
+        "shopping": 19065.85
+      },
+      "incomeCategories": {
+        "income": 87745.0
+      }
+    }
+  },
+  "2025-03": {
+    "on": {
+      "income": 98676.0,
+      "expenses": 166382.04,
+      "expenseCategories": {
+        "food": 25640.2,
+        "housing": 105760.0,
+        "fees": 4281.0,
+        "transport": 2431.65,
+        "entertainment": 8101.74,
+        "other": 7069.05,
+        "health": 2687.9,
+        "shopping": 10410.5
+      },
+      "incomeCategories": {
+        "income": 98676.0
+      }
+    },
+    "off": {
+      "income": 98676.0,
+      "expenses": 85926.04,
+      "expenseCategories": {
+        "food": 25640.2,
+        "housing": 25304.0,
+        "fees": 4281.0,
+        "transport": 2431.65,
+        "entertainment": 8101.74,
+        "other": 7069.05,
+        "health": 2687.9,
+        "shopping": 10410.5
+      },
+      "incomeCategories": {
+        "income": 98676.0
+      }
+    }
+  },
+  "2025-04": {
+    "on": {
+      "income": 126214.99,
+      "expenses": 309650.34,
+      "expenseCategories": {
+        "food": 16320.72,
+        "health": 9272.2,
+        "other": 3722.3,
+        "housing": 244136.1,
+        "shopping": 14620.62,
+        "fees": 2688.0,
+        "transport": 1411.0,
+        "entertainment": 17479.4
+      },
+      "incomeCategories": {
+        "income": 126214.99
+      }
+    },
+    "off": {
+      "income": 111214.99,
+      "expenses": 94523.24,
+      "expenseCategories": {
+        "food": 16320.72,
+        "health": 9272.2,
+        "other": 3722.3,
+        "housing": 29009.0,
+        "shopping": 14620.62,
+        "fees": 2688.0,
+        "transport": 1411.0,
+        "entertainment": 17479.4
+      },
+      "incomeCategories": {
+        "income": 111214.99
+      }
+    }
+  },
+  "2025-05": {
+    "on": {
+      "income": 86732.0,
+      "expenses": 228167.17,
+      "expenseCategories": {
+        "food": 22610.02,
+        "transport": 1317.0,
+        "fees": 2688.0,
+        "entertainment": 1167.5,
+        "health": 7425.99,
+        "shopping": 19477.5,
+        "housing": 171517.0,
+        "other": 1964.16
+      },
+      "incomeCategories": {
+        "income": 86732.0
+      }
+    },
+    "off": {
+      "income": 86732.0,
+      "expenses": 85756.17,
+      "expenseCategories": {
+        "food": 22610.02,
+        "transport": 1317.0,
+        "fees": 2688.0,
+        "entertainment": 1167.5,
+        "health": 7425.99,
+        "shopping": 19477.5,
+        "housing": 29106.0,
+        "other": 1964.16
+      },
+      "incomeCategories": {
+        "income": 86732.0
+      }
+    }
+  },
+  "2025-06": {
+    "on": {
+      "income": 95703.0,
+      "expenses": 166300.99,
+      "expenseCategories": {
+        "housing": 127049.0,
+        "fees": 2688.0,
+        "food": 16464.3,
+        "health": 2493.9,
+        "shopping": 5726.5,
+        "transport": 1613.0,
+        "other": 6692.09,
+        "entertainment": 3574.2
+      },
+      "incomeCategories": {
+        "income": 95703.0
+      }
+    },
+    "off": {
+      "income": 95703.0,
+      "expenses": 67799.99,
+      "expenseCategories": {
+        "housing": 28548.0,
+        "fees": 2688.0,
+        "food": 16464.3,
+        "health": 2493.9,
+        "shopping": 5726.5,
+        "transport": 1613.0,
+        "other": 6692.09,
+        "entertainment": 3574.2
+      },
+      "incomeCategories": {
+        "income": 95703.0
+      }
+    }
+  },
+  "2025-07": {
+    "on": {
+      "income": 85417.0,
+      "expenses": 111606.76,
+      "expenseCategories": {
+        "housing": 27202.0,
+        "other": 5798.0,
+        "fees": 5318.0,
+        "food": 25612.75,
+        "transport": 981.73,
+        "health": 8203.9,
+        "shopping": 32892.1,
+        "entertainment": 5598.28
+      },
+      "incomeCategories": {
+        "income": 85417.0
+      }
+    },
+    "off": {
+      "income": 83417.0,
+      "expenses": 111606.76,
+      "expenseCategories": {
+        "housing": 27202.0,
+        "other": 5798.0,
+        "fees": 5318.0,
+        "food": 25612.75,
+        "transport": 981.73,
+        "health": 8203.9,
+        "shopping": 32892.1,
+        "entertainment": 5598.28
+      },
+      "incomeCategories": {
+        "income": 83417.0
+      }
+    }
+  },
+  "2025-08": {
+    "on": {
+      "income": 89785.0,
+      "expenses": 120855.61,
+      "expenseCategories": {
+        "transport": 1351.14,
+        "food": 16192.77,
+        "shopping": 11886.6,
+        "fees": 2688.0,
+        "housing": 77401.0,
+        "health": 2357.7,
+        "entertainment": 6160.4,
+        "other": 2818.0
+      },
+      "incomeCategories": {
+        "income": 89785.0
+      }
+    },
+    "off": {
+      "income": 87285.0,
+      "expenses": 75166.61,
+      "expenseCategories": {
+        "transport": 1351.14,
+        "food": 16192.77,
+        "shopping": 11886.6,
+        "fees": 2688.0,
+        "housing": 31712.0,
+        "health": 2357.7,
+        "entertainment": 6160.4,
+        "other": 2818.0
+      },
+      "incomeCategories": {
+        "income": 87285.0
+      }
+    }
+  },
+  "2025-09": {
+    "on": {
+      "income": 84761.0,
+      "expenses": 67500.86,
+      "expenseCategories": {
+        "fees": 2888.0,
+        "housing": 26617.0,
+        "shopping": 5964.79,
+        "other": 3210.4,
+        "food": 15361.32,
+        "health": 5692.6,
+        "transport": 1356.5,
+        "entertainment": 6410.25
+      },
+      "incomeCategories": {
+        "income": 84761.0
+      }
+    },
+    "off": {
+      "income": 84761.0,
+      "expenses": 67500.86,
+      "expenseCategories": {
+        "fees": 2888.0,
+        "housing": 26617.0,
+        "shopping": 5964.79,
+        "other": 3210.4,
+        "food": 15361.32,
+        "health": 5692.6,
+        "transport": 1356.5,
+        "entertainment": 6410.25
+      },
+      "incomeCategories": {
+        "income": 84761.0
+      }
+    }
+  },
+  "2025-10": {
+    "on": {
+      "income": 76674.0,
+      "expenses": 81973.21,
+      "expenseCategories": {
+        "fees": 2688.0,
+        "food": 13644.64,
+        "shopping": 18454.5,
+        "housing": 28062.0,
+        "health": 11974.9,
+        "entertainment": 4040.2,
+        "transport": 2058.97,
+        "other": 1050.0
+      },
+      "incomeCategories": {
+        "income": 76674.0
+      }
+    },
+    "off": {
+      "income": 69914.0,
+      "expenses": 81973.21,
+      "expenseCategories": {
+        "fees": 2688.0,
+        "food": 13644.64,
+        "shopping": 18454.5,
+        "housing": 28062.0,
+        "health": 11974.9,
+        "entertainment": 4040.2,
+        "transport": 2058.97,
+        "other": 1050.0
+      },
+      "incomeCategories": {
+        "income": 69914.0
+      }
+    }
+  },
+  "2025-11": {
+    "on": {
+      "income": 111092.0,
+      "expenses": 97268.42,
+      "expenseCategories": {
+        "shopping": 35964.05,
+        "food": 19293.8,
+        "transport": 1283.0,
+        "health": 2630.09,
+        "housing": 28243.0,
+        "entertainment": 2925.5,
+        "fees": 5338.0,
+        "other": 1590.98
+      },
+      "incomeCategories": {
+        "income": 111092.0
+      }
+    },
+    "off": {
+      "income": 111092.0,
+      "expenses": 97268.42,
+      "expenseCategories": {
+        "shopping": 35964.05,
+        "food": 19293.8,
+        "transport": 1283.0,
+        "health": 2630.09,
+        "housing": 28243.0,
+        "entertainment": 2925.5,
+        "fees": 5338.0,
+        "other": 1590.98
+      },
+      "incomeCategories": {
+        "income": 111092.0
+      }
+    }
+  },
+  "2025-12": {
+    "on": {
+      "income": 118684.54,
+      "expenses": 70046.64,
+      "expenseCategories": {
+        "food": 14586.45,
+        "entertainment": 1183.5,
+        "fees": 2929.0,
+        "shopping": 20268.3,
+        "housing": 25374.0,
+        "health": 3126.8,
+        "transport": 1885.59,
+        "other": 693.0
+      },
+      "incomeCategories": {
+        "income": 118684.54
+      }
+    },
+    "off": {
+      "income": 118684.54,
+      "expenses": 70046.64,
+      "expenseCategories": {
+        "food": 14586.45,
+        "entertainment": 1183.5,
+        "fees": 2929.0,
+        "shopping": 20268.3,
+        "housing": 25374.0,
+        "health": 3126.8,
+        "transport": 1885.59,
+        "other": 693.0
+      },
+      "incomeCategories": {
+        "income": 118684.54
+      }
+    }
+  },
+  "2026-01": {
+    "on": {
+      "income": 87149.0,
+      "expenses": 75213.02,
+      "expenseCategories": {
+        "food": 20015.15,
+        "housing": 29358.0,
+        "fees": 2956.0,
+        "shopping": 16211.57,
+        "transport": 795.0,
+        "entertainment": 1913.4,
+        "health": 3003.9,
+        "other": 960.0
+      },
+      "incomeCategories": {
+        "income": 87149.0
+      }
+    },
+    "off": {
+      "income": 87149.0,
+      "expenses": 75213.02,
+      "expenseCategories": {
+        "food": 20015.15,
+        "housing": 29358.0,
+        "fees": 2956.0,
+        "shopping": 16211.57,
+        "transport": 795.0,
+        "entertainment": 1913.4,
+        "health": 3003.9,
+        "other": 960.0
+      },
+      "incomeCategories": {
+        "income": 87149.0
+      }
+    }
+  },
+  "2026-02": {
+    "on": {
+      "income": 82396.0,
+      "expenses": 60284.9,
+      "expenseCategories": {
+        "shopping": 13241.9,
+        "food": 12173.02,
+        "entertainment": 1574.4,
+        "fees": 2932.0,
+        "housing": 25811.0,
+        "health": 2488.9,
+        "transport": 1494.68,
+        "other": 569.0
+      },
+      "incomeCategories": {
+        "income": 82396.0
+      }
+    },
+    "off": {
+      "income": 82396.0,
+      "expenses": 60284.9,
+      "expenseCategories": {
+        "shopping": 13241.9,
+        "food": 12173.02,
+        "entertainment": 1574.4,
+        "fees": 2932.0,
+        "housing": 25811.0,
+        "health": 2488.9,
+        "transport": 1494.68,
+        "other": 569.0
+      },
+      "incomeCategories": {
+        "income": 82396.0
+      }
+    }
+  },
+  "2026-03": {
+    "on": {
+      "income": 92606.0,
+      "expenses": 119987.44,
+      "expenseCategories": {
+        "other": 1368.3,
+        "entertainment": 6049.66,
+        "fees": 2932.0,
+        "housing": 28787.0,
+        "shopping": 39926.32,
+        "food": 16695.56,
+        "transport": 18027.7,
+        "health": 6200.9
+      },
+      "incomeCategories": {
+        "income": 92606.0
+      }
+    },
+    "off": {
+      "income": 92606.0,
+      "expenses": 119987.44,
+      "expenseCategories": {
+        "other": 1368.3,
+        "entertainment": 6049.66,
+        "fees": 2932.0,
+        "housing": 28787.0,
+        "shopping": 39926.32,
+        "food": 16695.56,
+        "transport": 18027.7,
+        "health": 6200.9
+      },
+      "incomeCategories": {
+        "income": 92606.0
+      }
+    }
+  },
+  "2026-04": {
+    "on": {
+      "income": 122576.0,
+      "expenses": 99555.99,
+      "expenseCategories": {
+        "food": 15041.02,
+        "fees": 2932.0,
+        "entertainment": 2688.2,
+        "shopping": 34273.05,
+        "housing": 27034.0,
+        "transport": 7989.82,
+        "health": 5926.9,
+        "other": 3671.0
+      },
+      "incomeCategories": {
+        "income": 122576.0
+      }
+    },
+    "off": {
+      "income": 122576.0,
+      "expenses": 99555.99,
+      "expenseCategories": {
+        "food": 15041.02,
+        "fees": 2932.0,
+        "entertainment": 2688.2,
+        "shopping": 34273.05,
+        "housing": 27034.0,
+        "transport": 7989.82,
+        "health": 5926.9,
+        "other": 3671.0
+      },
+      "incomeCategories": {
+        "income": 122576.0
+      }
+    }
+  },
+  "2026-05": {
+    "on": {
+      "income": 88925.3,
+      "expenses": 62068.87,
+      "expenseCategories": {
+        "shopping": 3952.5,
+        "food": 12813.8,
+        "entertainment": 2613.2,
+        "fees": 2932.0,
+        "housing": 27352.0,
+        "health": 3158.0,
+        "transport": 7864.37,
+        "other": 1383.0
+      },
+      "incomeCategories": {
+        "income": 88925.3
+      }
+    },
+    "off": {
+      "income": 88925.3,
+      "expenses": 62068.87,
+      "expenseCategories": {
+        "shopping": 3952.5,
+        "food": 12813.8,
+        "entertainment": 2613.2,
+        "fees": 2932.0,
+        "housing": 27352.0,
+        "health": 3158.0,
+        "transport": 7864.37,
+        "other": 1383.0
+      },
+      "incomeCategories": {
+        "income": 88925.3
+      }
+    }
+  },
+  "2026-06": {
+    "on": {
+      "income": 78351.0,
+      "expenses": 88937.83,
+      "expenseCategories": {
+        "food": 13018.41,
+        "fees": 14865.0,
+        "entertainment": 2667.2,
+        "housing": 30590.0,
+        "health": 4928.58,
+        "shopping": 13225.45,
+        "transport": 7944.71,
+        "other": 1698.48
+      },
+      "incomeCategories": {
+        "income": 78351.0
+      }
+    },
+    "off": {
+      "income": 78351.0,
+      "expenses": 88937.83,
+      "expenseCategories": {
+        "food": 13018.41,
+        "fees": 14865.0,
+        "entertainment": 2667.2,
+        "housing": 30590.0,
+        "health": 4928.58,
+        "shopping": 13225.45,
+        "transport": 7944.71,
+        "other": 1698.48
+      },
+      "incomeCategories": {
+        "income": 78351.0
+      }
+    }
+  },
+  "2026-07": {
+    "on": {
+      "income": 83123.0,
+      "expenses": 92293.72,
+      "expenseCategories": {
+        "health": 7326.8,
+        "housing": 26385.0,
+        "fees": 2952.0,
+        "food": 18490.02,
+        "transport": 7968.14,
+        "entertainment": 10619.72,
+        "other": 2056.0,
+        "shopping": 16496.04
+      },
+      "incomeCategories": {
+        "income": 83123.0
+      }
+    },
+    "off": {
+      "income": 83123.0,
+      "expenses": 92293.72,
+      "expenseCategories": {
+        "health": 7326.8,
+        "housing": 26385.0,
+        "fees": 2952.0,
+        "food": 18490.02,
+        "transport": 7968.14,
+        "entertainment": 10619.72,
+        "other": 2056.0,
+        "shopping": 16496.04
+      },
+      "incomeCategories": {
+        "income": 83123.0
+      }
+    }
+  },
+  "2026-08": {
+    "on": {
+      "income": 81745.0,
+      "expenses": 77465.48,
+      "expenseCategories": {
+        "fees": 2952.0,
+        "food": 14365.64,
+        "housing": 24479.0,
+        "transport": 10685.12,
+        "other": 1177.0,
+        "entertainment": 2952.2,
+        "health": 8207.27,
+        "shopping": 12647.25
+      },
+      "incomeCategories": {
+        "income": 81745.0
+      }
+    },
+    "off": {
+      "income": 81745.0,
+      "expenses": 77465.48,
+      "expenseCategories": {
+        "fees": 2952.0,
+        "food": 14365.64,
+        "housing": 24479.0,
+        "transport": 10685.12,
+        "other": 1177.0,
+        "entertainment": 2952.2,
+        "health": 8207.27,
+        "shopping": 12647.25
+      },
+      "incomeCategories": {
+        "income": 81745.0
+      }
+    }
+  },
+  "2026-09": {
+    "on": {
+      "income": 0.0,
+      "expenses": 26427.47,
+      "expenseCategories": {
+        "food": 3731.74,
+        "transport": 7703.59,
+        "housing": 6561.0,
+        "shopping": 5257.44,
+        "other": 1673.0,
+        "entertainment": 1079.7,
+        "health": 107.0,
+        "fees": 314.0
+      },
+      "incomeCategories": {}
+    },
+    "off": {
+      "income": 0.0,
+      "expenses": 26427.47,
+      "expenseCategories": {
+        "food": 3731.74,
+        "transport": 7703.59,
+        "housing": 6561.0,
+        "shopping": 5257.44,
+        "other": 1673.0,
+        "entertainment": 1079.7,
+        "health": 107.0,
+        "fees": 314.0
+      },
+      "incomeCategories": {}
+    }
+  }
+}

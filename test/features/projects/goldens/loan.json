@@ -1,0 +1,23 @@
+{
+  "count": 1,
+  "totalExpenses": 0.0,
+  "totalIncome": 400000.0,
+  "monthly": {
+    "2025-02": {
+      "count": 1,
+      "expenses": 0.0,
+      "income": 400000.0
+    }
+  },
+  "rows": [
+    {
+      "id": "8cf96a5873247cb3",
+      "date": "2025-02-03",
+      "amount": 400000.0,
+      "description": "Insättning",
+      "category": "income",
+      "subcategory": "loan",
+      "excludeFromOverview": false
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+
 import '../data/expenses_providers.dart';
 import '../data/expenses_repository.dart';
 import '../data/user_rules_repository.dart';
@@ -9,7 +10,7 @@ import '../domain/transaction_type.dart';
 import '../domain/transaction.dart';
 import '../domain/category.dart';
 import '../domain/subcategory.dart';
-import '../../trips/domain/trip.dart';
+import '../../projects/domain/project.dart';
 
 class TransactionDetailScreen extends ConsumerWidget {
   const TransactionDetailScreen({super.key, required this.expenseId});
@@ -29,7 +30,7 @@ class TransactionDetailScreen extends ConsumerWidget {
 
           final currency = NumberFormat.currency(locale: 'sv', symbol: 'kr');
           final dateFormat = DateFormat('d MMMM yyyy', 'sv');
-          final trip = tripById(expense.tripId);
+          final project = projectById(expense.projectId);
 
           return ListView(
             padding: const EdgeInsets.all(24),
@@ -48,9 +49,8 @@ class TransactionDetailScreen extends ConsumerWidget {
               Center(
                 child: Text(
                   expense.description,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(color: Colors.grey),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(color: Colors.grey),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -144,9 +144,9 @@ class TransactionDetailScreen extends ConsumerWidget {
 
               const SizedBox(height: 24),
 
-              // Trip Field (Editable)
+              // Project Field (Editable)
               InkWell(
-                onTap: () => _showTripDialog(context, ref, expense),
+                onTap: () => _showProjectDialog(context, ref, expense),
                 borderRadius: BorderRadius.circular(12),
                 child: Container(
                   decoration: BoxDecoration(
@@ -155,18 +155,18 @@ class TransactionDetailScreen extends ConsumerWidget {
                   ),
                   padding: const EdgeInsets.all(2.0),
                   child: _DetailRow(
-                    label: 'Resa (Klicka för att ändra)',
+                    label: 'Projekt (Klicka för att ändra)',
                     content: Row(
                       children: [
-                        if (trip != null) ...[
+                        if (project != null) ...[
                           Text(
-                            trip.emoji,
+                            project.emoji,
                             style: const TextStyle(fontSize: 20),
                           ),
                           const SizedBox(width: 8),
                         ],
                         Text(
-                          trip?.name ?? 'Ingen resa',
+                          project?.name ?? 'Inget projekt',
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w500,
@@ -307,30 +307,31 @@ class TransactionDetailScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _showTripDialog(
+  Future<void> _showProjectDialog(
     BuildContext context,
     WidgetRef ref,
     Transaction expense,
   ) async {
-    final selection = await showDialog<_TripSelection>(
+    final selection = await showDialog<_ProjectSelection>(
       context: context,
       builder: (ctx) => SimpleDialog(
-        title: const Text('Tagga till resa'),
+        title: const Text('Tagga till projekt'),
         children: [
-          for (final trip in allTrips)
+          for (final project in allProjects)
             SimpleDialogOption(
-              onPressed: () => Navigator.of(ctx).pop(_TripSelection(trip)),
+              onPressed: () =>
+                  Navigator.of(ctx).pop(_ProjectSelection(project)),
               child: Text(
-                '${trip.emoji} ${trip.name}',
+                '${project.emoji} ${project.name}',
                 style: const TextStyle(fontSize: 16),
               ),
             ),
-          if (expense.tripId != null)
+          if (expense.projectId != null)
             SimpleDialogOption(
               onPressed: () =>
-                  Navigator.of(ctx).pop(const _TripSelection(null)),
+                  Navigator.of(ctx).pop(const _ProjectSelection(null)),
               child: const Text(
-                'Ingen resa (ta bort taggning)',
+                'Inget projekt (ta bort taggning)',
                 style: TextStyle(fontSize: 16),
               ),
             ),
@@ -341,12 +342,12 @@ class TransactionDetailScreen extends ConsumerWidget {
     if (selection == null) return; // Cancelled
 
     final repo = await ref.read(userRulesRepositoryProvider.future);
-    final trip = selection.trip;
+    final project = selection.project;
 
-    if (trip != null) {
-      await repo.assignTrip(expense.id, trip.id);
+    if (project != null) {
+      await repo.assignProject(expense.id, project.id);
     } else {
-      await repo.clearTrip(expense.id);
+      await repo.clearProject(expense.id);
     }
 
     ref.invalidate(userRulesRepositoryProvider);
@@ -356,9 +357,9 @@ class TransactionDetailScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            trip != null
-                ? 'Taggad till ${trip.name}'
-                : 'Taggning till resa borttagen',
+            project != null
+                ? 'Taggad till ${project.name}'
+                : 'Taggning till projekt borttagen',
           ),
         ),
       );
@@ -491,9 +492,8 @@ class TransactionDetailScreen extends ConsumerWidget {
     await repo.addRule(keyword, category, subcategory);
     ref.invalidate(expensesRepositoryProvider);
     if (context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Regel sparad')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Regel sparad')));
     }
   }
 }
@@ -581,9 +581,8 @@ class _CategorySelectionDialogState extends State<_CategorySelectionDialog> {
           onPressed: selectedSubcategory == null
               ? null
               : () {
-                  Navigator.of(
-                    context,
-                  ).pop((selectedCategory, selectedSubcategory!));
+                  Navigator.of(context)
+                      .pop((selectedCategory, selectedSubcategory!));
                 },
           child: const Text('Nästa'),
         ),
@@ -617,9 +616,9 @@ class _DetailRow extends StatelessWidget {
   }
 }
 
-/// Wraps the dialog result so "no trip selected" (null trip) can be
+/// Wraps the dialog result so "no project selected" (null project) can be
 /// distinguished from a cancelled dialog (null selection).
-class _TripSelection {
-  const _TripSelection(this.trip);
-  final Trip? trip;
+class _ProjectSelection {
+  const _ProjectSelection(this.project);
+  final Project? project;
 }

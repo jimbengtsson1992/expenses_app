@@ -20,11 +20,13 @@ Skip from ALL estimate calculations (unusual one-time items):
 const excludedFromEstimates = [
   (category: Category.housing, subcategory: Subcategory.kitchenRenovation),
   (category: Category.income, subcategory: Subcategory.loan),
+  (category: Category.income, subcategory: Subcategory.kitchenRenovation),
 ];
 ```
+These overlap with the Köksrenovering project matcher and the loan projects; kept as a belt-and-braces guard. It no longer drives the dashboard (project toggles do). `housing/renovation` (small handyman jobs) is ordinary housing spending: counted in estimates and dashboard, no project.
 
-### Trip-tagged transactions - Per-transaction excluded
-`EstimationService` skips any transaction with `tripId != null` (actuals + category/subcategory averages), regardless of its category — a trip restaurant bill won't inflate food averages, and regular `(entertainment, travel)` spending stays in forecasts. **Never** add a category to `excludedFromEstimates` for a trip — it would erase all regular spending in that category from estimates.
+### Project transactions - Per-transaction excluded
+`EstimationService` skips any transaction with `projectId != null` (actuals + category/subcategory averages), regardless of its category and regardless of the dashboard include toggle — a trip restaurant bill won't inflate food averages, and regular `(entertainment, travel)` spending stays in forecasts. **Never** add a category to `excludedFromEstimates` for a trip — it would erase all regular spending in that category from estimates. For a subcategory that is *entirely* a special cost, give the project a `matcher` instead.
 
 ## 🔄 Recurring Detection Thresholds
 - **Min occurrences**: 3 (prevents false positives from 2 similar transactions)
